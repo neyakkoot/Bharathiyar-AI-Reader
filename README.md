@@ -5,7 +5,7 @@
 [![Source](https://img.shields.io/badge/Data%20Source-Tamil%20Wikisource-d97706?style=for-the-badge)](https://ta.wikisource.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AE%A4%E0%AF%88%E0%AE%95%E0%AE%B3%E0%AF%8D)
 [![License](https://img.shields.io/badge/License-CC%20BY--SA%204.0-166534?style=for-the-badge)](https://creativecommons.org/licenses/by-sa/4.0/)
 
-மகாகவி சுப்பிரமணிய பாரதியாரின் பிறந்தநாள் (திசம்பர் 11) சிறப்பு வெளியீடாக உருவாக்கப்பட்ட இத்தளம், தமிழ் விக்கிமூலத்தில் உள்ள பாரதியாரின் படைப்புகளை நவீன செயற்கை நுண்ணறிவு (AI) மற்றும் தமிழ் உரை-ஒலி மாற்றம் (Text-to-Speech) ஆகியவற்றுடன் இணைத்து வாசிக்கவும், இலக்கிய ஆய்வு செய்யவும், பாரதியார் பாணியில் புதிய படைப்புகளை உருவாக்கவும் உதவும் திறந்தநிலை இணையச் செயலியாகும்.
+மகாகவி சுப்பிரமணிய பாரதியாரின் பிறந்தநாள் (திசம்பர் 11) சிறப்பு வெளியீடாக உருவாக்கப்பட்ட இத்தளம், தமிழ் விக்கிமூலத்தில் உள்ள பாரதியாரின் படைப்புகளை நவீன செய்யறிவு (AI), தமிழ் உரை-ஒலி மாற்றம் (Text-to-Speech) ஆகியவற்றுடன் இணைத்து வாசிக்கவும், இலக்கிய ஆய்வு செய்யவும், பாரதியார் பாணியில் புதிய படைப்புகளை உருவாக்கவும் உதவும் திறந்தநிலை இணையச் செயலியாகும்.
 
 Launched as a special tribute for Mahakavi Subramania Bharathiyar's Birth Anniversary (December 11), this open-source web application integrates Bharathiyar's literary works from Tamil Wikisource with Generative AI and Tamil Text-to-Speech (TTS) for interactive reading, literary analysis, and AI-assisted creative writing.
 
@@ -14,7 +14,10 @@ Launched as a special tribute for Mahakavi Subramania Bharathiyar's Birth Annive
 ## 🌐 நேரடி இணையத்தளம் | Live Application
 
 👉 **[https://neyakkoot.github.io/Bharathiyar-AI-Reader/](https://neyakkoot.github.io/Bharathiyar-AI-Reader/)**
+---
 
+## 🌐 தரவு உருவாக்கம் | .JSON Converter
+👉 **[https://colab.research.google.com/drive/1sHeDXxGWZLB0mEmzFY7vy6nGsiJDl8uL#scrollTo=cbhzoei2ruaw)**
 ---
 
 ## ✨ சிறப்பம்சங்கள் | Key Features

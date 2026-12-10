@@ -451,7 +451,7 @@
     </section>
   </div>
 
-  <!-- Settings Modal with Updated Gemini 3.5 Flash-Lite -->
+  <!-- Settings Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <h3>ஏஐ இணைப்பு அமைப்புகள்</h3>
@@ -459,10 +459,9 @@
         <strong>பாதுகாப்பு உறுதிமொழி:</strong> உங்கள் API Key எந்தச் சேவையகத்திற்கும் அனுப்பப்படாது. இது தற்போதைய உலாவித் தாவலில் (Session Storage) மட்டுமே தற்காலிகமாகச் சேமிக்கப்படும்; தாவலை மூடியவுடன் தானாக அழிந்துவிடும்.
       </div>
 
-      <label for="aiProvider">ஏஐ சேவை & மாதிரி (Model)</label>
+      <label for="aiProvider">ஏஐ சேவை (Provider)</label>
       <select id="aiProvider">
-        <option value="gemini-3.5-flash-lite">Google Gemini 3.5 Flash-Lite (பரிந்துரைக்கப்பட்டது)</option>
-        <option value="gemini-3.5-flash">Google Gemini 3.5 Flash</option>
+        <option value="gemini-auto">Google Gemini (தானியங்கி மாதிரித் தேர்வு)</option>
         <option value="groq">Groq (llama-3.3-70b-versatile)</option>
       </select>
 
@@ -787,8 +786,41 @@
       speakNextSentence();
     }
 
+    // உங்கள் API Key-க்கு அனுமதிக்கப்பட்ட Gemini மாதிரியைத் தானாகக் கண்டறிதல்
+    async function detectWorkingGeminiModel(apiKey) {
+      const cached = sessionStorage.getItem('bharathi_gemini_detected_model');
+      if (cached) return cached;
+
+      const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`;
+      const res = await fetch(listUrl);
+      const data = await res.json();
+      if (data.error) throw new Error(data.error.message);
+
+      const supported = (data.models || []).filter(m =>
+        m.supportedGenerationMethods && m.supportedGenerationMethods.includes('generateContent')
+      );
+
+      // Flash மாதிரிகளுக்கு முன்னுரிமை அளித்தல்
+      const preferredOrder = ['flash-lite', 'flash', 'pro'];
+      for (const keyword of preferredOrder) {
+        const found = supported.find(m => m.name.toLowerCase().includes(keyword) && !m.name.includes('vision') && !m.name.includes('image'));
+        if (found) {
+          sessionStorage.setItem('bharathi_gemini_detected_model', found.name);
+          return found.name;
+        }
+      }
+
+      if (supported.length > 0) {
+        sessionStorage.setItem('bharathi_gemini_detected_model', supported[0].name);
+        return supported[0].name;
+      }
+
+      throw new Error('உங்கள் API Key-க்குப் பொருத்தமான Gemini மாதிரி எதுவும் கிடைக்கவில்லை.');
+    }
+
     function openSettings() {
-      document.getElementById('aiProvider').value = sessionStorage.getItem('bharathi_ai_provider') || 'gemini-3.5-flash-lite';
+      const savedProvider = sessionStorage.getItem('bharathi_ai_provider');
+      document.getElementById('aiProvider').value = (savedProvider === 'groq') ? 'groq' : 'gemini-auto';
       document.getElementById('apiKeyInput').value = sessionStorage.getItem('bharathi_ai_key') || '';
       document.getElementById('settingsModal').classList.add('open');
     }
@@ -798,6 +830,8 @@
     function saveSettings() {
       const provider = document.getElementById('aiProvider').value;
       const key = document.getElementById('apiKeyInput').value.trim();
+      sessionStorage.removeItem('bharathi_gemini_detected_model');
+
       if (key) {
         sessionStorage.setItem('bharathi_ai_provider', provider);
         sessionStorage.setItem('bharathi_ai_key', key);
@@ -812,6 +846,7 @@
     function clearSettings() {
       sessionStorage.removeItem('bharathi_ai_key');
       sessionStorage.removeItem('bharathi_ai_provider');
+      sessionStorage.removeItem('bharathi_gemini_detected_model');
       document.getElementById('apiKeyInput').value = '';
       updateApiStatusBadge();
       closeSettings();
@@ -842,7 +877,7 @@
       input.value = '';
 
       const apiKey = sessionStorage.getItem('bharathi_ai_key');
-      const provider = sessionStorage.getItem('bharathi_ai_provider') || 'gemini-3.5-flash-lite';
+      const provider = sessionStorage.getItem('bharathi_ai_provider') || 'gemini-auto';
 
       if (!apiKey) {
         appendMessage('ai', 'நேரடி ஏஐ ஆய்வு பதிலுக்கு மேலே உள்ள "ஏஐ அமைப்புகள் (API)" பொத்தானை அழுத்தி உங்கள் Gemini அல்லது Groq API Key-ஐ உள்ளீடு செய்யவும்.');
@@ -859,8 +894,9 @@ ${currentText}`;
 
       try {
         let answer = '';
-        if (provider.startsWith('gemini')) {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${provider}:generateContent?key=${apiKey}`;
+        if (provider !== 'groq') {
+          const modelResourceName = await detectWorkingGeminiModel(apiKey);
+          const url = `https://generativelanguage.googleapis.com/v1beta/${modelResourceName}:generateContent?key=${apiKey}`;
           const res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -869,7 +905,10 @@ ${currentText}`;
             })
           });
           const data = await res.json();
-          if (data.error) throw new Error(data.error.message);
+          if (data.error) {
+            sessionStorage.removeItem('bharathi_gemini_detected_model');
+            throw new Error(data.error.message);
+          }
           answer = data.candidates[0].content.parts[0].text;
         } else {
           const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {

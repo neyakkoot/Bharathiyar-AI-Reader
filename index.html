@@ -1504,48 +1504,70 @@
     }
 
 async function streamGeminiFast(apiKey, promptText, maxTokens, targetElement) {
-      // மாதிரிப் பட்டியலைத் தேடாமல் நேரடியாக அதிவேக Flash மாதிரிகளைப் பயன்படுத்துதல்
-      const fastModels = [
-        'models/gemini-2.5-flash-lite',
-        'models/gemini-2.0-flash',
-        'models/gemini-2.5-flash'
-      ];
       const chatBox = document.getElementById('chatBox');
 
-      for (const modelName of fastModels) {
+      // 1. உங்கள் API Key-க்கு இயங்கும் மாதிரிகளை ஒருமுறை மட்டும் பெற்றுச் சேமித்தல்
+      let models = [];
+      try {
+        models = JSON.parse(sessionStorage.getItem('bharathi_valid_models') || '[]');
+      } catch (e) {}
+
+      if (models.length === 0) {
+        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
+        const listData = await listRes.json();
+        if (listData.error) {
+          throw new Error(`API Key பிழை: ${listData.error.message}`);
+        }
+        models = (listData.models || [])
+          .filter(m =>
+            m.supportedGenerationMethods &&
+            m.supportedGenerationMethods.includes('generateContent') &&
+            !/vision|image|embedding|tts/i.test(m.name)
+          )
+          .map(m => m.name)
+          .sort((a, b) => {
+            const score = (n) => n.includes('flash-lite') ? 1 : n.includes('flash') ? 2 : 5;
+            return score(a) - score(b);
+          })
+          .slice(0, 4);
+
+        if (models.length > 0) {
+          sessionStorage.setItem('bharathi_valid_models', JSON.stringify(models));
+        } else {
+          throw new Error('உங்கள் API Key-க்குப் பொருத்தமான Gemini மாதிரிகள் கிடைக்கவில்லை.');
+        }
+      }
+
+      let lastErrorMsg = '';
+
+      // 2. கிடைத்த மாதிரிகளில் உடனடியாக விடையைப் பெறுதல்
+      for (const modelName of models) {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 5000);
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
 
         try {
           const url = `https://generativelanguage.googleapis.com/v1beta/${modelName}:streamGenerateContent?alt=sse&key=${apiKey}`;
-          const payload = {
-            contents: [{ parts: [{ text: promptText }] }],
-            generationConfig: {
-              maxOutputTokens: maxTokens,
-              temperature: 0.4,
-              thinkingConfig: { thinkingBudget: 0 }
-            }
-          };
-
-          let res = await fetch(url, {
+          const res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: {
+                maxOutputTokens: maxTokens,
+                temperature: 0.4
+              }
+            }),
             signal: controller.signal
           });
 
-          if (res.status === 400 || res.status === 404) {
-            delete payload.generationConfig.thinkingConfig;
-            res = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload),
-              signal: controller.signal
-            });
-          }
-
           clearTimeout(timeoutId);
-          if (!res.ok) continue;
+
+          if (!res.ok) {
+            const errBody = await res.json().catch(() => ({}));
+            lastErrorMsg = errBody?.error?.message || `HTTP ${res.status}`;
+            if (res.status === 404) sessionStorage.removeItem('bharathi_valid_models');
+            continue;
+          }
 
           const reader = res.body.getReader();
           const decoder = new TextDecoder('utf-8');
@@ -1564,6 +1586,10 @@ async function streamGeminiFast(apiKey, promptText, maxTokens, targetElement) {
                 const jsonStr = line.slice(6).trim();
                 if (!jsonStr || jsonStr === '[DONE]') continue;
                 const chunk = JSON.parse(jsonStr);
+                if (chunk.error) {
+                  lastErrorMsg = chunk.error.message;
+                  throw new Error(lastErrorMsg);
+                }
                 const partText = chunk?.candidates?.[0]?.content?.parts?.[0]?.text || '';
                 if (partText) {
                   fullAnswer += partText;
@@ -1576,11 +1602,12 @@ async function streamGeminiFast(apiKey, promptText, maxTokens, targetElement) {
           if (fullAnswer.trim()) return fullAnswer;
         } catch (e) {
           clearTimeout(timeoutId);
+          if (!lastErrorMsg) lastErrorMsg = e.name === 'AbortError' ? 'சேவையக நேரம் முடிந்தது' : e.message;
         }
       }
-      throw new Error('தற்போது கூகுள் சேவையகத்தில் அதிகப் பளு உள்ளது. உடனடிப் பதிலுக்கு ஏஐ அமைப்புகளில் இலவச Groq API Key-ஐப் பயன்படுத்தலாம்.');
-    }
 
+      throw new Error(lastErrorMsg || 'தற்போது சேவையகத்தில் அதிகப் பளு உள்ளது. சற்று நேரம் கழித்து முயலவும்.');
+    }
     async function streamGroqFast(apiKey, systemPrompt, query, maxTokens, targetElement) {
       const chatBox = document.getElementById('chatBox');
       const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {

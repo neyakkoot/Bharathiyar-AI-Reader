@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>பாரதியார் கவிதைகள் - செய்யறிவு வாசிப்பு & ஆய்வுச் செயலி</title>
+  <title>பாரதியார் படைப்புகள் - ஏஐ வாசிப்பு & ஆய்வுச் செயலி</title>
   
-  <!-- Google Fonts: Noto Sans Tamil & Noto Serif Tamil -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&display=swap" rel="stylesheet">
@@ -20,23 +19,18 @@
       --text-main: #1f2937;
       --text-muted: #4b5563;
       --border: #e5e7eb;
-      --poem-font-size: 1.25rem;
+      --reader-font-size: 1.15rem;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Noto Sans Tamil', sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.7;
+      line-height: 1.8;
     }
 
-    /* Header */
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
@@ -49,22 +43,8 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
 
-    .brand h1 {
-      font-family: 'Noto Serif Tamil', serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-    }
-
-    .brand p {
-      font-size: 0.85rem;
-      opacity: 0.9;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 0.6rem;
-      align-items: center;
-    }
+    .brand h1 { font-family: 'Noto Serif Tamil', serif; font-size: 1.35rem; font-weight: 700; }
+    .brand p { font-size: 0.85rem; opacity: 0.9; }
 
     button {
       font-family: 'Noto Sans Tamil', sans-serif;
@@ -72,7 +52,7 @@
       border: none;
       border-radius: 6px;
       padding: 0.45rem 0.85rem;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       transition: all 0.2s;
     }
@@ -84,27 +64,23 @@
     }
     .btn-light:hover { background: rgba(255,255,255,0.28); }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
 
-    /* Layout Grid */
     .app-container {
       display: grid;
-      grid-template-columns: 290px 1fr 340px;
+      grid-template-columns: 300px 1fr 340px;
       min-height: calc(100vh - 72px);
     }
 
     @media (max-width: 1100px) {
-      .app-container { grid-template-columns: 260px 1fr; }
-      .ai-panel { grid-column: 1 / -1; border-top: 1px solid var(--border); }
+      .app-container { grid-template-columns: 270px 1fr; }
+      .ai-panel { grid-column: 1 / -1; border-top: 1px solid var(--border); height: 480px; }
     }
 
     @media (max-width: 768px) {
       .app-container { grid-template-columns: 1fr; }
-      .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 320px; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 300px; }
     }
 
     /* Sidebar */
@@ -113,9 +89,10 @@
       border-right: 1px solid var(--border);
       padding: 1rem;
       overflow-y: auto;
+      max-height: calc(100vh - 72px);
     }
 
-    .search-box, .category-select {
+    .search-box {
       width: 100%;
       padding: 0.55rem 0.75rem;
       border: 1px solid var(--border);
@@ -125,43 +102,38 @@
       margin-bottom: 0.75rem;
     }
 
-    .poem-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
+    .story-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
 
-    .poem-item {
-      padding: 0.65rem 0.8rem;
+    .story-item {
+      padding: 0.6rem 0.75rem;
       border-radius: 6px;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: background 0.15s;
+      font-size: 0.92rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
     }
 
-    .poem-item:hover {
-      background: #fef3c7;
-    }
-
-    .poem-item.active {
+    .story-item:hover { background: #fef3c7; }
+    .story-item.active {
       background: #fef2f2;
       border-color: #fca5a5;
       font-weight: 600;
       color: var(--primary);
     }
 
-    .poem-item small {
-      display: block;
-      font-size: 0.75rem;
+    .story-num {
+      font-size: 0.78rem;
       color: var(--text-muted);
-      font-weight: 400;
+      min-width: 28px;
     }
 
     /* Main Reader */
     .reader-panel {
-      padding: 1.75rem 2rem;
+      padding: 1.5rem 2rem;
       overflow-y: auto;
+      max-height: calc(100vh - 72px);
     }
 
     .reader-card {
@@ -170,16 +142,14 @@
       border-radius: 10px;
       padding: 1.75rem;
       box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-      max-width: 760px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
-    .poem-meta {
+    .story-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
       margin-bottom: 0.5rem;
     }
 
@@ -192,9 +162,9 @@
       font-weight: 600;
     }
 
-    .poem-title {
+    .story-title {
       font-family: 'Noto Serif Tamil', serif;
-      font-size: 1.7rem;
+      font-size: 1.6rem;
       color: var(--primary);
       margin-bottom: 1rem;
       border-bottom: 2px solid #fef3c7;
@@ -206,72 +176,39 @@
       gap: 0.5rem;
       flex-wrap: wrap;
       margin-bottom: 1.25rem;
+      align-items: center;
     }
 
     .tool-btn {
       background: #f3f4f6;
       color: var(--text-main);
       border: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
     .tool-btn:hover { background: #e5e7eb; }
 
-    .poem-lines {
+    .story-content {
       font-family: 'Noto Serif Tamil', serif;
-      font-size: var(--poem-font-size);
+      font-size: var(--reader-font-size);
       line-height: 2;
       background: #fffbeb;
-      padding: 1.25rem 1.5rem;
+      padding: 1.4rem 1.6rem;
       border-left: 4px solid var(--accent);
       border-radius: 6px;
-      margin-bottom: 1.5rem;
       white-space: pre-line;
+      text-align: justify;
     }
 
-    /* Tabs */
-    .tabs {
+    .page-nav {
       display: flex;
-      gap: 0.5rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
     }
 
-    .tab-btn {
-      background: transparent;
-      color: var(--text-muted);
-      border-radius: 6px 6px 0 0;
-      padding: 0.5rem 1rem;
-      border-bottom: 2px solid transparent;
-    }
-
-    .tab-btn.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-      font-weight: 600;
-    }
-
-    .tab-content {
-      font-size: 0.98rem;
-      color: var(--text-main);
-    }
-
-    .glossary-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .glossary-table td {
-      padding: 0.55rem 0.75rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .glossary-table td:first-child {
-      font-weight: 600;
-      color: var(--primary);
-      width: 35%;
-    }
-
-    /* AI Assistant Panel */
+    /* AI Panel */
     .ai-panel {
       background: #fff;
       border-left: 1px solid var(--border);
@@ -282,29 +219,25 @@
     }
 
     .ai-header {
-      padding-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
     }
-
-    .ai-header h3 {
-      font-size: 1.05rem;
-      color: var(--primary);
-    }
+    .ai-header h3 { font-size: 1.05rem; color: var(--primary); }
 
     .quick-prompts {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.75rem;
+      gap: 0.35rem;
+      margin-bottom: 0.65rem;
     }
 
     .chip {
       background: #fef2f2;
       color: var(--primary);
       border: 1px solid #fecaca;
-      font-size: 0.78rem;
-      padding: 0.3rem 0.6rem;
+      font-size: 0.76rem;
+      padding: 0.28rem 0.58rem;
       border-radius: 999px;
     }
     .chip:hover { background: #fee2e2; }
@@ -315,37 +248,19 @@
       background: #f9fafb;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.85rem;
+      padding: 0.8rem;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
-      font-size: 0.9rem;
+      gap: 0.7rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.88rem;
     }
 
-    .msg {
-      padding: 0.65rem 0.85rem;
-      border-radius: 8px;
-      max-width: 92%;
-    }
+    .msg { padding: 0.6rem 0.8rem; border-radius: 8px; max-width: 92%; white-space: pre-line; }
+    .msg.ai { background: #fff; border: 1px solid var(--border); align-self: flex-start; }
+    .msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
 
-    .msg.ai {
-      background: #fff;
-      border: 1px solid var(--border);
-      align-self: flex-start;
-    }
-
-    .msg.user {
-      background: var(--primary);
-      color: #fff;
-      align-self: flex-end;
-    }
-
-    .chat-input-area {
-      display: flex;
-      gap: 0.4rem;
-    }
-
+    .chat-input-area { display: flex; gap: 0.4rem; }
     .chat-input-area input {
       flex: 1;
       padding: 0.55rem;
@@ -364,9 +279,7 @@
       justify-content: center;
       z-index: 100;
     }
-
     .modal-backdrop.open { display: flex; }
-
     .modal {
       background: #fff;
       padding: 1.5rem;
@@ -374,7 +287,6 @@
       width: 90%;
       max-width: 440px;
     }
-
     .modal h3 { margin-bottom: 0.75rem; color: var(--primary); }
     .modal label { display: block; font-size: 0.85rem; margin: 0.65rem 0 0.25rem; font-weight: 600; }
     .modal input, .modal select {
@@ -384,23 +296,17 @@
       border-radius: 6px;
       font-family: inherit;
     }
-    .modal-actions {
-      margin-top: 1.25rem;
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.5rem;
-    }
+    .modal-actions { margin-top: 1.25rem; display: flex; justify-content: flex-end; gap: 0.5rem; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="brand">
-      <h1>மகாகவி பாரதியார் கவிதைகள்</h1>
-      <p>ஏஐ வாசிப்பு, எளிய உரை & இலக்கிய ஆய்வுத் தளம்</p>
+      <h1>பாரதியார் கதைகள் & உரைநடை</h1>
+      <p>தமிழ் விக்கிமூலத் தொகுப்பு - ஏஐ வாசிப்பு & ஆய்வுத் தளம்</p>
     </div>
-    <div class="header-actions">
-      <button class="btn-light" onclick="toggleBookmarksOnly()" id="bookmarkFilterBtn">சேமித்தவை (0)</button>
+    <div>
       <button class="btn-light" onclick="openSettings()">ஏஐ அமைப்புகள் (API)</button>
     </div>
   </header>
@@ -408,38 +314,32 @@
   <div class="app-container">
     <!-- Left Sidebar -->
     <aside class="sidebar">
-      <input type="text" id="searchInput" class="search-box" placeholder="கவிதை அல்லது சொல் தேடுக..." oninput="filterPoems()" />
-      <select id="categoryFilter" class="category-select" onchange="filterPoems()">
-        <option value="ALL">அனைத்துப் பிரிவுகள்</option>
-      </select>
-      <ul id="poemList" class="poem-list"></ul>
+      <input type="text" id="searchInput" class="search-box" placeholder="கதைத் தலைப்பு தேடுக..." oninput="filterStories()" />
+      <ul id="storyList" class="story-list"></ul>
     </aside>
 
     <!-- Center Reader -->
     <main class="reader-panel">
-      <div class="reader-card" id="readerCard">
-        <div class="poem-meta">
-          <span class="badge" id="poemCategory">பிரிவு</span>
-          <a id="wikisourceLink" href="#" target="_blank" style="font-size:0.82rem; color:var(--primary);">தமிழ் விக்கிமூலத்தில் காண்க ↗</a>
+      <div class="reader-card">
+        <div class="story-meta">
+          <span class="badge" id="storyBadge">பகுதி 1</span>
+          <a id="wikisourceLink" href="https://ta.wikisource.org/wiki/பாரதியார்_கதைகள்" target="_blank" style="font-size:0.82rem; color:var(--primary);">தமிழ் விக்கிமூலத்தில் காண்க ↗</a>
         </div>
-        <h2 class="poem-title" id="poemTitle">ஏற்றப்படுகிறது...</h2>
+        <h2 class="story-title" id="storyTitle">ஏற்றப்படுகிறது...</h2>
 
         <div class="toolbar">
-          <button class="tool-btn" onclick="speakPoem()" id="speakBtn">🔊 ஒலியாகக் கேள்</button>
-          <button class="tool-btn" onclick="changeFontSize(0.1)">அ+ எழுத்து பெரிதாக்கு</button>
-          <button class="tool-btn" onclick="changeFontSize(-0.1)">அ- எழுத்து சிறிதாக்கு</button>
-          <button class="tool-btn" onclick="toggleBookmark()" id="bookmarkBtn">☆ சேமி</button>
+          <button class="tool-btn" onclick="speakText()" id="speakBtn">🔊 ஒலியாகக் கேள்</button>
+          <button class="tool-btn" onclick="changeFontSize(0.1)">அ+ பெரிதாக்கு</button>
+          <button class="tool-btn" onclick="changeFontSize(-0.1)">அ- சிறிதாக்கு</button>
         </div>
 
-        <div class="poem-lines" id="poemLines"></div>
+        <div class="story-content" id="storyContent">தரவுகள் ஏற்றப்படுகின்றன...</div>
 
-        <div class="tabs">
-          <button class="tab-btn active" onclick="switchTab('meaning', this)">எளிய உரை</button>
-          <button class="tab-btn" onclick="switchTab('glossary', this)">அருஞ்சொற்பொருள்</button>
+        <div class="page-nav" id="pageNav" style="display:none;">
+          <button class="tool-btn" onclick="changeSection(-1)" id="prevBtn">← முந்தைய பகுதி</button>
+          <span id="pageIndicator" style="font-size:0.88rem; font-weight:600;"></span>
+          <button class="tool-btn" onclick="changeSection(1)" id="nextBtn">அடுத்த பகுதி →</button>
         </div>
-
-        <div id="tabMeaning" class="tab-content"></div>
-        <div id="tabGlossary" class="tab-content" style="display:none;"></div>
       </div>
     </main>
 
@@ -447,19 +347,19 @@
     <section class="ai-panel">
       <div class="ai-header">
         <h3>பாரதி ஏஐ ஆய்வு உதவியாளர்</h3>
-        <small style="color:var(--text-muted);">தற்போதைய பாடல் குறித்துக் கேள்விகள் கேட்கலாம்</small>
+        <small style="color:var(--text-muted);">தற்போதைய கதைப் பகுதி குறித்துக் கேள்வி கேட்கலாம்</small>
       </div>
 
       <div class="quick-prompts">
-        <button class="chip" onclick="askQuick('இப்பாடலின் மையக் கருத்தைச் சுருக்கமாக விளக்குக.')">மையக் கருத்து</button>
-        <button class="chip" onclick="askQuick('இப்பாடலின் யாப்பு அமைப்பு, சந்த நயம் குறித்துக் கூறுக.')">யாப்பு & சந்தம்</button>
-        <button class="chip" onclick="askQuick('இப்பாடலில் அமைந்துள்ள அணி நயங்களை விளக்குக.')">அணி நயம்</button>
-        <button class="chip" onclick="askQuick('இப்பாடலின் நடையில் 4 புதிய கவிதை வரிகள் எழுதுக.')">பாரதி நடையில் கவிதை</button>
+        <button class="chip" onclick="askQuick('இக்கதைப் பகுதியின் சுருக்கத்தைத் தருக.')">கதைச் சுருக்கம்</button>
+        <button class="chip" onclick="askQuick('இதில் பாரதியார் வலியுறுத்தும் சமுதாயக் கருத்து என்ன?')">சமுதாயக் கருத்து</button>
+        <button class="chip" onclick="askQuick('இப்பகுதியில் உள்ள கதைமாந்தர்களின் பண்புநலன்களை விளக்குக.')">கதைமாந்தர்கள்</button>
+        <button class="chip" onclick="askQuick('பாரதியாரின் உரைநடை மொழிநடை சிறப்பைக் கூறுக.')">மொழிநடை ஆய்வு</button>
       </div>
 
       <div class="chat-box" id="chatBox">
         <div class="msg ai">
-          வணக்கம்! இடதுபுறம் உள்ள பட்டியலிலிருந்து ஒரு கவிதையைத் தேர்ந்தெடுத்து, அதன் பொருள், யாப்பு அல்லது இலக்கிய நயம் குறித்து என்னிடம் கேளுங்கள்.
+          வணக்கம்! இடதுபுறம் உள்ள பட்டியலிலிருந்து பாரதியாரின் கதையைத் தேர்ந்தெடுத்து வாசியுங்கள்; அதன் கருத்து, கதைமாந்தர்கள், மொழிநடை குறித்து என்னிடம் கேளுங்கள்.
         </div>
       </div>
 
@@ -470,12 +370,12 @@
     </section>
   </div>
 
-  <!-- Settings Modal for Gemini / Groq API -->
+  <!-- Settings Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <h3>ஏஐ இணைப்பு அமைப்புகள் (Client-Side)</h3>
       <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.5rem;">
-        உங்கள் API திறவுகோல் (Key) உங்கள் உலாவியில் (LocalStorage) மட்டுமே பாதுகாப்பாகச் சேமிக்கப்படும்.
+        உங்கள் API திறவுகோல் உங்கள் உலாவியில் (LocalStorage) மட்டுமே சேமிக்கப்படும்.
       </p>
       <label for="aiProvider">ஏஐ சேவை (Provider)</label>
       <select id="aiProvider">
@@ -494,131 +394,161 @@
   </div>
 
   <script>
-    let allPoems = [];
-    let currentPoem = null;
-    let bookmarks = JSON.parse(localStorage.getItem('bharathi_bookmarks') || '[]');
-    let showOnlyBookmarks = false;
-    let currentFontSize = 1.25;
+    let catalog = [];
+    let activeMeta = null;
+    let sections = []; // ஒரு நூலில் பல அத்தியாயங்கள்/பக்கங்கள் இருந்தால் பிரித்துக் காட்ட
+    let currentSectionIdx = 0;
+    let currentFontSize = 1.15;
 
-    // Load poems.json
     async function initApp() {
       try {
-        const res = await fetch('poems.json');
-        allPoems = await res.json();
+        const res = await fetch('catalog.json');
+        catalog = await res.json();
       } catch (e) {
-        console.error('poems.json ஏற்ற முடியவில்லை:', e);
-        allPoems = [{
-          id: "fallback-1",
-          category: "தேசியப் பாடல்கள்",
-          title: "வந்தே மாதரம் என்போம்",
-          wikisource_url: "https://ta.wikisource.org/wiki/%E0%AE%AA%E0%AE%95%E0%AF%81%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81:%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%81%E0%AE%B1%E0%AE%BF%E0%AE%A4%E0%AF%8D%E0%AE%A4_%E0%AE%85%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%B5%E0%AE%A3%E0%AF%88%E0%AE%95%E0%AE%B3%E0%AF%8D",
-          lines: ["வந்தே மாதரம் என்போம் - எங்கள்", "மாநிலத் தாயை வணங்குதும் என்போம்!"],
-          meaning: "நம் தாய்நாட்டைப் போற்றி வணங்குவோம்.",
-          glossary: { "மாநிலம்": "பெரிய நிலப்பரப்பு" }
-        }];
-      }
-
-      populateCategories();
-      updateBookmarkCount();
-      renderPoemList(allPoems);
-      if (allPoems.length > 0) selectPoem(allPoems[0].id);
-    }
-
-    function populateCategories() {
-      const select = document.getElementById('categoryFilter');
-      const categories = [...new Set(allPoems.map(p => p.category))];
-      categories.forEach(cat => {
-        const opt = document.createElement('option');
-        opt.value = cat;
-        opt.textContent = cat;
-        select.appendChild(opt);
-      });
-    }
-
-    function filterPoems() {
-      const query = document.getElementById('searchInput').value.toLowerCase();
-      const cat = document.getElementById('categoryFilter').value;
-
-      const filtered = allPoems.filter(p => {
-        const matchesCat = (cat === 'ALL' || p.category === cat);
-        const matchesBookmark = (!showOnlyBookmarks || bookmarks.includes(p.id));
-        const inText = p.title.toLowerCase().includes(query) ||
-                       p.lines.join(' ').toLowerCase().includes(query) ||
-                       p.meaning.toLowerCase().includes(query);
-        return matchesCat && matchesBookmark && inText;
-      });
-
-      renderPoemList(filtered);
-    }
-
-    function renderPoemList(list) {
-      const ul = document.getElementById('poemList');
-      ul.innerHTML = '';
-      if (list.length === 0) {
-        ul.innerHTML = '<li style="padding:1rem; color:#6b7280; font-size:0.9rem;">பொருத்தமான கவிதைகள் இல்லை.</li>';
+        console.error('catalog.json ஏற்ற முடியவில்லை:', e);
+        document.getElementById('storyTitle').textContent = 'catalog.json கோப்பைக் காணவில்லை';
+        document.getElementById('storyContent').textContent = 'களஞ்சியத்தின் முதன்மை இடத்தில் catalog.json கோப்பு உள்ளதா எனச் சரிபார்க்கவும்.';
         return;
       }
 
-      list.forEach(poem => {
+      renderStoryList(catalog);
+      if (catalog.length > 0) {
+        selectStory(catalog[0]);
+      }
+    }
+
+    function filterStories() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = catalog.filter(item =>
+        item.title.toLowerCase().includes(q) ||
+        String(item.order).includes(q)
+      );
+      renderStoryList(filtered);
+    }
+
+    function renderStoryList(list) {
+      const ul = document.getElementById('storyList');
+      ul.innerHTML = '';
+      list.forEach(item => {
         const li = document.createElement('li');
-        li.className = 'poem-item' + (currentPoem && currentPoem.id === poem.id ? ' active' : '');
-        li.innerHTML = `${poem.title}<small>${poem.category}</small>`;
-        li.onclick = () => selectPoem(poem.id);
+        li.className = 'story-item' + (activeMeta && activeMeta.id === item.id ? ' active' : '');
+        li.innerHTML = `<span class="story-num">${String(item.order).padStart(3, '0')}</span><span>${item.title}</span>`;
+        li.onclick = () => selectStory(item);
         ul.appendChild(li);
       });
     }
 
-    function selectPoem(id) {
+    async function selectStory(item) {
       window.speechSynthesis.cancel();
       document.getElementById('speakBtn').textContent = '🔊 ஒலியாகக் கேள்';
+      activeMeta = item;
+      renderStoryList(catalog);
 
-      currentPoem = allPoems.find(p => p.id === id);
-      if (!currentPoem) return;
+      document.getElementById('storyTitle').textContent = item.title;
+      document.getElementById('storyContent').textContent = 'கதை ஏற்றப்படுகிறது...';
+      document.getElementById('pageNav').style.display = 'none';
 
-      document.getElementById('poemCategory').textContent = currentPoem.category;
-      document.getElementById('poemTitle').textContent = currentPoem.title;
-      document.getElementById('wikisourceLink').href = currentPoem.wikisource_url || 'https://ta.wikisource.org';
-      document.getElementById('poemLines').textContent = currentPoem.lines.join('\n');
-      document.getElementById('tabMeaning').textContent = currentPoem.meaning;
-
-      // Render Glossary
-      const gDiv = document.getElementById('tabGlossary');
-      if (currentPoem.glossary && Object.keys(currentPoem.glossary).length > 0) {
-        let rows = '';
-        for (const [word, desc] of Object.entries(currentPoem.glossary)) {
-          rows += `<tr><td>${word}</td><td>${desc}</td></tr>`;
-        }
-        gDiv.innerHTML = `<table class="glossary-table">${rows}</table>`;
-      } else {
-        gDiv.innerHTML = '<p>அருஞ்சொற்பொருள் தரவுகள் இல்லை.</p>';
+      try {
+        // GitHub Pages-இல் தமிழ் எழுத்துகள் கொண்ட கோப்புப் பெயர்களை encodeURI வழியாக அழைத்தல்
+        const res = await fetch(encodeURI(item.file));
+        const data = await res.json();
+        parseStoryData(data, item);
+      } catch (err) {
+        document.getElementById('storyContent').textContent = 'கோப்பை ஏற்றுவதில் பிழை: ' + err.message;
       }
-
-      updateBookmarkButton();
-      filterPoems();
     }
 
-    function switchTab(tabName, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('tabMeaning').style.display = tabName === 'meaning' ? 'block' : 'none';
-      document.getElementById('tabGlossary').style.display = tabName === 'glossary' ? 'block' : 'none';
+    function parseStoryData(data, item) {
+      sections = [];
+
+      // பல்வேறு JSON கட்டமைப்புகளைக் கையாளுதல்
+      if (Array.isArray(data)) {
+        data.forEach((sec, i) => {
+          const text = sec.content || sec.text || (Array.isArray(sec.lines) ? sec.lines.join('\n') : JSON.stringify(sec));
+          sections.push({ heading: sec.title || `பகுதி ${i + 1}`, text });
+        });
+      } else if (data.chapters && Array.isArray(data.chapters)) {
+        data.chapters.forEach((ch, i) => {
+          const text = ch.content || ch.text || (Array.isArray(ch.lines) ? ch.lines.join('\n') : '');
+          sections.push({ heading: ch.title || `அத்தியாயம் ${i + 1}`, text });
+        });
+      } else if (data.pages && Array.isArray(data.pages)) {
+        data.pages.forEach((pg, i) => {
+          const text = pg.content || pg.text || (Array.isArray(pg.lines) ? pg.lines.join('\n') : '');
+          sections.push({ heading: `பக்கம் ${pg.page_no || i + 1}`, text });
+        });
+      } else {
+        const fullText = data.content || data.text || (Array.isArray(data.lines) ? data.lines.join('\n') : '');
+        // நீளமான கதைகளை (எ.கா: ஞானரதம், சந்திரிகையின் கதை) வாசிக்க எளிதாக 3500 எழுத்துகளாகப் பிரித்தல்
+        if (fullText.length > 4000) {
+          const paragraphs = fullText.split('\n');
+          let chunk = '';
+          let part = 1;
+          for (const p of paragraphs) {
+            if ((chunk + p).length > 3500 && chunk.length > 0) {
+              sections.push({ heading: `பகுதி ${part++}`, text: chunk.trim() });
+              chunk = p + '\n';
+            } else {
+              chunk += p + '\n';
+            }
+          }
+          if (chunk.trim()) sections.push({ heading: `பகுதி ${part}`, text: chunk.trim() });
+        } else {
+          sections.push({ heading: item.title, text: fullText });
+        }
+      }
+
+      if (data.url || data.wikisource_url) {
+        document.getElementById('wikisourceLink').href = data.url || data.wikisource_url;
+      }
+
+      currentSectionIdx = 0;
+      renderCurrentSection();
+    }
+
+    function renderCurrentSection() {
+      if (sections.length === 0) return;
+      const sec = sections[currentSectionIdx];
+      document.getElementById('storyBadge').textContent =
+        sections.length > 1 ? `${sec.heading} (${currentSectionIdx + 1} / ${sections.length})` : 'முழுக் கதை';
+      document.getElementById('storyContent').textContent = sec.text;
+
+      const nav = document.getElementById('pageNav');
+      if (sections.length > 1) {
+        nav.style.display = 'flex';
+        document.getElementById('pageIndicator').textContent = `பகுதி ${currentSectionIdx + 1} / ${sections.length}`;
+        document.getElementById('prevBtn').disabled = currentSectionIdx === 0;
+        document.getElementById('nextBtn').disabled = currentSectionIdx === sections.length - 1;
+      } else {
+        nav.style.display = 'none';
+      }
+    }
+
+    function changeSection(delta) {
+      const next = currentSectionIdx + delta;
+      if (next >= 0 && next < sections.length) {
+        currentSectionIdx = next;
+        renderCurrentSection();
+        document.querySelector('.reader-panel').scrollTop = 0;
+      }
     }
 
     function changeFontSize(delta) {
       currentFontSize = Math.min(2.0, Math.max(0.95, currentFontSize + delta));
-      document.documentElement.style.setProperty('--poem-font-size', currentFontSize + 'rem');
+      document.documentElement.style.setProperty('--reader-font-size', currentFontSize + 'rem');
     }
 
-    function speakPoem() {
-      if (!currentPoem) return;
+    function speakText() {
+      if (sections.length === 0) return;
       if (window.speechSynthesis.speaking) {
         window.speechSynthesis.cancel();
         document.getElementById('speakBtn').textContent = '🔊 ஒலியாகக் கேள்';
         return;
       }
-      const utterance = new SpeechSynthesisUtterance(currentPoem.title + '. ' + currentPoem.lines.join(' '));
+      const text = sections[currentSectionIdx].text;
+      const utterance = new SpeechSynthesisUtterance(text.slice(0, 3000));
       utterance.lang = 'ta-IN';
-      utterance.rate = 0.92;
+      utterance.rate = 0.95;
       utterance.onend = () => {
         document.getElementById('speakBtn').textContent = '🔊 ஒலியாகக் கேள்';
       };
@@ -626,76 +556,40 @@
       window.speechSynthesis.speak(utterance);
     }
 
-    // Bookmarks
-    function toggleBookmark() {
-      if (!currentPoem) return;
-      const idx = bookmarks.indexOf(currentPoem.id);
-      if (idx === -1) bookmarks.push(currentPoem.id);
-      else bookmarks.splice(idx, 1);
-
-      localStorage.setItem('bharathi_bookmarks', JSON.stringify(bookmarks));
-      updateBookmarkButton();
-      updateBookmarkCount();
-      if (showOnlyBookmarks) filterPoems();
-    }
-
-    function updateBookmarkButton() {
-      const btn = document.getElementById('bookmarkBtn');
-      const isSaved = currentPoem && bookmarks.includes(currentPoem.id);
-      btn.textContent = isSaved ? '★ சேமிக்கப்பட்டது' : '☆ சேமி';
-    }
-
-    function updateBookmarkCount() {
-      document.getElementById('bookmarkFilterBtn').textContent = `சேமித்தவை (${bookmarks.length})`;
-    }
-
-    function toggleBookmarksOnly() {
-      showOnlyBookmarks = !showOnlyBookmarks;
-      const btn = document.getElementById('bookmarkFilterBtn');
-      btn.style.background = showOnlyBookmarks ? '#d97706' : 'rgba(255,255,255,0.18)';
-      filterPoems();
-    }
-
-    // Settings Modal
     function openSettings() {
       document.getElementById('aiProvider').value = localStorage.getItem('bharathi_ai_provider') || 'gemini';
       document.getElementById('apiKeyInput').value = localStorage.getItem('bharathi_ai_key') || '';
       document.getElementById('settingsModal').classList.add('open');
     }
 
-    function closeSettings() {
-      document.getElementById('settingsModal').classList.remove('open');
-    }
+    function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
 
     function saveSettings() {
-      const provider = document.getElementById('aiProvider').value;
-      const key = document.getElementById('apiKeyInput').value.trim();
-      localStorage.setItem('bharathi_ai_provider', provider);
-      localStorage.setItem('bharathi_ai_key', key);
+      localStorage.setItem('bharathi_ai_provider', document.getElementById('aiProvider').value);
+      localStorage.setItem('bharathi_ai_key', document.getElementById('apiKeyInput').value.trim());
       closeSettings();
       appendMessage('ai', 'ஏஐ அமைப்புகள் வெற்றிகரமாகச் சேமிக்கப்பட்டன.');
     }
 
-    // AI Chat Logic
-    function askQuick(promptText) {
-      document.getElementById('userQuery').value = promptText;
+    function askQuick(q) {
+      document.getElementById('userQuery').value = q;
       sendMessage();
     }
 
     function appendMessage(sender, text) {
-      const chatBox = document.getElementById('chatBox');
+      const box = document.getElementById('chatBox');
       const div = document.createElement('div');
       div.className = 'msg ' + sender;
       div.textContent = text;
-      chatBox.appendChild(div);
-      chatBox.scrollTop = chatBox.scrollHeight;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
       return div;
     }
 
     async function sendMessage() {
       const input = document.getElementById('userQuery');
       const query = input.value.trim();
-      if (!query || !currentPoem) return;
+      if (!query || sections.length === 0) return;
 
       appendMessage('user', query);
       input.value = '';
@@ -704,20 +598,17 @@
       const provider = localStorage.getItem('bharathi_ai_provider') || 'gemini';
 
       if (!apiKey) {
-        // Offline Fallback Response using local poem metadata
-        const fallbackReply = `[உள்ளமைக்கப்பட்ட குறிப்பு - நேரடி ஏஐ பதிலுக்கு மேலே உள்ள 'ஏஐ அமைப்புகள்' வழியாக API Key இணைக்கவும்]\n\n"${currentPoem.title}" பாடலின் மையக் கருத்து:\n${currentPoem.meaning}`;
-        appendMessage('ai', fallbackReply);
+        appendMessage('ai', 'நேரடி ஏஐ ஆய்வு பதிலுக்கு மேலே உள்ள "ஏஐ அமைப்புகள் (API)" பொத்தானை அழுத்தி உங்கள் Gemini அல்லது Groq API Key-ஐ உள்ளீடு செய்யவும்.');
         return;
       }
 
-      const loadingMsg = appendMessage('ai', 'ஆய்வு செய்கிறது...');
-      const systemPrompt = `நீங்கள் மகாகவி பாரதியார் இலக்கியம், தமிழ் யாப்பு இலக்கணம் மற்றும் அணி இலக்கணத்தில் தேர்ந்த தமிழ்ப் பேராசிரியர். நல்ல தமிழ் நடையில் தெளிவாகப் பதிலளிக்கவும்.
+      const loading = appendMessage('ai', 'ஆய்வு செய்கிறது...');
+      const currentText = sections[currentSectionIdx].text.slice(0, 6000);
+      const systemPrompt = `நீங்கள் மகாகவி பாரதியார் இலக்கியம் மற்றும் தமிழ் உரைநடை ஆய்வில் தேர்ந்த தமிழ்ப் பேராசிரியர். தெளிவான தமிழ் நடையில் விடையளிக்கவும்.
 
-தற்போது வாசிக்கப்படும் கவிதை:
-தலைப்பு: ${currentPoem.title}
-பிரிவு: ${currentPoem.category}
-பாடல் வரிகள்:
-${currentPoem.lines.join('\n')}`;
+தற்போது வாசிக்கப்படும் படைப்பு: ${activeMeta.title} (${sections[currentSectionIdx].heading})
+படைப்பின் உரை:
+${currentText}`;
 
       try {
         let answer = '';
@@ -727,14 +618,13 @@ ${currentPoem.lines.join('\n')}`;
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: `${systemPrompt}\n\nபயனர் கேள்வி: ${query}` }] }]
+              contents: [{ parts: [{ text: `${systemPrompt}\n\nகேள்வி: ${query}` }] }]
             })
           });
           const data = await res.json();
           if (data.error) throw new Error(data.error.message);
           answer = data.candidates[0].content.parts[0].text;
         } else {
-          // Groq API
           const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
             method: 'POST',
             headers: {
@@ -753,9 +643,9 @@ ${currentPoem.lines.join('\n')}`;
           if (data.error) throw new Error(data.error.message);
           answer = data.choices[0].message.content;
         }
-        loadingMsg.textContent = answer;
+        loading.textContent = answer;
       } catch (err) {
-        loadingMsg.textContent = 'பிழை ஏற்பட்டது: ' + err.message;
+        loading.textContent = 'பிழை ஏற்பட்டது: ' + err.message;
       }
     }
 

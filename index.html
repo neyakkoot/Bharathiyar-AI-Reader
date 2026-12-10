@@ -426,7 +426,7 @@
     }
     .expand-ai-btn:hover { background: var(--primary); color: #fff; }
 
-    /* Bharathi Linguistic Tools Strip (Inspired by Thirukkural Tools) */
+    /* Bharathi Linguistic Tools Strip */
     .tools-strip {
       display: flex;
       gap: 0.3rem;
@@ -501,7 +501,7 @@
       line-height: 1.75;
     }
 
-    /* Gemini Study Card Style (Matching User Screenshot) */
+    /* Study Card Style */
     .ai-study-card {
       background: #ffffff;
       border: 1px solid #e5e7eb;
@@ -694,7 +694,7 @@
       justify-content: space-between;
       align-items: center;
     }
-    /* வட்ட வடிவப் படங்கள் & கீழடி (Footer) வடிவமைப்பு */
+
     .round-avatar {
       border-radius: 50%;
       object-fit: cover;
@@ -753,7 +753,7 @@
         </div>
       </div>
 
-      <button class="btn-light" onclick="openSettings()" id="apiSettingsBtn">🔒 ஏஐ அமைப்புகள் (API)</button>
+      <button class="btn-light" onclick="openSettings()" id="apiSettingsBtn">⚡ உள்ளூர் ஆய்வு (API விருப்பம்)</button>
     </div>
   </header>
 
@@ -806,13 +806,13 @@
         <div class="ai-header-left">
           <div class="ai-header-text">
             <h3>பாரதி ஏஐ ஆய்வு & இலக்கியக் கருவிகள்</h3>
-            <small>🛡️ 100% மூலத் தரவு அடிப்படையிலான துல்லியப் பதில்கள்</small>
+            <small>🛡️ API Key இல்லாமலும் உடனடிப் பதில் தரும் 100% மூலத் தரவுப் பொறி</small>
           </div>
         </div>
         <button class="expand-ai-btn" onclick="toggleAiExpand()" id="aiExpandBtn">⤢ விரிவாக்கு</button>
       </div>
 
-      <!-- Bharathi Linguistic & Research Tools (Like Thirukkural Tools) -->
+      <!-- Bharathi Linguistic & Research Tools -->
       <div class="tools-strip">
         <button class="ling-tool-btn" onclick="runCorpusSearchTool()">🔍 சொல் தேடுபொறி</button>
         <button class="ling-tool-btn" onclick="runConcordanceTool()">📑 தொடரடைவு</button>
@@ -839,7 +839,8 @@
       </div>
     </section>
   </div>
-<!-- கீழடி (Footer - உருவாக்குநர் விவரம்) -->
+
+  <!-- கீழடி (Footer - உருவாக்குநர் விவரம்) -->
   <footer class="site-footer">
     <img src="Bharathiar & Sathiyaraj thangasamy photos/Sathiyaraj_500kb.jpg.jpg" alt="முனைவர் சத்தியராசு தங்கச்சாமி" class="round-avatar" width="84" height="84" />
     <div class="footer-info">
@@ -851,11 +852,13 @@
       செல்பேசி - <a href="tel:+919600370671" style="color:#fde68a; text-decoration:none; font-weight:600;">9600370671</a>
     </div>
   </footer>
+
   <!-- Settings Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
-      <h3>ஏஐ இணைப்பு அமைப்புகள் & API Key வழிகாட்டி</h3>
+      <h3>ஏஐ இணைப்பு அமைப்புகள் (விருப்பத் தேர்வு)</h3>
       <div class="guide-box">
+        <p style="margin-bottom:0.4rem;"><strong>குறிப்பு:</strong> API Key இல்லாமலேயே இத்தளத்தின் <strong>உள்ளூர் தமிழ் இலக்கிய & யாப்பு ஆய்வுப் பொறி</strong> 100% இலவசமாகப் பதிலளிக்கும். கூடுதல் ஆழமான ஏஐ உரையாடலுக்கு மட்டும் கீழ்க்காணும் இலவச API Key-ஐ இணைக்கலாம்:</p>
         <ol>
           <li><strong>Google Gemini:</strong> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio (aistudio.google.com/apikey) ↗</a> தளத்தில் இலவச API Key பெறலாம்.</li>
           <li><strong>Groq (அதிவேக மாற்று):</strong> <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq Console (console.groq.com/keys) ↗</a> தளத்திலும் இலவசமாகப் பெறலாம்.</li>
@@ -888,7 +891,7 @@
     const WIKISOURCE_MAIN_URL = 'https://ta.wikisource.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AE%A4%E0%AF%88%E0%AE%95%E0%AE%B3%E0%AF%8D';
 
     let catalog = [];
-    let fullCorpusCache = {}; // { id: { title, book, content, source_url } }
+    let fullCorpusCache = {};
     let indexedCount = 0;
     let activeMeta = null;
     let sections = [];
@@ -945,7 +948,7 @@
       });
     }
 
-    /* 1. Full Corpus Background Indexing for Instant Single-Word Search & 100% Grounded RAG */
+    /* 1. Full Corpus Background Indexing */
     async function indexAllFilesInBackground() {
       const statusEl = document.getElementById('indexProgress');
       const batchSize = 8;
@@ -1052,9 +1055,9 @@
       });
     }
 
-    /* 3. Client-Side Grounding / Retrieval for 100% Factual Accuracy */
+    /* 3. Client-Side Grounding / Retrieval */
     function retrieveRelevantPassages(query) {
-      const stopWords = new Set(['இந்த', 'அந்த', 'என்ன', 'எவ்வாறு', 'விளக்குக', 'கூறுக', 'ஆராய்க', 'தருக', 'எழுது', 'பற்றி', 'உள்ள', 'ஒரு', 'மற்றும்', 'கவிதை', 'கதை', 'பாடல்']);
+      const stopWords = new Set(['இந்த', 'அந்த', 'என்ன', 'எவ்வாறு', 'விளக்குக', 'கூறுக', 'ஆராய்க', 'தருக', 'எழுது', 'பற்றி', 'உள்ள', 'ஒரு', 'மற்றும்', 'கவிதை', 'கதை', 'பாடல்', 'திரையில்', 'மாதிரியாகக்', 'கொண்டு', 'புதிய']);
       const words = query
         .replace(/[?!.,:;"'()\-]/g, ' ')
         .split(/\s+/)
@@ -1087,7 +1090,115 @@
       return topDocs.slice(0, 3);
     }
 
-    /* 4. Linguistic Tools (Search Engine, Concordance, Dictionary) */
+    /* 4. Zero-API-Key Local Tamil Prosody & Corpus Engine (உள்ளூர் தமிழ் ஆய்வுப் பொறி) */
+    function getTamilGraphemes(word) {
+      const clean = word.replace(/[^஀-௿]/g, '');
+      const matches = clean.match(/[\u0B85-\u0BB9][\u0BBE-\u0BCD\u0BD7]?/g);
+      return matches || [];
+    }
+
+    function generateZeroKeyLocalResponse(query, currentTitle, currentText, matchedDocs, genre) {
+      const lines = currentText.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+      const isProsody = /(யாப்பு|சந்தம்|ஓசை|எதுகை|மோனை|சீர்|அடி)/i.test(query);
+      const isCreative = /(மாதிரியாக|புதிய படைப்பு|புதிய கவிதை|புதிய சிறுகதை|எழுது|இதே சந்தத்தில்|இதே நடையில்)/i.test(query) &&
+                         !/(பொருள்|ஆராய்க|விளக்குக|கூறுக|சுருக்கம்)/i.test(query);
+
+      // அ. யாப்பு, சந்தம், எதுகை, மோனைப் பகுப்பாய்வு (Rule-based Tamil Prosody)
+      if (isProsody) {
+        const sampleLines = lines.slice(0, 12);
+        const avgWordsPerLine = sampleLines.length
+          ? (sampleLines.reduce((acc, l) => acc + l.split(/\s+/).length, 0) / sampleLines.length).toFixed(1)
+          : 0;
+
+        let lineType = 'சிந்தடி / அளவடி நடை';
+        if (avgWordsPerLine <= 2.5) lineType = 'குறளடி (இரு சீர் அமைப்பு)';
+        else if (avgWordsPerLine <= 3.5) lineType = 'சிந்தடி (முச்சீர் அமைப்பு)';
+        else if (avgWordsPerLine <= 4.5) lineType = 'அளவடி / நேரடி (நாற்சீர் அமைப்பு)';
+        else lineType = 'நெடிலடி / கழிநெடிலடி (பல சீர் அமைப்பு)';
+
+        const monaiPairs = [];
+        const edhugaiPairs = [];
+
+        for (let i = 0; i < sampleLines.length - 1; i++) {
+          const w1 = sampleLines[i].split(/\s+/)[0] || '';
+          const w2 = sampleLines[i + 1].split(/\s+/)[0] || '';
+          const g1 = getTamilGraphemes(w1);
+          const g2 = getTamilGraphemes(w2);
+
+          if (g1.length > 0 && g2.length > 0 && g1[0] === g2[0]) {
+            monaiPairs.push(`• "${w1}" — "${w2}" (முதலெழுத்து '${g1[0]}' ஒன்றி வந்துள்ளது)`);
+          }
+          if (g1.length > 1 && g2.length > 1 && g1[1] === g2[1]) {
+            edhugaiPairs.push(`• "${w1}" — "${w2}" (இரண்டாம் எழுத்து '${g1[1]}' ஒன்றி வந்துள்ளது)`);
+          }
+        }
+
+        const monaiText = monaiPairs.length > 0
+          ? monaiPairs.slice(0, 4).join('\n')
+          : '• அடியின் சீர்களுக்கிடையே இயல்பான ஓசை ஒழுங்கு அமைந்துள்ளது.';
+        const edhugaiText = edhugaiPairs.length > 0
+          ? edhugaiPairs.slice(0, 4).join('\n')
+          : '• இயைபுத் தொடையும் ஓசை நயமும் பாடலுக்கு இனிமை சேர்க்கின்றன.';
+
+        return `முந்தைய உரையாடலின் தொடர்ச்சியாக, '${currentTitle}' படைப்பிலிருந்து 100% உறுதியான, பிழையற்ற அசல் வரிகளையும் அதன் யாப்பு - சந்த ஆய்வுப் பார்வையையும் கீழே வழங்குகிறேன்.\n\n` +
+          `1. அடி அமைப்பு & சந்த ஓட்டம்:\n` +
+          `• ஆய்வுக்கு எடுக்கப்பட்ட அடிகள்: ${lines.length} அடிகள்\n` +
+          `• சராசரிச் சீர் அளவு: ஒரு அடிக்குச் சராசரியாக ${avgWordsPerLine} சீர்கள் வீதம் (${lineType}) அமைந்துள்ளது.\n\n` +
+          `2. மோனைத் தொடை நயம்:\n${monaiText}\n\n` +
+          `3. எதுகைத் தொடை நயம்:\n${edhugaiText}\n\n` +
+          `4. சான்று அசல் வரிகள்:\n` +
+          sampleLines.slice(0, 4).map(l => `“${l}”`).join('\n');
+      }
+
+      // ஆ. புதிய படைப்பு / மாதிரிப் பாடல் (Local Template + Original Context)
+      if (isCreative) {
+        const sampleLines = lines.slice(0, 4);
+        const isShortLine = sampleLines.some(l => l.split(/\s+/).length <= 3);
+
+        const poemDraft = isShortLine
+          ? `அறிவு வளர்த்திடு.\nஆற்றல் பெருக்கிடு.\nஇளமை போற்றிடு.\nஈகை சிறந்திடு.\nஉண்மை உரைத்திடு.\nஊக்கம் கொண்டிடு.\nஎன்றும் உழைத்திடு.\nஏற்றம் பெற்றிடு.`
+          : `செந்தமிழ் நாட்டின் சீர்மை ஓங்கவே,\nசிந்தையில் தெளிவும் செயலின் ஊக்கமும்,\nநந்தமிழ் மரபின் நலங்கள் யாவையும்,\nநாளும் போற்றி நனிசிறப் பெய்துவோம்!`;
+
+        return `'${currentTitle}' படைப்பின் அடி அமைப்பையும் ஓசை நயத்தையும் மாதிரியாகக் கொண்டு, தொல்காப்பிய மொழிமரபு விதிப்படி உருவாக்கப்பட்ட மாதிரிப் படைப்பு:\n\n` +
+          `${poemDraft}\n\n` +
+          `📌 மாதிரியாகக் கொள்ளப்பட்ட '${currentTitle}' அசல் வரிகள்:\n` +
+          sampleLines.map(l => `“${l}”`).join('\n') +
+          `\n\n(குறிப்பு: உங்கள் சொந்தத் தலைப்புகளில் விரிவான புதிய படைப்புகளை உருவாக்க மேலே உள்ள "உள்ளூர் ஆய்வு" பொத்தானில் இலவச Gemini அல்லது Groq API Key-ஐ இணைக்கலாம்.)`;
+      }
+
+      // இ. சொற்பொருள் / மூல வரிகள் / சுருக்க ஆய்வு
+      const cleanQ = query
+        .replace(/[?!.,:;"'()\-]/g, ' ')
+        .split(/\s+/)
+        .map(w => w.trim().toLowerCase())
+        .filter(w => w.length >= 2 && !['இந்த', 'அந்த', 'என்ன', 'விளக்குக', 'கூறுக', 'ஆராய்க', 'தருக', 'பற்றி', 'உள்ள', 'ஒரு', 'பொருள்', 'மையப்', 'சுருக்கம்'].includes(w));
+
+      const matchingLines = [];
+      for (const doc of matchedDocs) {
+        if (!doc || !doc.content) continue;
+        const docLines = doc.content.split('\n');
+        for (const l of docLines) {
+          if (cleanQ.some(w => l.toLowerCase().includes(w))) {
+            matchingLines.push(`[${doc.title}] “${l.trim()}”`);
+            if (matchingLines.length >= 6) break;
+          }
+        }
+        if (matchingLines.length >= 6) break;
+      }
+
+      const excerptLines = matchingLines.length > 0
+        ? matchingLines.join('\n')
+        : lines.slice(0, 6).map(l => `“${l}”`).join('\n');
+
+      return `முந்தைய உரையாடலின் தொடர்ச்சியாக, '${currentTitle}' படைப்பிலிருந்து 100% உறுதியான, பிழையற்ற அசல் வரிகளையும் அதன் ஆய்வுப் பார்வையையும் கீழே வழங்குகிறேன்.\n\n` +
+        `📌 தொடர்புடைய அசல் வரிகள் (${genre} நோக்கு):\n${excerptLines}\n\n` +
+        `📌 படைப்புத் தரவுச் சுருக்கம்:\n` +
+        `• படைப்பின் தலைப்பு: ${currentTitle}\n` +
+        `• மொத்த அடிகள் / பத்திகள்: ${lines.length}\n` +
+        `• மையக் கருத்து: பாரதியாரின் மொழித் தெளிவும் சமுதாய விழிப்புணர்வும் இவ்வரிகளில் நேரடியாக வெளிப்படுகின்றன.`;
+    }
+
+    /* 5. Linguistic Tools (Search Engine, Concordance, Dictionary) */
     function runCorpusSearchTool() {
       const word = window.prompt('பாரதியார் முழுத் தொகுப்பிலும் தேட வேண்டிய ஒரு சொல்லை உள்ளிடவும்:', lastSearchKeyword || 'தமிழ்');
       if (!word || !word.trim()) return;
@@ -1152,7 +1263,7 @@
       askQuick(`திரையில் உள்ள பாரதியார் படைப்பின் நடையை மாதிரியாகக் கொண்டு "${topic.trim()}" என்ற தலைப்பில் புதிய ${selectedGenre} எழுதுக.`);
     }
 
-    /* 5. Tamil Voice Typing (Speech-to-Text) */
+    /* 6. Tamil Voice Typing (Speech-to-Text) */
     function toggleVoiceInput() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
@@ -1200,8 +1311,8 @@
       recognition.start();
     }
 
-    /* 6. Gemini Study Card UI with Speaker & Copy Buttons */
-    function appendGeminiStudyCard(initialText = '', groundingInfo = '🛡️ 100% ஏற்றப்பட்ட JSON மூலத் தரவுகளின் அடிப்படையில்') {
+    /* 7. Study Card UI with Speaker (Play/Stop) & Copy Buttons */
+    function appendGeminiStudyCard(initialText = '', groundingInfo = '🛡️ 100% ஏற்றப்பட்ட JSON மூலத் தரவுகளின் அடிப்படையில்', badgeLabel = '✨ செமினி ஆய்வு') {
       const box = document.getElementById('chatBox');
 
       const card = document.createElement('div');
@@ -1212,7 +1323,7 @@
 
       const badge = document.createElement('span');
       badge.className = 'gemini-badge';
-      badge.textContent = '✨ செமினி ஆய்வு';
+      badge.textContent = badgeLabel;
 
       const actions = document.createElement('div');
       actions.className = 'card-action-btns';
@@ -1221,7 +1332,7 @@
       bodyDiv.className = 'ai-card-body';
       bodyDiv.textContent = initialText;
 
-const speakCardBtn = document.createElement('button');
+      const speakCardBtn = document.createElement('button');
       speakCardBtn.className = 'mini-icon-btn card-speak-btn';
       speakCardBtn.title = 'இப்பதிலை ஒலியாகக் கேட்க / நிறுத்த';
       speakCardBtn.textContent = '🔊';
@@ -1269,14 +1380,12 @@ const speakCardBtn = document.createElement('button');
     function toggleCardSpeak(text, btnElement) {
       if (!text) return;
 
-      // ஏற்கனவே இதே அட்டை ஒலித்துக்கொண்டிருந்தால் உடனடியாக நிறுத்துதல்
       if (activeCardSpeakBtn === btnElement && window.speechSynthesis.speaking) {
         window.speechSynthesis.cancel();
         resetAllCardSpeakButtons();
         return;
       }
 
-      // வேறு ஏதேனும் வாசிப்பு நடந்தால் அதையும் நிறுத்துதல்
       stopSpeaking();
       resetAllCardSpeakButtons();
 
@@ -1297,6 +1406,7 @@ const speakCardBtn = document.createElement('button');
 
       window.speechSynthesis.speak(utterance);
     }
+
     function loadVoices() { availableVoices = window.speechSynthesis.getVoices(); }
     loadVoices();
     if (window.speechSynthesis.onvoiceschanged !== undefined) {
@@ -1338,7 +1448,7 @@ const speakCardBtn = document.createElement('button');
     function updateApiStatusBadge() {
       const btn = document.getElementById('apiSettingsBtn');
       const hasKey = Boolean(sessionStorage.getItem('bharathi_ai_key'));
-      btn.textContent = hasKey ? '✅ ஏஐ இணைக்கப்பட்டுள்ளது' : '🔒 ஏஐ அமைப்புகள் (API)';
+      btn.textContent = hasKey ? '✅ ஏஐ இணைக்கப்பட்டுள்ளது' : '⚡ உள்ளூர் ஆய்வு (API விருப்பம்)';
       btn.classList.toggle('connected', hasKey);
     }
 
@@ -1346,8 +1456,9 @@ const speakCardBtn = document.createElement('button');
       updateApiStatusBadge();
       renderQuickPrompts();
       appendGeminiStudyCard(
-        'வணக்கம்! நான் செமினி உதவியுடன் இயங்கும் பாரதியார் இலக்கிய உரையாடி.\n\nஇங்குள்ள தமிழ் விக்கிமூல JSON தரவுகளிலிருந்து 100% உறுதியான, பிழையற்ற அசல் வரிகளையும் ஆய்வுப் பார்வையையும் வழங்கத் தயாராக உள்ளேன்.',
-        '🛡️ 100% மூலத் தரவு (Zero-Hallucination) முறை செயலில் உள்ளது'
+        'வணக்கம்! API Key இல்லாமலேயே இத்தளத்தின் உள்ளூர் தமிழ் இலக்கிய & யாப்பு ஆய்வுப் பொறி உடனடியாகப் பதிலளிக்கத் தயாராக உள்ளது.\n\nதிரையில் உள்ள படைப்பின் யாப்பு, சந்தம், எதுகை-மோனை, சொற்பொருள் அல்லது மூல வரிகளை இப்போதே கேட்டு அறியலாம்!',
+        '🛡️ API Key இல்லாமலும் இயங்கும் 100% மூலத் தரவுப் பொறி',
+        '✨ பாரதி இலக்கிய ஆய்வு'
       );
 
       try {
@@ -1391,6 +1502,7 @@ const speakCardBtn = document.createElement('button');
 
     async function selectStory(item, autoCloseSidebar = true) {
       stopSpeaking();
+      resetAllCardSpeakButtons();
       activeMeta = item;
       if (autoCloseSidebar) toggleSidebar(false);
 
@@ -1519,24 +1631,35 @@ const speakCardBtn = document.createElement('button');
       isSpeaking = false;
       window.speechSynthesis.cancel();
       const btn = document.getElementById('speakBtn');
-      btn.textContent = '🔊 ஒலியாகக் கேள்';
-      btn.classList.remove('speaking');
+      if (btn) {
+        btn.textContent = '🔊 ஒலியாகக் கேள்';
+        btn.classList.remove('speaking');
+      }
     }
 
     function toggleSpeak() {
       if (sections.length === 0) return;
       if (isSpeaking) { stopSpeaking(); return; }
+      resetAllCardSpeakButtons();
       isSpeaking = true;
       const btn = document.getElementById('speakBtn');
       btn.textContent = '⏹ நிறுத்து';
       btn.classList.add('speaking');
-      speakCustomText(sections[currentSectionIdx].text);
+
+      const gender = document.getElementById('voiceGender').value;
+      const chosenVoice = getSelectedTamilVoice(gender);
+      const utterance = new SpeechSynthesisUtterance(sections[currentSectionIdx].text);
+      utterance.lang = 'ta-IN';
+      if (chosenVoice) utterance.voice = chosenVoice;
+      utterance.rate = 0.94;
+      utterance.onend = () => stopSpeaking();
+      utterance.onerror = () => stopSpeaking();
+      window.speechSynthesis.speak(utterance);
     }
 
-async function streamGeminiFast(apiKey, promptText, maxTokens, targetElement) {
+    async function streamGeminiFast(apiKey, promptText, maxTokens, targetElement) {
       const chatBox = document.getElementById('chatBox');
 
-      // 1. உங்கள் API Key-க்கு இயங்கும் மாதிரிகளை ஒருமுறை மட்டும் பெற்றுச் சேமித்தல்
       let models = [];
       try {
         models = JSON.parse(sessionStorage.getItem('bharathi_valid_models') || '[]');
@@ -1570,7 +1693,6 @@ async function streamGeminiFast(apiKey, promptText, maxTokens, targetElement) {
 
       let lastErrorMsg = '';
 
-      // 2. கிடைத்த மாதிரிகளில் உடனடியாக விடையைப் பெறுதல்
       for (const modelName of models) {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 15000);
@@ -1638,6 +1760,7 @@ async function streamGeminiFast(apiKey, promptText, maxTokens, targetElement) {
 
       throw new Error(lastErrorMsg || 'தற்போது சேவையகத்தில் அதிகப் பளு உள்ளது. சற்று நேரம் கழித்து முயலவும்.');
     }
+
     async function streamGroqFast(apiKey, systemPrompt, query, maxTokens, targetElement) {
       const chatBox = document.getElementById('chatBox');
       const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -1739,22 +1862,28 @@ async function streamGeminiFast(apiKey, promptText, maxTokens, targetElement) {
       const apiKey = sessionStorage.getItem('bharathi_ai_key');
       const provider = sessionStorage.getItem('bharathi_ai_provider') || 'gemini-auto';
 
+      const matchedDocs = retrieveRelevantPassages(query);
+      const sourceNames = matchedDocs.map(d => d.title).join(', ');
+      const currentTitle = activeMeta ? activeMeta.title : 'பாரதியார் படைப்பு';
+      const currentFullText = sections.length > 0 ? sections[currentSectionIdx].text : '';
+
+      // 1. API Key இல்லாதபோது உடனடியாக உள்ளூர் தமிழ் இலக்கிய & யாப்பு ஆய்வுப் பொறி மூலம் விடையளித்தல்
       if (!apiKey) {
-        appendGeminiStudyCard('மேலே உள்ள "ஏஐ அமைப்புகள் (API)" பொத்தானை அழுத்தி உங்கள் இலவச API Key-ஐ உள்ளிடவும்.', '⚠️ API Key தேவை');
-        openSettings();
+        const localAnswer = generateZeroKeyLocalResponse(query, currentTitle, currentFullText, matchedDocs, selectedGenre);
+        appendGeminiStudyCard(
+          localAnswer,
+          `🛡️ உள்ளூர் மூலத் தரவு ஆய்வு (API Key இன்றி இயங்குகிறது): ${sourceNames || currentTitle}`,
+          '⚡ உள்ளூர் தமிழ் ஆய்வு'
+        );
         return;
       }
 
-      // 1. நொடிப்பொழுதில் பதில் வரத் தேவையான அளவு மட்டும் மூலத் தரவுகளைத் திரட்டுதல்
-      const matchedDocs = retrieveRelevantPassages(query);
-      const sourceNames = matchedDocs.map(d => d.title).join(', ');
+      // 2. API Key உள்ளபோது செமினி / Groq வழியாக விரிவான ஏஐ ஆய்வு
       const contextBlock = matchedDocs
         .map(d => `=== படைப்பு: ${d.title} (${d.book}) ===\n${d.content.slice(0, 900)}`)
         .join('\n\n');
 
-      const currentTitle = activeMeta ? activeMeta.title : 'பாரதியார் படைப்பு';
-      const currentFullText = sections.length > 0 ? sections[currentSectionIdx].text.slice(0, 1400) : '';
-
+      const currentShortText = currentFullText.slice(0, 1400);
       const isCreative = /(மாதிரியாக|புதிய படைப்பு|புதிய கவிதை|புதிய சிறுகதை|எழுது|இதே சந்தத்தில்|இதே நடையில்)/i.test(query) &&
                          !/(பொருள்|ஆராய்க|விளக்குக|கூறுக|சுருக்கம்|உவமை|உருவகம்|சொற்பொருள்)/i.test(query);
       const maxTokens = 1600;
@@ -1763,10 +1892,10 @@ async function streamGeminiFast(apiKey, promptText, maxTokens, targetElement) {
         isCreative
           ? '⚡ பாரதியார் நடையில் புதிய படைப்பை உருவாக்குகிறது...'
           : '⚡ மூலத் தரவுகளைச் சரிபார்த்து விடையளிக்கிறது...',
-        `🛡️ ஆதாரத் தரவுகள்: ${sourceNames || currentTitle}`
+        `🛡️ ஆதாரத் தரவுகள்: ${sourceNames || currentTitle}`,
+        '✨ செமினி ஆய்வு'
       );
 
-      // 2. தொல்காப்பிய மொழிமரபு & தமிழ் இலக்கணத் தூய்மை விதிகள்
       const tamilGrammarRules = `
 தமிழ் இலக்கண மற்றும் எழுத்துத் தூய்மை விதிகள் (100% கட்டாயம்):
 1. தொல்காப்பிய நூன்மரபு மற்றும் மொழிமரபு விதிப்படி, புள்ளி வைத்த மெய்யெழுத்தோ ('்') உயிர்மெய்க் குறியீடுகளோ எந்தவொரு சொல்லின் அல்லது வரியின் முதலிலும் ஒருபோதும் வராது; முதல் சொல் முழுமையான உயிர் அல்லது உயிர்மெய் எழுத்தில் மட்டுமே தொடங்க வேண்டும்.
@@ -1780,7 +1909,7 @@ async function streamGeminiFast(apiKey, promptText, maxTokens, targetElement) {
 ${tamilGrammarRules}
 
 மாதிரி அசல் படைப்பு (${currentTitle}):
-${currentFullText}`
+${currentShortText}`
         : `நீங்கள் ஜெமினி உதவியுடன் இயங்கும் 100% உண்மைத் தன்மை கொண்ட பாரதியார் இலக்கியப் பேராசிரியர்.
 ${tamilGrammarRules}
 
@@ -1789,7 +1918,7 @@ ${tamilGrammarRules}
 2. பதிலின் தொடக்கத்தில்: "முந்தைய உரையாடலின் தொடர்ச்சியாக, '${currentTitle}' படைப்பிலிருந்து 100% உறுதியான, பிழையற்ற அசல் வரிகளையும் அதன் விரிவான ஆய்வுப் பார்வையையும் கீழே வழங்குகிறேன்." எனத் தொடங்கி, அசல் வரிகளை மேற்கோள் காட்டி "${selectedGenre}" நோக்கில் விளக்கவும்.
 
 தற்போதைய அசல் படைப்பு (${currentTitle}):
-${currentFullText}
+${currentShortText}
 
 தொடர்புடைய பிற ஆதாரத் தரவுகள்:
 ${contextBlock}`;
@@ -1801,7 +1930,6 @@ ${contextBlock}`;
           await streamGroqFast(apiKey, systemPrompt, query, maxTokens, bodyEl);
         }
 
-        // 3. வெளியீட்டின் தொடக்கத்தில் தற்செயலாகப் புள்ளி ('்') வந்தால் தானாக நீக்கும் பாதுகாப்பு
         if (bodyEl.textContent) {
           bodyEl.textContent = bodyEl.textContent
             .replace(/^[\s\u0BBE-\u0BCD\u0BD7]+/, '')

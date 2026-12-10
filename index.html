@@ -1503,41 +1503,48 @@
       speakCustomText(sections[currentSectionIdx].text);
     }
 
-async function getFastGeminiModels(apiKey) {
-      const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`;
-      const res = await fetch(listUrl);
-      const data = await res.json();
-      if (data.error) throw new Error(data.error.message);
-
-      const supported = (data.models || [])
-        .filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes('generateContent') && !/vision|image|embedding|tts|thinking/i.test(m.name))
-        .map(m => m.name);
-
-      const score = (n) => {
-        if (n.includes('2.0-flash')) return 1;
-        if (n.includes('2.5-flash')) return 2;
-        if (n.includes('1.5-flash')) return 3;
-        if (n.includes('flash')) return 4;
-        return 6;
-      };
-      return supported.sort((a, b) => score(a) - score(b)).slice(0, 4);
-    }
-    async function streamGeminiFast(apiKey, promptText, maxTokens, targetElement) {
-      const models = await getFastGeminiModels(apiKey);
+async function streamGeminiFast(apiKey, promptText, maxTokens, targetElement) {
+      // மாதிரிப் பட்டியலைத் தேடாமல் நேரடியாக அதிவேக Flash மாதிரிகளைப் பயன்படுத்துதல்
+      const fastModels = [
+        'models/gemini-2.5-flash-lite',
+        'models/gemini-2.0-flash',
+        'models/gemini-2.5-flash'
+      ];
       const chatBox = document.getElementById('chatBox');
 
-      for (const modelResourceName of models) {
+      for (const modelName of fastModels) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
+
         try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/${modelResourceName}:streamGenerateContent?alt=sse&key=${apiKey}`;
-          const res = await fetch(url, {
+          const url = `https://generativelanguage.googleapis.com/v1beta/${modelName}:streamGenerateContent?alt=sse&key=${apiKey}`;
+          const payload = {
+            contents: [{ parts: [{ text: promptText }] }],
+            generationConfig: {
+              maxOutputTokens: maxTokens,
+              temperature: 0.4,
+              thinkingConfig: { thinkingBudget: 0 }
+            }
+          };
+
+          let res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: promptText }] }],
-              generationConfig: { maxOutputTokens: maxTokens, temperature: 0.25 }
-            })
+            body: JSON.stringify(payload),
+            signal: controller.signal
           });
 
+          if (res.status === 400 || res.status === 404) {
+            delete payload.generationConfig.thinkingConfig;
+            res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+              signal: controller.signal
+            });
+          }
+
+          clearTimeout(timeoutId);
           if (!res.ok) continue;
 
           const reader = res.body.getReader();
@@ -1567,9 +1574,11 @@ async function getFastGeminiModels(apiKey) {
             }
           }
           if (fullAnswer.trim()) return fullAnswer;
-        } catch (e) {}
+        } catch (e) {
+          clearTimeout(timeoutId);
+        }
       }
-      throw new Error('தற்போது சேவையகத்தில் அதிகப் பளு உள்ளது. சற்று நேரம் கழித்து முயலவும் அல்லது Groq API Key பயன்படுத்தவும்.');
+      throw new Error('தற்போது கூகுள் சேவையகத்தில் அதிகப் பளு உள்ளது. உடனடிப் பதிலுக்கு ஏஐ அமைப்புகளில் இலவச Groq API Key-ஐப் பயன்படுத்தலாம்.');
     }
 
     async function streamGroqFast(apiKey, systemPrompt, query, maxTokens, targetElement) {
@@ -1581,7 +1590,7 @@ async function getFastGeminiModels(apiKey) {
           model: 'llama-3.3-70b-versatile',
           stream: true,
           max_tokens: maxTokens,
-          temperature: 0.25,
+          temperature: 0.4,
           messages: [
             { role: 'system', content: systemPrompt },
             { role: 'user', content: query }
@@ -1679,24 +1688,24 @@ async function getFastGeminiModels(apiKey) {
         return;
       }
 
-      // 1. ஏற்றப்பட்ட JSON தரவுகளிலிருந்து தொடர்புடைய அசல் பகுதிகளைத் திரட்டுதல்
+      // 1. நொடிப்பொழுதில் பதில் வரத் தேவையான அளவு மட்டும் மூலத் தரவுகளைத் திரட்டுதல்
       const matchedDocs = retrieveRelevantPassages(query);
       const sourceNames = matchedDocs.map(d => d.title).join(', ');
       const contextBlock = matchedDocs
-        .map(d => `=== படைப்பு: ${d.title} (${d.book}) ===\n${d.content.slice(0, 2200)}`)
+        .map(d => `=== படைப்பு: ${d.title} (${d.book}) ===\n${d.content.slice(0, 900)}`)
         .join('\n\n');
 
       const currentTitle = activeMeta ? activeMeta.title : 'பாரதியார் படைப்பு';
-      const currentFullText = sections.length > 0 ? sections[currentSectionIdx].text.slice(0, 2800) : '';
+      const currentFullText = sections.length > 0 ? sections[currentSectionIdx].text.slice(0, 1400) : '';
 
       const isCreative = /(மாதிரியாக|புதிய படைப்பு|புதிய கவிதை|புதிய சிறுகதை|எழுது|இதே சந்தத்தில்|இதே நடையில்)/i.test(query) &&
                          !/(பொருள்|ஆராய்க|விளக்குக|கூறுக|சுருக்கம்|உவமை|உருவகம்|சொற்பொருள்)/i.test(query);
-      const maxTokens = 2048;
+      const maxTokens = 1600;
 
       const bodyEl = appendGeminiStudyCard(
         isCreative
-          ? '✍️ தமிழ் இலக்கண விதிப்படி பாரதியார் நடையில் புதிய படைப்பை உருவாக்குகிறது...'
-          : '🔍 மூலத் தரவுகளைச் சரிபார்த்து 100% உறுதியான ஆய்வுப் பார்வையை உருவாக்குகிறது...',
+          ? '⚡ பாரதியார் நடையில் புதிய படைப்பை உருவாக்குகிறது...'
+          : '⚡ மூலத் தரவுகளைச் சரிபார்த்து விடையளிக்கிறது...',
         `🛡️ ஆதாரத் தரவுகள்: ${sourceNames || currentTitle}`
       );
 

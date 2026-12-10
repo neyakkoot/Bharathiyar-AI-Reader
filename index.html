@@ -451,7 +451,7 @@
     </section>
   </div>
 
-  <!-- Settings Modal with Session Storage & Clear Key -->
+  <!-- Settings Modal with Updated Gemini 3.5 Flash-Lite -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <h3>ஏஐ இணைப்பு அமைப்புகள்</h3>
@@ -459,9 +459,10 @@
         <strong>பாதுகாப்பு உறுதிமொழி:</strong> உங்கள் API Key எந்தச் சேவையகத்திற்கும் அனுப்பப்படாது. இது தற்போதைய உலாவித் தாவலில் (Session Storage) மட்டுமே தற்காலிகமாகச் சேமிக்கப்படும்; தாவலை மூடியவுடன் தானாக அழிந்துவிடும்.
       </div>
 
-      <label for="aiProvider">ஏஐ சேவை (Provider)</label>
+      <label for="aiProvider">ஏஐ சேவை & மாதிரி (Model)</label>
       <select id="aiProvider">
-        <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
+        <option value="gemini-3.5-flash-lite">Google Gemini 3.5 Flash-Lite (பரிந்துரைக்கப்பட்டது)</option>
+        <option value="gemini-3.5-flash">Google Gemini 3.5 Flash</option>
         <option value="groq">Groq (llama-3.3-70b-versatile)</option>
       </select>
 
@@ -786,9 +787,8 @@
       speakNextSentence();
     }
 
-    // SessionStorage-based Settings Modal
     function openSettings() {
-      document.getElementById('aiProvider').value = sessionStorage.getItem('bharathi_ai_provider') || 'gemini';
+      document.getElementById('aiProvider').value = sessionStorage.getItem('bharathi_ai_provider') || 'gemini-3.5-flash-lite';
       document.getElementById('apiKeyInput').value = sessionStorage.getItem('bharathi_ai_key') || '';
       document.getElementById('settingsModal').classList.add('open');
     }
@@ -842,7 +842,7 @@
       input.value = '';
 
       const apiKey = sessionStorage.getItem('bharathi_ai_key');
-      const provider = sessionStorage.getItem('bharathi_ai_provider') || 'gemini';
+      const provider = sessionStorage.getItem('bharathi_ai_provider') || 'gemini-3.5-flash-lite';
 
       if (!apiKey) {
         appendMessage('ai', 'நேரடி ஏஐ ஆய்வு பதிலுக்கு மேலே உள்ள "ஏஐ அமைப்புகள் (API)" பொத்தானை அழுத்தி உங்கள் Gemini அல்லது Groq API Key-ஐ உள்ளீடு செய்யவும்.');
@@ -859,8 +859,8 @@ ${currentText}`;
 
       try {
         let answer = '';
-        if (provider === 'gemini') {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+        if (provider.startsWith('gemini')) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${provider}:generateContent?key=${apiKey}`;
           const res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

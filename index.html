@@ -33,7 +33,6 @@
       line-height: 1.8;
     }
 
-    /* Birthday Celebration Top Ribbon */
     .birthday-ribbon {
       background: linear-gradient(90deg, #78350f, #b45309, #d97706, #b45309, #78350f);
       color: #fffbeb;
@@ -64,7 +63,6 @@
       gap: 0.9rem;
     }
 
-    /* Bharathiyar Emblem / Seal */
     .bharathi-seal {
       display: flex;
       align-items: center;
@@ -132,7 +130,6 @@
     }
     .btn-danger:hover { background: #fecaca; }
 
-    /* Grid Layout */
     .app-container {
       display: grid;
       grid-template-columns: 290px 1fr 375px;
@@ -156,7 +153,6 @@
       .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 280px; }
     }
 
-    /* Sidebar */
     .sidebar {
       background: #fff;
       border-right: 1px solid var(--border);
@@ -211,7 +207,6 @@
       min-width: 28px;
     }
 
-    /* Center Reader */
     .reader-panel {
       padding: 1.4rem 1.6rem;
       overflow-y: auto;
@@ -308,7 +303,6 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Right AI Study Panel */
     .ai-panel {
       background: #fff;
       border-left: 1px solid var(--border);
@@ -423,7 +417,6 @@
       font-size: 0.86rem;
     }
 
-    /* Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -475,7 +468,6 @@
 </head>
 <body>
 
-  <!-- Birthday Celebration Banner -->
   <div class="birthday-ribbon">
     🪔 மகாகவி சுப்பிரமணிய பாரதியார் பிறந்தநாள் (திசம்பர் 11) சிறப்பு இலக்கிய வாசிப்பு & செய்யறிவு ஆய்வுத் தளம் 🪔
   </div>
@@ -490,7 +482,6 @@
     </div>
 
     <div style="display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap;">
-      <!-- Bharathiyar Official Literary Seal / Emblem -->
       <div class="bharathi-seal" title="மகாகவி பாரதியார் முத்திரை">
         <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="32" cy="32" r="30" fill="#78350f" stroke="#fbbf24" stroke-width="2.5"/>
@@ -511,13 +502,11 @@
   </header>
 
   <div class="app-container" id="appContainer">
-    <!-- Left Collapsible Sidebar -->
     <aside class="sidebar" id="sidebar">
       <input type="text" id="searchInput" class="search-box" placeholder="படைப்புத் தலைப்பு தேடுக..." oninput="filterStories()" />
       <ul id="storyList" class="story-list"></ul>
     </aside>
 
-    <!-- Center Reader -->
     <main class="reader-panel">
       <div class="reader-card">
         <div class="story-meta">
@@ -546,7 +535,6 @@
       </div>
     </main>
 
-    <!-- Right Multi-Genre AI Panel -->
     <section class="ai-panel">
       <div class="ai-header-card">
         <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
@@ -556,11 +544,10 @@
         </svg>
         <div class="ai-header-text">
           <h3>பாரதி ஏஐ ஆய்வு உதவியாளர்</h3>
-          <small>கவிதை, கதை, புதினம், கட்டுரை, வரலாறு ஆகிய வடிவங்களில் ஆய்வு செய்யலாம்</small>
+          <small>அதிவேக நேரடி ஆய்வு (கவிதை, கதை, புதினம், கட்டுரை, வரலாறு)</small>
         </div>
       </div>
 
-      <!-- Literary Form Selector -->
       <div class="genre-bar-label">ஆய்வு வடிவத்தைத் தேர்ந்தெடுக்கவும்:</div>
       <div class="genre-tabs" id="genreTabs">
         <button class="genre-btn active" onclick="setGenre('கதை', this)">📖 கதை</button>
@@ -570,14 +557,13 @@
         <button class="genre-btn" onclick="setGenre('வரலாறு', this)">🏛️ வரலாறு</button>
       </div>
 
-      <!-- Dynamic Quick Prompts -->
       <div class="quick-prompts" id="quickPromptsContainer"></div>
 
       <div class="chat-box" id="chatBox">
         <div class="msg ai">
           வணக்கம்! மகாகவி பாரதியாரின் பிறந்தநாள் நல்வாழ்த்துகள்! 🪔
 
-இடதுபுறம் உள்ள பட்டியலிலிருந்து பாரதியாரின் படைப்பைத் தேர்ந்தெடுத்து வாசியுங்கள்; மேலே உள்ள <strong>கவிதை, கதை, புதினம், கட்டுரை, வரலாறு</strong> ஆகிய வடிவங்களைத் தேர்ந்தெடுத்து அதன் கருத்து, பாத்திரங்கள், மொழிநடை, வரலாற்றுப் பின்னணி குறித்து என்னிடம் கேளுங்கள்.
+இடதுபுறப் பட்டியலிலிருந்து படைப்பைத் தேர்ந்தெடுத்து, மேலே உள்ள வடிவத்தை அழுத்தினால் <strong>உடனடியாக</strong> சுருக்கமான ஆய்வு விடை கிடைக்கும்.
         </div>
       </div>
 
@@ -588,7 +574,6 @@
     </section>
   </div>
 
-  <!-- Settings Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <h3>ஏஐ இணைப்பு அமைப்புகள்</h3>
@@ -598,7 +583,7 @@
 
       <label for="aiProvider">ஏஐ சேவை (Provider)</label>
       <select id="aiProvider">
-        <option value="gemini-auto">Google Gemini (தானியங்கி மாற்று மாதிரித் தேர்வு)</option>
+        <option value="gemini-auto">Google Gemini (அதிவேக நேரடி ஒழுக்கு)</option>
         <option value="groq">Groq (llama-3.3-70b-versatile)</option>
       </select>
 
@@ -978,9 +963,9 @@
       speakNextSentence();
     }
 
-    // அனுமதிக்கப்பட்ட அனைத்து Gemini மாதிரிகளையும் வரிசைப்படுத்திப் பெறுதல் (Fallback-க்காக)
-    async function getOrderedGeminiModels(apiKey) {
-      const cached = sessionStorage.getItem('bharathi_gemini_models_list');
+    // அதிவேக Flash / Flash-Lite மாதிரிகளை மட்டுமே முன்னுரிமைப்படுத்துதல்
+    async function getFastGeminiModels(apiKey) {
+      const cached = sessionStorage.getItem('bharathi_fast_gemini_models');
       if (cached) {
         try {
           const parsed = JSON.parse(cached);
@@ -1003,60 +988,104 @@
         )
         .map(m => m.name);
 
-      // Flash-Lite -> Flash -> Pro என்ற முன்னுரிமை வரிசையில் அடுக்குதல்
+      // மெதுவான Pro மாதிரிகளைத் தவிர்த்து அதிவேக Flash-Lite & Flash மாதிரிகளுக்கு மட்டும் முன்னுரிமை
       const scoreModel = (name) => {
         const n = name.toLowerCase();
         if (n.includes('flash-lite')) return 1;
         if (n.includes('flash')) return 2;
-        if (n.includes('pro')) return 3;
-        return 4;
+        return 9;
       };
 
-      const sorted = supported.sort((a, b) => scoreModel(a) - scoreModel(b));
+      const sorted = supported.sort((a, b) => scoreModel(a) - scoreModel(b)).slice(0, 3);
       if (sorted.length === 0) {
-        throw new Error('உங்கள் API Key-க்குப் பொருத்தமான Gemini மாதிரி எதுவும் கிடைக்கவில்லை.');
+        throw new Error('உங்கள் API Key-க்குப் பொருத்தமான Gemini மாதிரி கிடைக்கவில்லை.');
       }
 
-      sessionStorage.setItem('bharathi_gemini_models_list', JSON.stringify(sorted));
+      sessionStorage.setItem('bharathi_fast_gemini_models', JSON.stringify(sorted));
       return sorted;
     }
 
-    // ஒரு மாதிரியில் High Demand (503/429) வந்தால் தானாக அடுத்த மாதிரிக்கு மாறும் செயலி
-    async function callGeminiWithFallback(apiKey, promptText, statusElement) {
-      const models = await getOrderedGeminiModels(apiKey);
+    // Zero-Thinking + Streaming + 7s Timeout கொண்ட அதிவேக Gemini அழைப்பு
+    async function streamGeminiFast(apiKey, promptText, targetElement) {
+      const models = await getFastGeminiModels(apiKey);
       let lastError = null;
+      const chatBox = document.getElementById('chatBox');
 
       for (let i = 0; i < models.length; i++) {
         const modelResourceName = models[i];
+        const controller = new AbortController();
+        // 7 வினாடிகளுக்குள் முதல் எழுத்து வரவில்லை என்றால் உடனடியாக அடுத்த மாதிரிக்குத் தாவுதல்
+        const timeoutId = setTimeout(() => controller.abort(), 7000);
+
         try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/${modelResourceName}:generateContent?key=${apiKey}`;
-          const res = await fetch(url, {
+          const url = `https://generativelanguage.googleapis.com/v1beta/${modelResourceName}:streamGenerateContent?alt=sse&key=${apiKey}`;
+          const payload = {
+            contents: [{ parts: [{ text: promptText }] }],
+            generationConfig: {
+              maxOutputTokens: 550,
+              temperature: 0.4,
+              thinkingConfig: { thinkingBudget: 0 }
+            }
+          };
+
+          let res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: promptText }] }]
-            })
+            body: JSON.stringify(payload),
+            signal: controller.signal
           });
 
-          const data = await res.json();
-          if (data.error) {
-            const msg = data.error.message || '';
-            const code = data.error.code || res.status;
-            // High demand (503) அல்லது Rate limit (429) என்றால் அடுத்த மாதிரிக்கு மாறுதல்
-            if (code === 503 || code === 429 || /high demand|overloaded|quota|unavailable/i.test(msg)) {
-              lastError = new Error(msg);
-              if (i < models.length - 1 && statusElement) {
-                statusElement.textContent = 'முதன்மை மாதிரியில் அதிகப் பயன்பாடு உள்ளதால் மாற்று மாதிரிக்கு மாறுகிறது...';
-              }
-              continue;
-            }
+          // பழைய மாதிரிகளில் thinkingConfig ஆதரிக்கப்படாவிட்டால் உடனடியாக அது இல்லாமல் முயலுதல்
+          if (res.status === 400) {
+            delete payload.generationConfig.thinkingConfig;
+            res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+              signal: controller.signal
+            });
+          }
+
+          clearTimeout(timeoutId);
+
+          if (!res.ok) {
+            const errJson = await res.json().catch(() => ({}));
+            const msg = (errJson.error && errJson.error.message) || `HTTP ${res.status}`;
             throw new Error(msg);
           }
 
-          if (data.candidates && data.candidates[0] && data.candidates[0].content) {
-            return data.candidates[0].content.parts[0].text;
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder('utf-8');
+          let buffer = '';
+          let fullAnswer = '';
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop();
+
+            for (const line of lines) {
+              if (line.startsWith('data: ')) {
+                const jsonStr = line.slice(6).trim();
+                if (!jsonStr || jsonStr === '[DONE]') continue;
+                try {
+                  const chunk = JSON.parse(jsonStr);
+                  const partText = chunk?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                  if (partText) {
+                    fullAnswer += partText;
+                    targetElement.textContent = fullAnswer;
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                  }
+                } catch (e) {}
+              }
+            }
           }
+
+          if (fullAnswer.trim()) return fullAnswer;
         } catch (err) {
+          clearTimeout(timeoutId);
           lastError = err;
           if (i < models.length - 1) {
             continue;
@@ -1064,7 +1093,64 @@
         }
       }
 
-      throw lastError || new Error('அனைத்து மாதிரிகளும் தற்போது அதிகப் பயன்பாட்டில் உள்ளன. சற்று நேரம் கழித்து முயலவும்.');
+      throw lastError || new Error('தற்காலிகத் தாமதம். மீண்டும் முயலவும்.');
+    }
+
+    // Groq Streaming
+    async function streamGroqFast(apiKey, systemPrompt, query, targetElement) {
+      const chatBox = document.getElementById('chatBox');
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model: 'llama-3.3-70b-versatile',
+          stream: true,
+          max_tokens: 550,
+          temperature: 0.4,
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: query }
+          ]
+        })
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData?.error?.message || `HTTP ${res.status}`);
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let buffer = '';
+      let fullAnswer = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop();
+
+        for (const line of lines) {
+          if (line.startsWith('data: ')) {
+            const jsonStr = line.slice(6).trim();
+            if (!jsonStr || jsonStr === '[DONE]') continue;
+            try {
+              const chunk = JSON.parse(jsonStr);
+              const delta = chunk?.choices?.[0]?.delta?.content || '';
+              if (delta) {
+                fullAnswer += delta;
+                targetElement.textContent = fullAnswer;
+                chatBox.scrollTop = chatBox.scrollHeight;
+              }
+            } catch (e) {}
+          }
+        }
+      }
+      return fullAnswer;
     }
 
     function openSettings() {
@@ -1079,12 +1165,12 @@
     function saveSettings() {
       const provider = document.getElementById('aiProvider').value;
       const key = document.getElementById('apiKeyInput').value.trim();
-      sessionStorage.removeItem('bharathi_gemini_models_list');
+      sessionStorage.removeItem('bharathi_fast_gemini_models');
 
       if (key) {
         sessionStorage.setItem('bharathi_ai_provider', provider);
         sessionStorage.setItem('bharathi_ai_key', key);
-        appendMessage('ai', 'ஏஐ குறியீடு தற்போதைய அமர்வில் (Session) பாதுகாப்பாக இணைக்கப்பட்டது.');
+        appendMessage('ai', 'ஏஐ குறியீடு பாதுகாப்பாக இணைக்கப்பட்டது.');
       } else {
         sessionStorage.removeItem('bharathi_ai_key');
       }
@@ -1095,7 +1181,7 @@
     function clearSettings() {
       sessionStorage.removeItem('bharathi_ai_key');
       sessionStorage.removeItem('bharathi_ai_provider');
-      sessionStorage.removeItem('bharathi_gemini_models_list');
+      sessionStorage.removeItem('bharathi_fast_gemini_models');
       document.getElementById('apiKeyInput').value = '';
       updateApiStatusBadge();
       closeSettings();
@@ -1122,51 +1208,32 @@
       const query = input.value.trim();
       if (!query || sections.length === 0) return;
 
-      appendMessage('user', `[${selectedGenre} ஆய்வு] ${query}`);
+      appendMessage('user', `[${selectedGenre}] ${query}`);
       input.value = '';
 
       const apiKey = sessionStorage.getItem('bharathi_ai_key');
       const provider = sessionStorage.getItem('bharathi_ai_provider') || 'gemini-auto';
 
       if (!apiKey) {
-        appendMessage('ai', 'நேரடி ஏஐ ஆய்வு பதிலுக்கு மேலே உள்ள "ஏஐ அமைப்புகள் (API)" பொத்தானை அழுத்தி உங்கள் Gemini அல்லது Groq API Key-ஐ உள்ளீடு செய்யவும்.');
+        appendMessage('ai', 'மேலே உள்ள "ஏஐ அமைப்புகள் (API)" பொத்தானை அழுத்தி உங்கள் API Key-ஐ உள்ளீடு செய்யவும்.');
         return;
       }
 
-      const loading = appendMessage('ai', `${selectedGenre} இலக்கிய வடிவ அடிப்படையில் ஆய்வு செய்கிறது...`);
-      const currentText = sections[currentSectionIdx].text.slice(0, 6000);
-      const systemPrompt = `நீங்கள் மகாகவி சுப்பிரமணிய பாரதியார் இலக்கியம், கவிதை, சிறுகதை, புதினம், கட்டுரை, மற்றும் இந்திய விடுதலைப் போராட்ட வரலாறு ஆகியவற்றில் ஆழ்ந்த புலமை பெற்ற தமிழ்ப் பேராசிரியர்.
-தற்போது பயனர் தேர்ந்தெடுத்துள்ள இலக்கிய ஆய்வு வடிவம்: "${selectedGenre}".
-தெளிவான, செம்மையான தமிழ் நடையில், இந்த இலக்கிய வடிவத்திற்கான கூறுகளை (கவிதை எனில் யாப்பு/உருவகம்/சந்தம்; கதை/புதினம் எனில் கதைக்களம்/பாத்திரம்/உரையாடல்; கட்டுரை எனில் வாதத்திறன்/சமூக நோக்கு; வரலாறு எனில் காலப் பின்னணி/ஆவண மதிப்பு) மையப்படுத்தி விடையளிக்கவும்.
+      const loading = appendMessage('ai', '⚡ ஆய்வு செய்கிறது...');
+      // வேகத்திற்காக உரையை 2,500 எழுத்துகளாகச் சுருக்கி அனுப்புதல்
+      const currentText = sections[currentSectionIdx].text.slice(0, 2500);
+      const systemPrompt = `நீங்கள் பாரதியார் இலக்கியப் பேராசிரியர். "${selectedGenre}" வடிவப் பார்வையில், முகவுரை ஏதுமின்றி நேரடியாக 4 முதல் 5 சுருக்கமான குறிப்புகளில் (Bullet points) தெளிவான தமிழில் விடையளிக்கவும்.
 
-தற்போது வாசிக்கப்படும் படைப்பு: ${activeMeta.title} (${sections[currentSectionIdx].heading})
-படைப்பின் உரை:
+படைப்பு: ${activeMeta.title}
+உரை:
 ${currentText}`;
 
       try {
-        let answer = '';
         if (provider !== 'groq') {
-          answer = await callGeminiWithFallback(apiKey, `${systemPrompt}\n\nஆய்வுக் கேள்வி: ${query}`, loading);
+          await streamGeminiFast(apiKey, `${systemPrompt}\n\nகேள்வி: ${query}`, loading);
         } else {
-          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${apiKey}`
-            },
-            body: JSON.stringify({
-              model: 'llama-3.3-70b-versatile',
-              messages: [
-                { role: 'system', content: systemPrompt },
-                { role: 'user', content: query }
-              ]
-            })
-          });
-          const data = await res.json();
-          if (data.error) throw new Error(data.error.message);
-          answer = data.choices[0].message.content;
+          await streamGroqFast(apiKey, systemPrompt, query, loading);
         }
-        loading.textContent = answer;
       } catch (err) {
         loading.textContent = 'பிழை ஏற்பட்டது: ' + err.message;
       }

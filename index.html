@@ -1221,11 +1221,11 @@
       bodyDiv.className = 'ai-card-body';
       bodyDiv.textContent = initialText;
 
-      const speakCardBtn = document.createElement('button');
-      speakCardBtn.className = 'mini-icon-btn';
-      speakCardBtn.title = 'இப்பதிலை ஒலியாகக் கேட்க';
+const speakCardBtn = document.createElement('button');
+      speakCardBtn.className = 'mini-icon-btn card-speak-btn';
+      speakCardBtn.title = 'இப்பதிலை ஒலியாகக் கேட்க / நிறுத்த';
       speakCardBtn.textContent = '🔊';
-      speakCardBtn.onclick = () => speakCustomText(bodyDiv.textContent);
+      speakCardBtn.onclick = () => toggleCardSpeak(bodyDiv.textContent, speakCardBtn);
 
       const copyCardBtn = document.createElement('button');
       copyCardBtn.className = 'mini-icon-btn';
@@ -1255,18 +1255,48 @@
       return bodyDiv;
     }
 
-    function speakCustomText(text) {
+    let activeCardSpeakBtn = null;
+
+    function resetAllCardSpeakButtons() {
+      document.querySelectorAll('.card-speak-btn').forEach(btn => {
+        btn.textContent = '🔊';
+        btn.style.background = '#f3f4f6';
+        btn.style.color = '#374151';
+      });
+      activeCardSpeakBtn = null;
+    }
+
+    function toggleCardSpeak(text, btnElement) {
       if (!text) return;
-      window.speechSynthesis.cancel();
+
+      // ஏற்கனவே இதே அட்டை ஒலித்துக்கொண்டிருந்தால் உடனடியாக நிறுத்துதல்
+      if (activeCardSpeakBtn === btnElement && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        resetAllCardSpeakButtons();
+        return;
+      }
+
+      // வேறு ஏதேனும் வாசிப்பு நடந்தால் அதையும் நிறுத்துதல்
+      stopSpeaking();
+      resetAllCardSpeakButtons();
+
       const gender = document.getElementById('voiceGender').value;
       const chosenVoice = getSelectedTamilVoice(gender);
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'ta-IN';
       if (chosenVoice) utterance.voice = chosenVoice;
       utterance.rate = 0.94;
+
+      activeCardSpeakBtn = btnElement;
+      btnElement.textContent = '⏹';
+      btnElement.style.background = '#fee2e2';
+      btnElement.style.color = '#991b1b';
+
+      utterance.onend = () => resetAllCardSpeakButtons();
+      utterance.onerror = () => resetAllCardSpeakButtons();
+
       window.speechSynthesis.speak(utterance);
     }
-
     function loadVoices() { availableVoices = window.speechSynthesis.getVoices(); }
     loadVoices();
     if (window.speechSynthesis.onvoiceschanged !== undefined) {

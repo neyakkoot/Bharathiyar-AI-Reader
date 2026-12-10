@@ -694,6 +694,39 @@
       justify-content: space-between;
       align-items: center;
     }
+    /* வட்ட வடிவப் படங்கள் & கீழடி (Footer) வடிவமைப்பு */
+    .round-avatar {
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 2.5px solid #fbbf24;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+
+    .site-footer {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fffbeb;
+      border-top: 3px solid var(--gold);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .footer-info {
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+
+    .footer-info strong {
+      font-family: 'Noto Serif Tamil', serif;
+      font-size: 1.05rem;
+      color: #fde68a;
+    }
   </style>
 </head>
 <body>

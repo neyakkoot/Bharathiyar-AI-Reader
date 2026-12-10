@@ -72,9 +72,20 @@
       border: 1px solid rgba(255,255,255,0.3);
     }
     .btn-light:hover { background: rgba(255,255,255,0.28); }
+    .btn-light.connected {
+      background: rgba(22, 163, 74, 0.35);
+      border-color: #86efac;
+    }
 
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .btn-danger:hover { background: #fecaca; }
 
     /* Grid Layout with Collapsible Sidebar */
     .app-container {
@@ -218,7 +229,7 @@
     .tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .tool-btn.speaking { background: #fee2e2; border-color: #f87171; color: var(--primary); font-weight: 600; }
 
-    /* Clean Tamil Text Alignment (No word breaks or wide gaps) */
+    /* Clean Tamil Text Alignment */
     .story-content {
       font-family: 'Noto Serif Tamil', serif;
       font-size: var(--reader-font-size);
@@ -328,9 +339,19 @@
       padding: 1.5rem;
       border-radius: 10px;
       width: 90%;
-      max-width: 440px;
+      max-width: 460px;
     }
-    .modal h3 { margin-bottom: 0.75rem; color: var(--primary); }
+    .modal h3 { margin-bottom: 0.6rem; color: var(--primary); }
+    .security-note {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 0.8rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+      line-height: 1.5;
+    }
     .modal label { display: block; font-size: 0.85rem; margin: 0.65rem 0 0.25rem; font-weight: 600; }
     .modal input, .modal select {
       width: 100%;
@@ -339,7 +360,17 @@
       border-radius: 6px;
       font-family: inherit;
     }
-    .modal-actions { margin-top: 1.25rem; display: flex; justify-content: flex-end; gap: 0.5rem; }
+    .modal-actions {
+      margin-top: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .modal-right-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
   </style>
 </head>
 <body>
@@ -353,7 +384,7 @@
       </div>
     </div>
     <div>
-      <button class="btn-light" onclick="openSettings()">ஏஐ அமைப்புகள் (API)</button>
+      <button class="btn-light" onclick="openSettings()" id="apiSettingsBtn">🔒 ஏஐ அமைப்புகள் (API)</button>
     </div>
   </header>
 
@@ -420,13 +451,14 @@
     </section>
   </div>
 
-  <!-- Settings Modal -->
+  <!-- Settings Modal with Session Storage & Clear Key -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
-      <h3>ஏஐ இணைப்பு அமைப்புகள் (Client-Side)</h3>
-      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.5rem;">
-        உங்கள் API திறவுகோல் உங்கள் உலாவியில் (LocalStorage) மட்டுமே சேமிக்கப்படும்.
-      </p>
+      <h3>ஏஐ இணைப்பு அமைப்புகள்</h3>
+      <div class="security-note">
+        <strong>பாதுகாப்பு உறுதிமொழி:</strong> உங்கள் API Key எந்தச் சேவையகத்திற்கும் அனுப்பப்படாது. இது தற்போதைய உலாவித் தாவலில் (Session Storage) மட்டுமே தற்காலிகமாகச் சேமிக்கப்படும்; தாவலை மூடியவுடன் தானாக அழிந்துவிடும்.
+      </div>
+
       <label for="aiProvider">ஏஐ சேவை (Provider)</label>
       <select id="aiProvider">
         <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
@@ -437,8 +469,11 @@
       <input type="password" id="apiKeyInput" placeholder="உங்கள் API Key-ஐ இங்கே ஒட்டவும்..." />
 
       <div class="modal-actions">
-        <button class="tool-btn" onclick="closeSettings()">ரத்து செய்</button>
-        <button class="btn-primary" onclick="saveSettings()">சேமி</button>
+        <button class="btn-danger" onclick="clearSettings()" title="சேமிக்கப்பட்ட குறியீட்டை உடனடியாக அழிக்கும்">குறியீட்டை நீக்கு</button>
+        <div class="modal-right-actions">
+          <button class="tool-btn" onclick="closeSettings()">ரத்து செய்</button>
+          <button class="btn-primary" onclick="saveSettings()">சேமி</button>
+        </div>
       </div>
     </div>
   </div>
@@ -457,7 +492,6 @@
     let isSpeaking = false;
     let availableVoices = [];
 
-    // உலாவியில் உள்ள தமிழ் குரல்களை ஏற்றுதல்
     function loadVoices() {
       availableVoices = window.speechSynthesis.getVoices();
     }
@@ -466,27 +500,33 @@
       window.speechSynthesis.onvoiceschanged = loadVoices;
     }
 
-    // பட்டியல் சுருங்கி விரியும் வசதி
     function toggleSidebar() {
-      const container = document.getElementById('appContainer');
-      container.classList.toggle('sidebar-collapsed');
+      document.getElementById('appContainer').classList.toggle('sidebar-collapsed');
     }
 
-    // சொற்கள் உடையாமலும், விக்கிமூல Drop-cap தனி எழுத்துகளை இணைத்தும் உரையைச் சீரமைத்தல்
     function cleanTamilText(rawText) {
       if (!rawText) return '';
-      let cleaned = rawText
-        // Drop-cap தனித் தமிழ் எழுத்து (எ.கா: "பி\nன்மாலைப்" -> "பின்மாலைப்") இணைத்தல்
+      return rawText
         .replace(/(^|\n)\s*([\u0B80-\u0BFF][\u0BBE-\u0BCD\u0BD7]?)\s*\n+\s*([\u0B80-\u0BFF])/g, '$1$2$3')
-        // தேவையற்ற பல இடைவெளிகளைச் சீரமைத்தல்
         .replace(/[ \t]+/g, ' ')
-        // 3-க்கும் மேற்பட்ட புதிய வரிகளை 2 வரிகளாகச் சுருக்குதல்
         .replace(/\n{3,}/g, '\n\n')
         .trim();
-      return cleaned;
+    }
+
+    function updateApiStatusBadge() {
+      const btn = document.getElementById('apiSettingsBtn');
+      const hasKey = Boolean(sessionStorage.getItem('bharathi_ai_key'));
+      if (hasKey) {
+        btn.textContent = '✅ ஏஐ இணைக்கப்பட்டுள்ளது';
+        btn.classList.add('connected');
+      } else {
+        btn.textContent = '🔒 ஏஐ அமைப்புகள் (API)';
+        btn.classList.remove('connected');
+      }
     }
 
     async function initApp() {
+      updateApiStatusBadge();
       try {
         const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FOLDER}`;
         const res = await fetch(apiUrl);
@@ -614,7 +654,6 @@
       document.getElementById('storyBadge').textContent =
         sections.length > 1 ? `${sec.heading} (${currentSectionIdx + 1} / ${sections.length})` : 'முழுக் கதை';
 
-      // பத்திகளாகப் பிரித்து நேர்த்தியாகக் காட்டுதல்
       const contentDiv = document.getElementById('storyContent');
       contentDiv.innerHTML = '';
       const paragraphs = sec.text.split(/\n+/).filter(line => line.trim().length > 0);
@@ -650,7 +689,6 @@
       document.documentElement.style.setProperty('--reader-font-size', currentFontSize + 'rem');
     }
 
-    // ஆண் / பெண் குரல் தேர்வு & தமிழ் உச்சரிப்புடன் ஏற்ற இறக்க வாசிப்பு (Expressive Prosody)
     function getSelectedTamilVoice(gender) {
       if (availableVoices.length === 0) loadVoices();
       const tamilVoices = availableVoices.filter(v =>
@@ -696,7 +734,6 @@
       const chosenVoice = getSelectedTamilVoice(gender);
       const rawText = sections[currentSectionIdx].text;
 
-      // உணர்ச்சிக்கு ஏற்ப ஏற்ற இறக்கத்துடன் வாசிக்க வாக்கியங்களாகப் பிரித்தல்
       const sentences = rawText
         .replace(/([.?!।])\s+/g, '$1|')
         .split('|')
@@ -716,19 +753,17 @@
         utterance.lang = 'ta-IN';
         if (chosenVoice) utterance.voice = chosenVoice;
 
-        // ஆண் / பெண் அடிப்படை சுருதி (Pitch) & வாசிப்பு வேகம்
         let basePitch = gender === 'male' ? 0.86 : 1.08;
         let baseRate = 0.92;
 
-        // வாக்கியத்தின் தன்மைக்கு ஏற்ப ஏற்ற இறக்கம் (Intonation)
         if (sentence.endsWith('?')) {
-          utterance.pitch = basePitch + 0.14; // வினாத் தொனி
+          utterance.pitch = basePitch + 0.14;
           utterance.rate = baseRate - 0.03;
         } else if (sentence.endsWith('!')) {
-          utterance.pitch = basePitch + 0.18; // உணர்ச்சி / வியப்புத் தொனி
+          utterance.pitch = basePitch + 0.18;
           utterance.rate = baseRate + 0.04;
         } else if (sentence.startsWith('“') || sentence.startsWith('"') || sentence.includes('என்றான்') || sentence.includes('என்றாள்')) {
-          utterance.pitch = basePitch + 0.08; // உரையாடல் தொனி
+          utterance.pitch = basePitch + 0.08;
           utterance.rate = baseRate + 0.02;
         } else {
           utterance.pitch = basePitch;
@@ -737,7 +772,7 @@
 
         utterance.onend = () => {
           if (isSpeaking) {
-            setTimeout(speakNextSentence, 220); // வாக்கியங்களுக்கு இடையே இயல்பான நிறுத்தம்
+            setTimeout(speakNextSentence, 220);
           }
         };
 
@@ -751,19 +786,36 @@
       speakNextSentence();
     }
 
+    // SessionStorage-based Settings Modal
     function openSettings() {
-      document.getElementById('aiProvider').value = localStorage.getItem('bharathi_ai_provider') || 'gemini';
-      document.getElementById('apiKeyInput').value = localStorage.getItem('bharathi_ai_key') || '';
+      document.getElementById('aiProvider').value = sessionStorage.getItem('bharathi_ai_provider') || 'gemini';
+      document.getElementById('apiKeyInput').value = sessionStorage.getItem('bharathi_ai_key') || '';
       document.getElementById('settingsModal').classList.add('open');
     }
 
     function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
 
     function saveSettings() {
-      localStorage.setItem('bharathi_ai_provider', document.getElementById('aiProvider').value);
-      localStorage.setItem('bharathi_ai_key', document.getElementById('apiKeyInput').value.trim());
+      const provider = document.getElementById('aiProvider').value;
+      const key = document.getElementById('apiKeyInput').value.trim();
+      if (key) {
+        sessionStorage.setItem('bharathi_ai_provider', provider);
+        sessionStorage.setItem('bharathi_ai_key', key);
+        appendMessage('ai', 'ஏஐ குறியீடு தற்போதைய அமர்வில் (Session) பாதுகாப்பாக இணைக்கப்பட்டது.');
+      } else {
+        sessionStorage.removeItem('bharathi_ai_key');
+      }
+      updateApiStatusBadge();
       closeSettings();
-      appendMessage('ai', 'ஏஐ அமைப்புகள் வெற்றிகரமாகச் சேமிக்கப்பட்டன.');
+    }
+
+    function clearSettings() {
+      sessionStorage.removeItem('bharathi_ai_key');
+      sessionStorage.removeItem('bharathi_ai_provider');
+      document.getElementById('apiKeyInput').value = '';
+      updateApiStatusBadge();
+      closeSettings();
+      appendMessage('ai', 'உங்கள் API Key உலாவியிலிருந்து முழுமையாக நீக்கப்பட்டது.');
     }
 
     function askQuick(q) {
@@ -789,8 +841,8 @@
       appendMessage('user', query);
       input.value = '';
 
-      const apiKey = localStorage.getItem('bharathi_ai_key');
-      const provider = localStorage.getItem('bharathi_ai_provider') || 'gemini';
+      const apiKey = sessionStorage.getItem('bharathi_ai_key');
+      const provider = sessionStorage.getItem('bharathi_ai_provider') || 'gemini';
 
       if (!apiKey) {
         appendMessage('ai', 'நேரடி ஏஐ ஆய்வு பதிலுக்கு மேலே உள்ள "ஏஐ அமைப்புகள் (API)" பொத்தானை அழுத்தி உங்கள் Gemini அல்லது Groq API Key-ஐ உள்ளீடு செய்யவும்.');

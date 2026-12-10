@@ -47,12 +47,12 @@
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
-      padding: 0.85rem 1.5rem;
+      padding: 0.8rem 1.4rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.9rem;
       box-shadow: 0 3px 10px rgba(0,0,0,0.16);
       border-bottom: 3px solid var(--gold);
     }
@@ -60,7 +60,7 @@
     .header-left {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: 0.85rem;
     }
 
     .bharathi-seal {
@@ -92,8 +92,8 @@
       opacity: 0.9;
     }
 
-    .brand h1 { font-family: 'Noto Serif Tamil', serif; font-size: 1.32rem; font-weight: 700; color: #fff; }
-    .brand p { font-size: 0.82rem; color: #fde68a; }
+    .brand h1 { font-family: 'Noto Serif Tamil', serif; font-size: 1.3rem; font-weight: 700; color: #fff; }
+    .brand p { font-size: 0.8rem; color: #fde68a; }
 
     button, select {
       font-family: 'Noto Sans Tamil', sans-serif;
@@ -115,6 +115,12 @@
       border: 1px solid rgba(255,255,255,0.35);
     }
     .btn-light:hover { background: rgba(255,255,255,0.28); }
+    .btn-light.active-toggle {
+      background: #fbbf24;
+      color: #451a03;
+      font-weight: 700;
+      border-color: #fde68a;
+    }
     .btn-light.connected {
       background: rgba(22, 163, 74, 0.38);
       border-color: #86efac;
@@ -130,44 +136,70 @@
     }
     .btn-danger:hover { background: #fecaca; }
 
+    /* Dynamic Grid Layout:
+       1. Default: Sidebar Collapsed (0px) + Reader (1fr) + AI Panel (420px)
+       2. Sidebar Open: Sidebar (280px) + Reader (1fr) + AI Panel (380px)
+       3. AI Expanded: Sidebar (0px) + Reader (0.72fr) + AI Panel (1.28fr)
+    */
     .app-container {
       display: grid;
-      grid-template-columns: 290px 1fr 375px;
-      min-height: calc(100vh - 105px);
-      transition: grid-template-columns 0.25s ease;
+      grid-template-columns: 0px 1fr 420px;
+      min-height: calc(100vh - 102px);
+      transition: grid-template-columns 0.28s ease;
     }
 
-    .app-container.sidebar-collapsed {
-      grid-template-columns: 0px 1fr 375px;
+    .app-container.sidebar-open {
+      grid-template-columns: 280px 1fr 380px;
+    }
+
+    .app-container.ai-expanded {
+      grid-template-columns: 0px 0.72fr 1.28fr;
+    }
+
+    .app-container.sidebar-open.ai-expanded {
+      grid-template-columns: 260px 0.65fr 1.35fr;
     }
 
     @media (max-width: 1150px) {
-      .app-container { grid-template-columns: 260px 1fr; }
-      .app-container.sidebar-collapsed { grid-template-columns: 0px 1fr; }
-      .ai-panel { grid-column: 1 / -1; border-top: 2px solid var(--gold); height: 520px; }
+      .app-container, .app-container.ai-expanded { grid-template-columns: 0px 1fr; }
+      .app-container.sidebar-open, .app-container.sidebar-open.ai-expanded { grid-template-columns: 260px 1fr; }
+      .ai-panel { grid-column: 1 / -1; border-top: 2px solid var(--gold); height: 560px; }
     }
 
     @media (max-width: 768px) {
-      .app-container { grid-template-columns: 1fr; }
-      .app-container.sidebar-collapsed .sidebar { display: none; }
+      .app-container, .app-container.sidebar-open { grid-template-columns: 1fr; }
+      .app-container:not(.sidebar-open) .sidebar { display: none; }
       .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 280px; }
     }
 
+    /* Sidebar - Collapsed by default */
     .sidebar {
       background: #fff;
-      border-right: 1px solid var(--border);
-      padding: 1rem;
+      border-right: none;
+      padding: 0;
       overflow-y: auto;
       overflow-x: hidden;
-      max-height: calc(100vh - 105px);
+      max-height: calc(100vh - 102px);
+      opacity: 0;
+      pointer-events: none;
       transition: padding 0.25s ease, opacity 0.2s ease;
     }
 
-    .app-container.sidebar-collapsed .sidebar {
-      padding: 0;
-      border-right: none;
-      opacity: 0;
-      pointer-events: none;
+    .app-container.sidebar-open .sidebar {
+      padding: 1rem;
+      border-right: 1px solid var(--border);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
     }
 
     .search-box {
@@ -207,10 +239,12 @@
       min-width: 28px;
     }
 
+    /* Center Reader */
     .reader-panel {
-      padding: 1.4rem 1.6rem;
+      padding: 1.25rem 1.4rem;
       overflow-y: auto;
-      max-height: calc(100vh - 105px);
+      max-height: calc(100vh - 102px);
+      transition: all 0.25s ease;
     }
 
     .reader-card {
@@ -218,9 +252,9 @@
       border: 1px solid var(--border);
       border-top: 4px solid var(--primary);
       border-radius: 10px;
-      padding: 1.65rem;
+      padding: 1.45rem;
       box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
@@ -245,7 +279,7 @@
 
     .story-title {
       font-family: 'Noto Serif Tamil', serif;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       color: var(--primary);
       margin-bottom: 1rem;
       border-bottom: 2px solid var(--gold-light);
@@ -256,7 +290,7 @@
       display: flex;
       gap: 0.5rem;
       flex-wrap: wrap;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.2rem;
       align-items: center;
     }
 
@@ -276,7 +310,7 @@
       font-size: var(--reader-font-size);
       line-height: 2.05;
       background: #fffbeb;
-      padding: 1.5rem 1.75rem;
+      padding: 1.4rem 1.6rem;
       border-left: 4px solid var(--accent);
       border-radius: 6px;
       text-align: left;
@@ -303,38 +337,68 @@
       border-top: 1px solid var(--border);
     }
 
+    /* Right AI Study Panel */
     .ai-panel {
       background: #fff;
-      border-left: 1px solid var(--border);
+      border-left: 2px solid var(--border);
       padding: 0.95rem;
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 105px);
+      height: calc(100vh - 102px);
+      transition: all 0.28s ease;
+    }
+
+    .app-container.ai-expanded .ai-panel {
+      border-left: 3px solid var(--gold);
+      box-shadow: -4px 0 18px rgba(0,0,0,0.06);
     }
 
     .ai-header-card {
       background: linear-gradient(135deg, #fffbeb, #fef3c7);
       border: 1px solid #f59e0b;
       border-radius: 8px;
-      padding: 0.65rem 0.8rem;
-      margin-bottom: 0.65rem;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.6rem;
       display: flex;
       align-items: center;
-      gap: 0.7rem;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .ai-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
     }
 
     .ai-header-text h3 {
       font-family: 'Noto Serif Tamil', serif;
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--primary);
       line-height: 1.3;
     }
 
     .ai-header-text small {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: #78350f;
-      margin-top: 0.15rem;
+      margin-top: 0.1rem;
+    }
+
+    .expand-ai-btn {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid #f59e0b;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.32rem 0.6rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .expand-ai-btn:hover {
+      background: var(--primary);
+      color: #fff;
     }
 
     .genre-bar-label {
@@ -348,7 +412,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.3rem;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
     }
 
     .genre-btn {
@@ -376,15 +440,15 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.32rem;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
     }
 
     .chip {
       background: #fef2f2;
       color: var(--primary);
       border: 1px solid #fecaca;
-      font-size: 0.74rem;
-      padding: 0.24rem 0.55rem;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.58rem;
       border-radius: 999px;
     }
     .chip:hover { background: #fee2e2; }
@@ -395,52 +459,90 @@
       background: #f9fafb;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.75rem;
+      padding: 0.85rem;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
-      margin-bottom: 0.65rem;
-      font-size: 0.87rem;
+      gap: 0.7rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.92rem;
+      line-height: 1.75;
     }
 
-    .msg { padding: 0.6rem 0.8rem; border-radius: 8px; max-width: 94%; white-space: pre-line; }
+    .msg { padding: 0.65rem 0.85rem; border-radius: 8px; max-width: 96%; white-space: pre-line; }
     .msg.ai { background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--accent); align-self: flex-start; }
     .msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
 
     .chat-input-area { display: flex; gap: 0.4rem; }
     .chat-input-area input {
       flex: 1;
-      padding: 0.55rem;
+      padding: 0.55rem 0.7rem;
       border: 1px solid var(--border);
       border-radius: 6px;
       font-family: 'Noto Sans Tamil', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
 
+    /* Settings Modal with Beginner Guide */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.5);
+      background: rgba(0,0,0,0.55);
       align-items: center;
       justify-content: center;
       z-index: 100;
+      padding: 1rem;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       background: #fff;
-      padding: 1.5rem;
-      border-radius: 10px;
-      width: 90%;
-      max-width: 460px;
+      padding: 1.45rem;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
     }
-    .modal h3 { margin-bottom: 0.6rem; color: var(--primary); }
+    .modal h3 { margin-bottom: 0.65rem; color: var(--primary); font-family: 'Noto Serif Tamil', serif; font-size: 1.2rem; }
+    
+    .guide-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: #451a03;
+    }
+    .guide-box h4 {
+      color: #92400e;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .guide-box ol {
+      padding-left: 1.25rem;
+      margin-bottom: 0.45rem;
+    }
+    .guide-box li {
+      margin-bottom: 0.25rem;
+    }
+    .guide-box a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
     .security-note {
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
       color: #166534;
-      font-size: 0.8rem;
-      padding: 0.6rem 0.75rem;
+      font-size: 0.79rem;
+      padding: 0.55rem 0.75rem;
       border-radius: 6px;
       margin-bottom: 0.75rem;
       line-height: 1.5;
@@ -448,13 +550,13 @@
     .modal label { display: block; font-size: 0.85rem; margin: 0.65rem 0 0.25rem; font-weight: 600; }
     .modal input, .modal select {
       width: 100%;
-      padding: 0.5rem;
+      padding: 0.52rem;
       border: 1px solid var(--border);
       border-radius: 6px;
       font-family: inherit;
     }
     .modal-actions {
-      margin-top: 1.25rem;
+      margin-top: 1.2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -474,7 +576,7 @@
 
   <header>
     <div class="header-left">
-      <button class="btn-light" onclick="toggleSidebar()" id="sidebarToggleBtn" title="பட்டியலைச் சுருக்கு / விரி">☰ பட்டியல்</button>
+      <button class="btn-light" onclick="toggleSidebar()" id="sidebarToggleBtn" title="படைப்புப் பட்டியலைத் திற / மூடு">☰ பட்டியல்</button>
       <div class="brand">
         <h1>மகாகவி பாரதியார் படைப்புகள்</h1>
         <p>தமிழ் விக்கிமூலத் தொகுப்பு — வாசிப்பு & இலக்கிய ஆய்வுத் தளம்</p>
@@ -501,8 +603,13 @@
     </div>
   </header>
 
+  <!-- Default: sidebar is collapsed so reader and AI get maximum space -->
   <div class="app-container" id="appContainer">
     <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span>📚 படைப்புப் பட்டியல்</span>
+        <button class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.75rem;" onclick="toggleSidebar(false)">✕ மூடு</button>
+      </div>
       <input type="text" id="searchInput" class="search-box" placeholder="படைப்புத் தலைப்பு தேடுக..." oninput="filterStories()" />
       <ul id="storyList" class="story-list"></ul>
     </aside>
@@ -516,6 +623,7 @@
         <h2 class="story-title" id="storyTitle">ஏற்றப்படுகிறது...</h2>
 
         <div class="toolbar">
+          <button class="tool-btn" onclick="toggleSidebar(true)" style="background:#fef3c7; border-color:#f59e0b; font-weight:600;">📚 படைப்பு மாற்று</button>
           <select id="voiceGender" class="voice-select" title="குரல் தேர்வு">
             <option value="female">👩 பெண் குரல்</option>
             <option value="male">👨 ஆண் குரல்</option>
@@ -535,17 +643,20 @@
       </div>
     </main>
 
-    <section class="ai-panel">
+    <section class="ai-panel" id="aiPanel">
       <div class="ai-header-card">
-        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
-          <circle cx="32" cy="32" r="30" fill="#8b1e1e" stroke="#d97706" stroke-width="3"/>
-          <path d="M32 12C32 12 38 19 38 24.5C38 27.8 35.3 30.5 32 30.5C28.7 30.5 26 27.8 26 24.5C26 19 32 12 32 12Z" fill="#fbbf24"/>
-          <path d="M18 39C23 36.5 28.5 37.5 32 40C35.5 37.5 41 36.5 46 39V46C41 43.5 35.5 44.5 32 47C28.5 44.5 23 43.5 18 46V39Z" fill="#fffbeb"/>
-        </svg>
-        <div class="ai-header-text">
-          <h3>பாரதி ஏஐ ஆய்வு உதவியாளர்</h3>
-          <small>அதிவேக நேரடி ஆய்வு (கவிதை, கதை, புதினம், கட்டுரை, வரலாறு)</small>
+        <div class="ai-header-left">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+            <circle cx="32" cy="32" r="30" fill="#8b1e1e" stroke="#d97706" stroke-width="3"/>
+            <path d="M32 12C32 12 38 19 38 24.5C38 27.8 35.3 30.5 32 30.5C28.7 30.5 26 27.8 26 24.5C26 19 32 12 32 12Z" fill="#fbbf24"/>
+            <path d="M18 39C23 36.5 28.5 37.5 32 40C35.5 37.5 41 36.5 46 39V46C41 43.5 35.5 44.5 32 47C28.5 44.5 23 43.5 18 46V39Z" fill="#fffbeb"/>
+          </svg>
+          <div class="ai-header-text">
+            <h3>பாரதி ஏஐ ஆய்வு உதவியாளர்</h3>
+            <small>கவிதை, கதை, புதினம், கட்டுரை, வரலாறு ஆய்வு</small>
+          </div>
         </div>
+        <button class="expand-ai-btn" onclick="toggleAiExpand()" id="aiExpandBtn" title="ஏஐ ஆய்வுப் பகுதியைப் பெரிதாக்கு / சுருக்கு">⤢ விரிவாக்கு</button>
       </div>
 
       <div class="genre-bar-label">ஆய்வு வடிவத்தைத் தேர்ந்தெடுக்கவும்:</div>
@@ -563,7 +674,7 @@
         <div class="msg ai">
           வணக்கம்! மகாகவி பாரதியாரின் பிறந்தநாள் நல்வாழ்த்துகள்! 🪔
 
-இடதுபுறப் பட்டியலிலிருந்து படைப்பைத் தேர்ந்தெடுத்து, மேலே உள்ள வடிவத்தை அழுத்தினால் <strong>உடனடியாக</strong> சுருக்கமான ஆய்வு விடை கிடைக்கும்.
+மேலே உள்ள <strong>☰ பட்டியல்</strong> (அல்லது <strong>📚 படைப்பு மாற்று</strong>) பொத்தானை அழுத்திப் படைப்பைத் தேர்ந்தெடுக்கலாம். ஆய்வுக் கேள்வியை அழுத்தும்போது ஏஐ பலகை தானாக விரிந்து தெளிவான விடையைத் தரும்.
         </div>
       </div>
 
@@ -574,11 +685,23 @@
     </section>
   </div>
 
+  <!-- Settings Modal with Step-by-Step Beginner Guide -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
-      <h3>ஏஐ இணைப்பு அமைப்புகள்</h3>
+      <h3>ஏஐ இணைப்பு அமைப்புகள் & API Key வழிகாட்டி</h3>
+
+      <div class="guide-box">
+        <h4>🧭 புதிய பயனருக்கான இலவச API Key உருவாக்கும் வழிமுறை:</h4>
+        <ol>
+          <li><strong>Google Gemini (பரிந்துரைக்கப்படுவது):</strong> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio (aistudio.google.com/apikey) ↗</a> தளத்திற்குச் சென்று உங்கள் Gmail கணக்கின் மூலம் உள்நுழையவும்.</li>
+          <li>அங்குள்ள <strong>“Create API key”</strong> பொத்தானை அழுத்தி புதிய குறியீட்டை உருவாக்கி நகலெடுக்கவும் (Copy).</li>
+          <li><strong>மாற்று வழி (Groq):</strong> அதிவேக மாற்றுச் சேவைக்கு <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq Console (console.groq.com/keys) ↗</a> தளத்திலும் இலவசமாக API Key பெறலாம்.</li>
+          <li>நகலெடுத்த குறியீட்டைக் கீழே உள்ள பெட்டியில் ஒட்டி (Paste) <strong>“சேமி”</strong> பொத்தானை அழுத்தவும்.</li>
+        </ol>
+      </div>
+
       <div class="security-note">
-        <strong>பாதுகாப்பு உறுதிமொழி:</strong> உங்கள் API Key எந்தச் சேவையகத்திற்கும் அனுப்பப்படாது. இது தற்போதைய உலாவித் தாவலில் (Session Storage) மட்டுமே தற்காலிகமாகச் சேமிக்கப்படும்; தாவலை மூடியவுடன் தானாக அழிந்துவிடும்.
+        <strong>🔒 பாதுகாப்பு உறுதிமொழி:</strong> உங்கள் API Key எந்தச் சேவையகத்திற்கும் அனுப்பப்படாது. இது தற்போதைய உலாவித் தாவலில் (Session Storage) மட்டுமே தற்காலிகமாகச் சேமிக்கப்படும்; தாவலை மூடியவுடன் தானாக அழிந்துவிடும்.
       </div>
 
       <label for="aiProvider">ஏஐ சேவை (Provider)</label>
@@ -588,7 +711,7 @@
       </select>
 
       <label for="apiKeyInput">API Key</label>
-      <input type="password" id="apiKeyInput" placeholder="உங்கள் API Key-ஐ இங்கே ஒட்டவும்..." />
+      <input type="password" id="apiKeyInput" placeholder="உங்கள் API Key-ஐ (AIza... அல்லது gsk_...) இங்கே ஒட்டவும்..." />
 
       <div class="modal-actions">
         <button class="btn-danger" onclick="clearSettings()" title="சேமிக்கப்பட்ட குறியீட்டை உடனடியாக அழிக்கும்">குறியீட்டை நீக்கு</button>
@@ -676,8 +799,40 @@
       window.speechSynthesis.onvoiceschanged = loadVoices;
     }
 
-    function toggleSidebar() {
-      document.getElementById('appContainer').classList.toggle('sidebar-collapsed');
+    // பட்டியலைத் திறக்க / மூட (இயல்புநிலையில் மூடியிருக்கும்)
+    function toggleSidebar(forceState) {
+      const container = document.getElementById('appContainer');
+      const btn = document.getElementById('sidebarToggleBtn');
+      const shouldOpen = typeof forceState === 'boolean'
+        ? forceState
+        : !container.classList.contains('sidebar-open');
+
+      if (shouldOpen) {
+        container.classList.add('sidebar-open');
+        btn.classList.add('active-toggle');
+      } else {
+        container.classList.remove('sidebar-open');
+        btn.classList.remove('active-toggle');
+      }
+    }
+
+    // ஏஐ ஆய்வுப் பலகையைப் பெரிதாக்க / சுருக்க
+    function toggleAiExpand(forceExpand) {
+      const container = document.getElementById('appContainer');
+      const btn = document.getElementById('aiExpandBtn');
+      const shouldExpand = typeof forceExpand === 'boolean'
+        ? forceExpand
+        : !container.classList.contains('ai-expanded');
+
+      if (shouldExpand) {
+        container.classList.add('ai-expanded');
+        container.classList.remove('sidebar-open');
+        document.getElementById('sidebarToggleBtn').classList.remove('active-toggle');
+        btn.textContent = '⤡ சுருக்கு';
+      } else {
+        container.classList.remove('ai-expanded');
+        btn.textContent = '⤢ விரிவாக்கு';
+      }
     }
 
     function cleanTamilText(rawText) {
@@ -733,7 +888,7 @@
 
       renderStoryList(catalog);
       if (catalog.length > 0) {
-        selectStory(catalog[0]);
+        selectStory(catalog[0], false);
       }
     }
 
@@ -753,15 +908,20 @@
         const li = document.createElement('li');
         li.className = 'story-item' + (activeMeta && activeMeta.id === item.id ? ' active' : '');
         li.innerHTML = `<span class="story-num">${String(item.order).padStart(3, '0')}</span><span>${item.title}</span>`;
-        li.onclick = () => selectStory(item);
+        li.onclick = () => selectStory(item, true);
         ul.appendChild(li);
       });
     }
 
-    async function selectStory(item) {
+    async function selectStory(item, autoCloseSidebar = true) {
       stopSpeaking();
       activeMeta = item;
       filterStories();
+
+      // படைப்பைத் தேர்ந்தெடுத்ததும் பட்டியலைத் தானாகச் சுருக்கி வாசிப்பு இடத்தை விரிவாக்குதல்
+      if (autoCloseSidebar) {
+        toggleSidebar(false);
+      }
 
       document.getElementById('storyTitle').textContent = item.title;
       document.getElementById('storyContent').textContent = 'படைப்பு ஏற்றப்படுகிறது...';
@@ -963,7 +1123,6 @@
       speakNextSentence();
     }
 
-    // அதிவேக Flash / Flash-Lite மாதிரிகளை மட்டுமே முன்னுரிமைப்படுத்துதல்
     async function getFastGeminiModels(apiKey) {
       const cached = sessionStorage.getItem('bharathi_fast_gemini_models');
       if (cached) {
@@ -988,7 +1147,6 @@
         )
         .map(m => m.name);
 
-      // மெதுவான Pro மாதிரிகளைத் தவிர்த்து அதிவேக Flash-Lite & Flash மாதிரிகளுக்கு மட்டும் முன்னுரிமை
       const scoreModel = (name) => {
         const n = name.toLowerCase();
         if (n.includes('flash-lite')) return 1;
@@ -1005,7 +1163,6 @@
       return sorted;
     }
 
-    // Zero-Thinking + Streaming + 7s Timeout கொண்ட அதிவேக Gemini அழைப்பு
     async function streamGeminiFast(apiKey, promptText, targetElement) {
       const models = await getFastGeminiModels(apiKey);
       let lastError = null;
@@ -1014,7 +1171,6 @@
       for (let i = 0; i < models.length; i++) {
         const modelResourceName = models[i];
         const controller = new AbortController();
-        // 7 வினாடிகளுக்குள் முதல் எழுத்து வரவில்லை என்றால் உடனடியாக அடுத்த மாதிரிக்குத் தாவுதல்
         const timeoutId = setTimeout(() => controller.abort(), 7000);
 
         try {
@@ -1035,7 +1191,6 @@
             signal: controller.signal
           });
 
-          // பழைய மாதிரிகளில் thinkingConfig ஆதரிக்கப்படாவிட்டால் உடனடியாக அது இல்லாமல் முயலுதல்
           if (res.status === 400) {
             delete payload.generationConfig.thinkingConfig;
             res = await fetch(url, {
@@ -1096,7 +1251,6 @@
       throw lastError || new Error('தற்காலிகத் தாமதம். மீண்டும் முயலவும்.');
     }
 
-    // Groq Streaming
     async function streamGroqFast(apiKey, systemPrompt, query, targetElement) {
       const chatBox = document.getElementById('chatBox');
       const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -1208,6 +1362,9 @@
       const query = input.value.trim();
       if (!query || sections.length === 0) return;
 
+      // ஏஐ ஆய்வுத் தொடங்கியதும் பட்டியலைச் சுருக்கி ஏஐ பலகையைப் பெரிதாக்குதல்
+      toggleAiExpand(true);
+
       appendMessage('user', `[${selectedGenre}] ${query}`);
       input.value = '';
 
@@ -1215,12 +1372,12 @@
       const provider = sessionStorage.getItem('bharathi_ai_provider') || 'gemini-auto';
 
       if (!apiKey) {
-        appendMessage('ai', 'மேலே உள்ள "ஏஐ அமைப்புகள் (API)" பொத்தானை அழுத்தி உங்கள் API Key-ஐ உள்ளீடு செய்யவும்.');
+        appendMessage('ai', 'மேலே உள்ள "ஏஐ அமைப்புகள் (API)" பொத்தானை அழுத்தி, அங்குள்ள வழிகாட்டிப் படி உங்கள் இலவச API Key-ஐ உருவாக்கி உள்ளீடு செய்யவும்.');
+        openSettings();
         return;
       }
 
       const loading = appendMessage('ai', '⚡ ஆய்வு செய்கிறது...');
-      // வேகத்திற்காக உரையை 2,500 எழுத்துகளாகச் சுருக்கி அனுப்புதல்
       const currentText = sections[currentSectionIdx].text.slice(0, 2500);
       const systemPrompt = `நீங்கள் பாரதியார் இலக்கியப் பேராசிரியர். "${selectedGenre}" வடிவப் பார்வையில், முகவுரை ஏதுமின்றி நேரடியாக 4 முதல் 5 சுருக்கமான குறிப்புகளில் (Bullet points) தெளிவான தமிழில் விடையளிக்கவும்.
 

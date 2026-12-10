@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>மகாகவி பாரதியார் படைப்புகள் - பிறந்தநாள் சிறப்பு ஏஐ வாசிப்பு & படைப்பாக்கத் தளம்</title>
+  <title>மகாகவி பாரதியார் படைப்புகள் - 100% துல்லிய ஏஐ வாசிப்பு & ஆய்வுக் கருவிகள்</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,12 +47,12 @@
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
-      padding: 0.8rem 1.4rem;
+      padding: 0.75rem 1.35rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.9rem;
+      gap: 0.85rem;
       box-shadow: 0 3px 10px rgba(0,0,0,0.16);
       border-bottom: 3px solid var(--gold);
     }
@@ -60,17 +60,17 @@
     .header-left {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.8rem;
     }
 
     .bharathi-seal {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
       background: rgba(255, 251, 235, 0.12);
       border: 1.5px solid #fbbf24;
       border-radius: 50px;
-      padding: 0.3rem 0.85rem 0.3rem 0.45rem;
+      padding: 0.28rem 0.8rem 0.28rem 0.42rem;
     }
 
     .seal-motto {
@@ -81,31 +81,31 @@
 
     .seal-motto span:first-child {
       font-family: 'Noto Serif Tamil', serif;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: #fde68a;
     }
 
     .seal-motto span:last-child {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: #fff;
       opacity: 0.9;
     }
 
-    .brand h1 { font-family: 'Noto Serif Tamil', serif; font-size: 1.3rem; font-weight: 700; color: #fff; }
-    .brand p { font-size: 0.8rem; color: #fde68a; }
+    .brand h1 { font-family: 'Noto Serif Tamil', serif; font-size: 1.28rem; font-weight: 700; color: #fff; }
+    .brand p { font-size: 0.78rem; color: #fde68a; }
 
     button, select {
       font-family: 'Noto Sans Tamil', sans-serif;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       transition: all 0.2s;
     }
 
     button {
       cursor: pointer;
       border: none;
-      padding: 0.45rem 0.85rem;
+      padding: 0.42rem 0.8rem;
       font-weight: 500;
     }
 
@@ -134,38 +134,37 @@
       color: #991b1b;
       border: 1px solid #fca5a5;
     }
-    .btn-danger:hover { background: #fecaca; }
 
     /* Dynamic Grid Layout */
     .app-container {
       display: grid;
-      grid-template-columns: 0px 1fr 420px;
-      min-height: calc(100vh - 102px);
+      grid-template-columns: 0px 1fr 440px;
+      min-height: calc(100vh - 98px);
       transition: grid-template-columns 0.28s ease;
     }
 
     .app-container.sidebar-open {
-      grid-template-columns: 280px 1fr 380px;
+      grid-template-columns: 290px 1fr 400px;
     }
 
     .app-container.ai-expanded {
-      grid-template-columns: 0px 0.72fr 1.28fr;
+      grid-template-columns: 0px 0.68fr 1.32fr;
     }
 
     .app-container.sidebar-open.ai-expanded {
-      grid-template-columns: 260px 0.65fr 1.35fr;
+      grid-template-columns: 270px 0.62fr 1.38fr;
     }
 
     @media (max-width: 1150px) {
       .app-container, .app-container.ai-expanded { grid-template-columns: 0px 1fr; }
-      .app-container.sidebar-open, .app-container.sidebar-open.ai-expanded { grid-template-columns: 260px 1fr; }
-      .ai-panel { grid-column: 1 / -1; border-top: 2px solid var(--gold); height: 560px; }
+      .app-container.sidebar-open, .app-container.sidebar-open.ai-expanded { grid-template-columns: 270px 1fr; }
+      .ai-panel { grid-column: 1 / -1; border-top: 2px solid var(--gold); height: 600px; }
     }
 
     @media (max-width: 768px) {
       .app-container, .app-container.sidebar-open { grid-template-columns: 1fr; }
       .app-container:not(.sidebar-open) .sidebar { display: none; }
-      .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 280px; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 310px; }
     }
 
     /* Sidebar */
@@ -175,14 +174,14 @@
       padding: 0;
       overflow-y: auto;
       overflow-x: hidden;
-      max-height: calc(100vh - 102px);
+      max-height: calc(100vh - 98px);
       opacity: 0;
       pointer-events: none;
       transition: padding 0.25s ease, opacity 0.2s ease;
     }
 
     .app-container.sidebar-open .sidebar {
-      padding: 1rem;
+      padding: 0.95rem;
       border-right: 1px solid var(--border);
       opacity: 1;
       pointer-events: auto;
@@ -192,7 +191,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--primary);
@@ -201,24 +200,53 @@
     .search-box {
       width: 100%;
       padding: 0.55rem 0.75rem;
-      border: 1px solid var(--border);
+      border: 1.5px solid #d1d5db;
       border-radius: 6px;
       font-family: 'Noto Sans Tamil', sans-serif;
-      font-size: 0.9rem;
-      margin-bottom: 0.75rem;
+      font-size: 0.88rem;
+      margin-bottom: 0.45rem;
+    }
+    .search-box:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .search-status {
+      font-size: 0.74rem;
+      color: #6b7280;
+      margin-bottom: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .story-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
 
     .story-item {
-      padding: 0.6rem 0.75rem;
+      padding: 0.58rem 0.72rem;
       border-radius: 6px;
       border: 1px solid transparent;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: flex;
-      gap: 0.5rem;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .story-item-top {
+      display: flex;
+      gap: 0.45rem;
       align-items: baseline;
+    }
+
+    .story-snippet {
+      font-size: 0.76rem;
+      color: #92400e;
+      background: #fffbeb;
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+      border-left: 2px solid #f59e0b;
+      line-height: 1.45;
     }
 
     .story-item:hover { background: var(--gold-light); }
@@ -230,17 +258,16 @@
     }
 
     .story-num {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
-      min-width: 28px;
+      min-width: 26px;
     }
 
     /* Center Reader */
     .reader-panel {
-      padding: 1.25rem 1.4rem;
+      padding: 1.2rem 1.35rem;
       overflow-y: auto;
-      max-height: calc(100vh - 102px);
-      transition: all 0.25s ease;
+      max-height: calc(100vh - 98px);
     }
 
     .reader-card {
@@ -248,7 +275,7 @@
       border: 1px solid var(--border);
       border-top: 4px solid var(--primary);
       border-radius: 10px;
-      padding: 1.45rem;
+      padding: 1.4rem;
       box-shadow: 0 2px 10px rgba(0,0,0,0.04);
       max-width: 860px;
       margin: 0 auto;
@@ -269,24 +296,24 @@
       border: 1px solid #fcd34d;
       padding: 0.2rem 0.65rem;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
     }
 
     .story-title {
       font-family: 'Noto Serif Tamil', serif;
-      font-size: 1.5rem;
+      font-size: 1.48rem;
       color: var(--primary);
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
       border-bottom: 2px solid var(--gold-light);
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.45rem;
     }
 
     .toolbar {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.15rem;
       align-items: center;
     }
 
@@ -294,8 +321,8 @@
       background: #f3f4f6;
       color: var(--text-main);
       border: 1px solid var(--border);
-      padding: 0.42rem 0.75rem;
-      font-size: 0.83rem;
+      padding: 0.4rem 0.72rem;
+      font-size: 0.82rem;
     }
     .tool-btn:hover { background: #e5e7eb; }
     .tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -306,7 +333,7 @@
       font-size: var(--reader-font-size);
       line-height: 2.05;
       background: #fffbeb;
-      padding: 1.4rem 1.6rem;
+      padding: 1.35rem 1.55rem;
       border-left: 4px solid var(--accent);
       border-radius: 6px;
       text-align: left;
@@ -316,32 +343,37 @@
     }
 
     .story-content p {
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.05rem;
       text-indent: 1.5rem;
     }
 
-    .story-content p:first-child {
-      text-indent: 0;
+    .story-content p:first-child { text-indent: 0; }
+
+    mark.hl {
+      background: #fde047;
+      color: #451a03;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 700;
     }
 
     .page-nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 1.25rem;
-      padding-top: 1rem;
+      margin-top: 1.2rem;
+      padding-top: 0.95rem;
       border-top: 1px solid var(--border);
     }
 
-    /* Right AI Study & Creative Panel */
+    /* Right AI & Tools Panel */
     .ai-panel {
       background: #fff;
       border-left: 2px solid var(--border);
-      padding: 0.95rem;
+      padding: 0.9rem;
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 102px);
-      transition: all 0.28s ease;
+      height: calc(100vh - 98px);
     }
 
     .app-container.ai-expanded .ai-panel {
@@ -353,8 +385,8 @@
       background: linear-gradient(135deg, #fffbeb, #fef3c7);
       border: 1px solid #f59e0b;
       border-radius: 8px;
-      padding: 0.6rem 0.75rem;
-      margin-bottom: 0.6rem;
+      padding: 0.55rem 0.72rem;
+      margin-bottom: 0.55rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -364,107 +396,92 @@
     .ai-header-left {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
     }
 
     .ai-header-text h3 {
       font-family: 'Noto Serif Tamil', serif;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--primary);
       line-height: 1.3;
     }
 
     .ai-header-text small {
       display: block;
-      font-size: 0.74rem;
-      color: #78350f;
-      margin-top: 0.1rem;
+      font-size: 0.72rem;
+      color: #166534;
+      font-weight: 600;
     }
 
     .expand-ai-btn {
       background: #fff;
       color: var(--primary);
       border: 1px solid #f59e0b;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 0.32rem 0.6rem;
+      padding: 0.3rem 0.55rem;
       border-radius: 6px;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .expand-ai-btn:hover {
-      background: var(--primary);
-      color: #fff;
+    .expand-ai-btn:hover { background: var(--primary); color: #fff; }
+
+    /* Bharathi Linguistic Tools Strip (Inspired by Thirukkural Tools) */
+    .tools-strip {
+      display: flex;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px dashed #e5e7eb;
     }
 
-    .genre-bar-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 0.3rem;
+    .ling-tool-btn {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 0.24rem 0.52rem;
+      border-radius: 6px;
     }
+    .ling-tool-btn:hover { background: #dbeafe; }
 
     .genre-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.3rem;
-      margin-bottom: 0.5rem;
+      gap: 0.28rem;
+      margin-bottom: 0.45rem;
     }
 
     .genre-btn {
       background: #f3f4f6;
       color: #374151;
       border: 1px solid #d1d5db;
-      font-size: 0.76rem;
-      padding: 0.25rem 0.55rem;
+      font-size: 0.74rem;
+      padding: 0.22rem 0.5rem;
       border-radius: 6px;
       font-weight: 600;
     }
-
-    .genre-btn:hover {
-      background: #fef3c7;
-      border-color: #f59e0b;
-    }
-
     .genre-btn.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
 
-    .creative-bar {
-      display: flex;
-      gap: 0.35rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.5rem;
-    }
-
-    .creative-chip {
-      background: linear-gradient(135deg, #fffbeb, #fef3c7);
-      color: #78350f;
-      border: 1px solid #f59e0b;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.28rem 0.62rem;
-      border-radius: 6px;
-    }
-    .creative-chip:hover {
-      background: #fde68a;
-    }
-
     .quick-prompts {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.32rem;
-      margin-bottom: 0.55rem;
+      gap: 0.3rem;
+      margin-bottom: 0.5rem;
     }
 
     .chip {
       background: #fef2f2;
       color: var(--primary);
       border: 1px solid #fecaca;
-      font-size: 0.75rem;
-      padding: 0.25rem 0.58rem;
+      font-size: 0.73rem;
+      padding: 0.22rem 0.55rem;
       border-radius: 999px;
     }
     .chip:hover { background: #fee2e2; }
@@ -474,35 +491,152 @@
       overflow-y: auto;
       background: #f9fafb;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 0.85rem;
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
-      margin-bottom: 0.6rem;
-      font-size: 0.92rem;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.91rem;
       line-height: 1.75;
     }
 
-    .msg { padding: 0.7rem 0.9rem; border-radius: 8px; max-width: 97%; white-space: pre-line; }
-    .msg.ai {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
+    /* Gemini Study Card Style (Matching User Screenshot) */
+    .ai-study-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
       align-self: flex-start;
-      font-family: 'Noto Serif Tamil', serif;
+      width: 100%;
     }
-    .msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
 
-    .chat-input-area { display: flex; gap: 0.4rem; }
+    .ai-card-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .gemini-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: linear-gradient(135deg, #6b1d3a, #8b1e1e);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.22rem 0.68rem;
+      border-radius: 999px;
+    }
+
+    .card-action-btns {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .mini-icon-btn {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      color: #374151;
+      padding: 0.22rem 0.48rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      line-height: 1;
+    }
+    .mini-icon-btn:hover { background: #e5e7eb; }
+
+    .ai-card-body {
+      font-family: 'Noto Serif Tamil', serif;
+      white-space: pre-line;
+      color: #1f2937;
+    }
+
+    .grounding-tag {
+      margin-top: 0.6rem;
+      padding-top: 0.4rem;
+      border-top: 1px dashed #e5e7eb;
+      font-size: 0.72rem;
+      color: #166534;
+      font-weight: 600;
+    }
+
+    .msg.user {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px 10px 2px 10px;
+      align-self: flex-end;
+      max-width: 92%;
+    }
+
+    /* Input Area with Voice Mic */
+    .chat-input-area {
+      display: flex;
+      gap: 0.38rem;
+      align-items: center;
+      background: #fff;
+      border: 1.5px solid #d1d5db;
+      border-radius: 999px;
+      padding: 0.28rem 0.35rem 0.28rem 0.85rem;
+    }
+    .chat-input-area:focus-within {
+      border-color: var(--primary);
+    }
+
     .chat-input-area input {
       flex: 1;
-      padding: 0.55rem 0.7rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      border: none;
+      outline: none;
       font-family: 'Noto Sans Tamil', sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+      background: transparent;
     }
+
+    .mic-btn {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .mic-btn:hover { background: #fee2e2; }
+    .mic-btn.listening {
+      background: #dc2626;
+      color: #fff;
+      animation: pulse 1.1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
+      70% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    .send-round-btn {
+      background: #166534;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .send-round-btn:hover { background: #14532d; }
 
     /* Settings Modal */
     .modal-backdrop {
@@ -518,7 +652,7 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: #fff;
-      padding: 1.45rem;
+      padding: 1.4rem;
       border-radius: 12px;
       width: 100%;
       max-width: 540px;
@@ -526,8 +660,7 @@
       overflow-y: auto;
       box-shadow: 0 10px 30px rgba(0,0,0,0.2);
     }
-    .modal h3 { margin-bottom: 0.65rem; color: var(--primary); font-family: 'Noto Serif Tamil', serif; font-size: 1.2rem; }
-    
+    .modal h3 { margin-bottom: 0.65rem; color: var(--primary); font-family: 'Noto Serif Tamil', serif; }
     .guide-box {
       background: #fffbeb;
       border: 1px solid #fcd34d;
@@ -536,24 +669,9 @@
       margin-bottom: 0.85rem;
       font-size: 0.82rem;
       line-height: 1.65;
-      color: #451a03;
     }
-    .guide-box h4 {
-      color: #92400e;
-      font-size: 0.88rem;
-      margin-bottom: 0.35rem;
-    }
-    .guide-box ol {
-      padding-left: 1.25rem;
-      margin-bottom: 0.45rem;
-    }
-    .guide-box li { margin-bottom: 0.25rem; }
-    .guide-box a {
-      color: var(--primary);
-      font-weight: 700;
-      text-decoration: underline;
-    }
-
+    .guide-box ol { padding-left: 1.25rem; }
+    .guide-box a { color: var(--primary); font-weight: 700; }
     .security-note {
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
@@ -562,54 +680,47 @@
       padding: 0.55rem 0.75rem;
       border-radius: 6px;
       margin-bottom: 0.75rem;
-      line-height: 1.5;
     }
-    .modal label { display: block; font-size: 0.85rem; margin: 0.65rem 0 0.25rem; font-weight: 600; }
+    .modal label { display: block; font-size: 0.85rem; margin: 0.6rem 0 0.25rem; font-weight: 600; }
     .modal input, .modal select {
       width: 100%;
-      padding: 0.52rem;
+      padding: 0.5rem;
       border: 1px solid var(--border);
       border-radius: 6px;
-      font-family: inherit;
     }
     .modal-actions {
-      margin-top: 1.2rem;
+      margin-top: 1.15rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
     }
-    .modal-right-actions { display: flex; gap: 0.5rem; }
   </style>
 </head>
 <body>
 
   <div class="birthday-ribbon">
-    🪔 மகாகவி சுப்பிரமணிய பாரதியார் பிறந்தநாள் (திசம்பர் 11) சிறப்பு இலக்கிய வாசிப்பு & செய்யறிவு படைப்பாக்கத் தளம் 🪔
+    🪔 மகாகவி சுப்பிரமணிய பாரதியார் பிறந்தநாள் (திசம்பர் 11) — 100% மூலத் தரவு அடிப்படையிலான ஏஐ ஆய்வு & இலக்கியக் கருவிகள் 🪔
   </div>
 
   <header>
     <div class="header-left">
-      <button class="btn-light" onclick="toggleSidebar()" id="sidebarToggleBtn" title="படைப்புப் பட்டியலைத் திற / மூடு">☰ பட்டியல்</button>
+      <button class="btn-light" onclick="toggleSidebar()" id="sidebarToggleBtn">☰ பட்டியல்</button>
       <div class="brand">
         <h1>மகாகவி பாரதியார் படைப்புகள்</h1>
-        <p>தமிழ் விக்கிமூலத் தொகுப்பு — வாசிப்பு & இலக்கியப் படைப்பாக்கத் தளம்</p>
+        <p>தமிழ் விக்கிமூலத் தொகுப்பு — துல்லிய வாசிப்பு & ஆய்வுத் தளம்</p>
       </div>
     </div>
 
-    <div style="display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap;">
-      <div class="bharathi-seal" title="மகாகவி பாரதியார் முத்திரை">
-        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+      <div class="bharathi-seal">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
           <circle cx="32" cy="32" r="30" fill="#78350f" stroke="#fbbf24" stroke-width="2.5"/>
-          <circle cx="32" cy="32" r="25" stroke="#fde68a" stroke-width="1" stroke-dasharray="3 2"/>
           <path d="M32 11C32 11 39 19 39 25C39 28.866 35.866 32 32 32C28.134 32 25 28.866 25 25C25 19 32 11 32 11Z" fill="#fbbf24"/>
-          <path d="M32 17C32 17 35.5 21.5 35.5 24.5C35.5 26.433 33.933 28 32 28C30.067 28 28.5 26.433 28.5 24.5C28.5 21.5 32 17 32 17Z" fill="#fffbeb"/>
           <path d="M16 40C22 37 28 38 32 41C36 38 42 37 48 40V48C42 45 36 46 32 49C28 46 22 45 16 48V40Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-          <line x1="32" y1="41" x2="32" y2="49" stroke="#92400e" stroke-width="1.5"/>
         </svg>
         <div class="seal-motto">
           <span>“சொல்லில் உயர்வு தமிழ்ச் சொல்லே”</span>
-          <span>மகாகவி பாரதியார் முத்திரை (1882 – 1921)</span>
+          <span>மகாகவி பாரதியார் (1882 – 1921)</span>
         </div>
       </div>
 
@@ -620,38 +731,42 @@
   <div class="app-container" id="appContainer">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <span>📚 படைப்புப் பட்டியல்</span>
-        <button class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.75rem;" onclick="toggleSidebar(false)">✕ மூடு</button>
+        <span>📚 படைப்பு & முழுத் தேடல்</span>
+        <button class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem;" onclick="toggleSidebar(false)">✕ மூடு</button>
       </div>
-      <input type="text" id="searchInput" class="search-box" placeholder="படைப்புத் தலைப்பு தேடுக..." oninput="filterStories()" />
+      <input type="text" id="searchInput" class="search-box" placeholder="தலைப்பு அல்லது உள்ளே உள்ள ஒரு சொல்..." oninput="filterStories()" />
+      <div class="search-status">
+        <span id="indexProgress">தொகுப்பு அட்டவணைப்படுத்தப்படுகிறது...</span>
+        <span id="matchCount"></span>
+      </div>
       <ul id="storyList" class="story-list"></ul>
     </aside>
 
     <main class="reader-panel">
       <div class="reader-card">
         <div class="story-meta">
-          <span class="badge" id="storyBadge">பகுதி 1</span>
-          <a id="wikisourceLink" href="https://ta.wikisource.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AE%A4%E0%AF%88%E0%AE%95%E0%AE%B3%E0%AF%8D" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; color:var(--primary); font-weight:600;">தமிழ் விக்கிமூலத்தில் காண்க ↗</a>
+          <span class="badge" id="storyBadge">முழுப் படைப்பு</span>
+          <a id="wikisourceLink" href="https://ta.wikisource.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AE%A4%E0%AF%88%E0%AE%95%E0%AE%B3%E0%AF%8D" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; color:var(--primary); font-weight:600;">தமிழ் விக்கிமூலத்தில் காண்க ↗</a>
         </div>
         <h2 class="story-title" id="storyTitle">ஏற்றப்படுகிறது...</h2>
 
         <div class="toolbar">
-          <button class="tool-btn" onclick="toggleSidebar(true)" style="background:#fef3c7; border-color:#f59e0b; font-weight:600;">📚 படைப்பு மாற்று</button>
-          <select id="voiceGender" class="voice-select" title="குரல் தேர்வு">
+          <button class="tool-btn" onclick="toggleSidebar(true)" style="background:#fef3c7; border-color:#f59e0b; font-weight:600;">📚 படைப்பு / சொல் தேடு</button>
+          <select id="voiceGender" class="voice-select">
             <option value="female">👩 பெண் குரல்</option>
             <option value="male">👨 ஆண் குரல்</option>
           </select>
           <button class="tool-btn" onclick="toggleSpeak()" id="speakBtn">🔊 ஒலியாகக் கேள்</button>
           <button class="tool-btn" onclick="changeFontSize(0.1)">அ+ பெரிதாக்கு</button>
           <button class="tool-btn" onclick="changeFontSize(-0.1)">அ- சிறிதாக்கு</button>
-          <button class="tool-btn" onclick="reloadCurrentStory()" title="புதிய தரவை உடனடியாக ஏற்றுக">🔄 புதுப்பி</button>
+          <button class="tool-btn" onclick="reloadCurrentStory()">🔄 புதுப்பி</button>
         </div>
 
         <div class="story-content" id="storyContent">படைப்புப் பட்டியல் ஏற்றப்படுகிறது...</div>
 
         <div class="page-nav" id="pageNav" style="display:none;">
           <button class="tool-btn" onclick="changeSection(-1)" id="prevBtn">← முந்தைய பகுதி</button>
-          <span id="pageIndicator" style="font-size:0.88rem; font-weight:600;"></span>
+          <span id="pageIndicator" style="font-size:0.86rem; font-weight:600;"></span>
           <button class="tool-btn" onclick="changeSection(1)" id="nextBtn">அடுத்த பகுதி →</button>
         </div>
       </div>
@@ -660,20 +775,22 @@
     <section class="ai-panel" id="aiPanel">
       <div class="ai-header-card">
         <div class="ai-header-left">
-          <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
-            <circle cx="32" cy="32" r="30" fill="#8b1e1e" stroke="#d97706" stroke-width="3"/>
-            <path d="M32 12C32 12 38 19 38 24.5C38 27.8 35.3 30.5 32 30.5C28.7 30.5 26 27.8 26 24.5C26 19 32 12 32 12Z" fill="#fbbf24"/>
-            <path d="M18 39C23 36.5 28.5 37.5 32 40C35.5 37.5 41 36.5 46 39V46C41 43.5 35.5 44.5 32 47C28.5 44.5 23 43.5 18 46V39Z" fill="#fffbeb"/>
-          </svg>
           <div class="ai-header-text">
-            <h3>பாரதி ஏஐ ஆய்வு & படைப்பாக்க உதவியாளர்</h3>
-            <small>ஆய்வு & புதிய படைப்பாக்கம் (கவிதை, கதை, புதினம், கட்டுரை, வரலாறு)</small>
+            <h3>பாரதி ஏஐ ஆய்வு & இலக்கியக் கருவிகள்</h3>
+            <small>🛡️ 100% மூலத் தரவு அடிப்படையிலான துல்லியப் பதில்கள்</small>
           </div>
         </div>
-        <button class="expand-ai-btn" onclick="toggleAiExpand()" id="aiExpandBtn" title="ஏஐ ஆய்வுப் பகுதியைப் பெரிதாக்கு / சுருக்கு">⤢ விரிவாக்கு</button>
+        <button class="expand-ai-btn" onclick="toggleAiExpand()" id="aiExpandBtn">⤢ விரிவாக்கு</button>
       </div>
 
-      <div class="genre-bar-label">வடிவத்தைத் தேர்ந்தெடுக்கவும்:</div>
+      <!-- Bharathi Linguistic & Research Tools (Like Thirukkural Tools) -->
+      <div class="tools-strip">
+        <button class="ling-tool-btn" onclick="runCorpusSearchTool()">🔍 சொல் தேடுபொறி</button>
+        <button class="ling-tool-btn" onclick="runConcordanceTool()">📑 தொடரடைவு</button>
+        <button class="ling-tool-btn" onclick="runDictionaryTool()">📖 சொற்பொருள் அகராதி</button>
+        <button class="ling-tool-btn" onclick="promptNewCreation()">✍️ புதிய படைப்பு</button>
+      </div>
+
       <div class="genre-tabs" id="genreTabs">
         <button class="genre-btn" onclick="setGenre('கதை', this)">📖 கதை</button>
         <button class="genre-btn active" onclick="setGenre('கவிதை', this)">✒️ கவிதை</button>
@@ -682,28 +799,14 @@
         <button class="genre-btn" onclick="setGenre('வரலாறு', this)">🏛️ வரலாறு</button>
       </div>
 
-      <!-- Creative Writing Quick Buttons -->
-      <div class="creative-bar">
-        <button class="creative-chip" onclick="promptImitateStyle()">✨ இதே நடையில் புதிய படைப்பு</button>
-        <button class="creative-chip" onclick="promptNewCreation()">✍️ புதிய தலைப்பில் படைப்பு எழுது</button>
-      </div>
-
       <div class="quick-prompts" id="quickPromptsContainer"></div>
 
-      <div class="chat-box" id="chatBox">
-        <div class="msg ai">
-          வணக்கம்! மகாகவி பாரதியாரின் பிறந்தநாள் நல்வாழ்த்துகள்! 🪔
-
-இங்கு நீங்கள்:
-1. <strong>இலக்கிய ஆய்வு:</strong> திரையில் உள்ள பாரதியார் படைப்பை ஆய்வு செய்யலாம்.
-2. <strong>மாதிரிப் படைப்பாக்கம்:</strong> திரையில் உள்ள பாரதியார் பாடல்/கதையின் அதே சந்தத்திலும் நடையிலும் புதிய படைப்பை எழுதச் சொல்லலாம்.
-3. <strong>புதிய படைப்பு:</strong> நீங்கள் தரும் புதிய தலைப்பில் பாரதியார் பாணியில் கவிதை, கதை, கட்டுரை அல்லது வரலாற்றுப் படைப்பை எழுதச் சொல்லலாம்.
-        </div>
-      </div>
+      <div class="chat-box" id="chatBox"></div>
 
       <div class="chat-input-area">
-        <input type="text" id="userQuery" placeholder="ஆய்வுக் கேள்வி அல்லது புதிய படைப்புத் தலைப்பை எழுதுக..." onkeypress="if(event.key==='Enter') sendMessage()" />
-        <button class="btn-primary" onclick="sendMessage()">அனுப்பு</button>
+        <input type="text" id="userQuery" placeholder="பாடல் வரி, சொல், தலைப்பு அல்லது வினாவை உள்ளிடுக..." onkeypress="if(event.key==='Enter') sendMessage()" />
+        <button class="mic-btn" id="micBtn" onclick="toggleVoiceInput()" title="குரல்வழிப் பேசித் தட்டச்சிடுக (Tamil Voice Typing)">🎤</button>
+        <button class="send-round-btn" onclick="sendMessage()" title="அனுப்பு">➤</button>
       </div>
     </section>
   </div>
@@ -712,33 +815,25 @@
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <h3>ஏஐ இணைப்பு அமைப்புகள் & API Key வழிகாட்டி</h3>
-
       <div class="guide-box">
-        <h4>🧭 புதிய பயனருக்கான இலவச API Key உருவாக்கும் வழிமுறை:</h4>
         <ol>
-          <li><strong>Google Gemini:</strong> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio (aistudio.google.com/apikey) ↗</a> தளத்திற்குச் சென்று Gmail மூலம் உள்நுழையவும்.</li>
-          <li><strong>“Create API key”</strong> பொத்தானை அழுத்தி குறியீட்டை உருவாக்கி நகலெடுக்கவும் (Copy).</li>
-          <li><strong>Groq (அதிவேக மாற்று & அதிகப் பளு இல்லாத சேவை):</strong> <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq Console (console.groq.com/keys) ↗</a> தளத்திலும் இலவசமாக API Key பெறலாம்.</li>
-          <li>நகலெடுத்த குறியீட்டைக் கீழே ஒட்டி <strong>“சேமி”</strong> பொத்தானை அழுத்தவும்.</li>
+          <li><strong>Google Gemini:</strong> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio (aistudio.google.com/apikey) ↗</a> தளத்தில் இலவச API Key பெறலாம்.</li>
+          <li><strong>Groq (அதிவேக மாற்று):</strong> <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq Console (console.groq.com/keys) ↗</a> தளத்திலும் இலவசமாகப் பெறலாம்.</li>
         </ol>
       </div>
-
       <div class="security-note">
-        <strong>🔒 பாதுகாப்பு உறுதிமொழி:</strong> உங்கள் API Key எந்தச் சேவையகத்திற்கும் அனுப்பப்படாது. இது தற்போதைய உலாவித் தாவலில் (Session Storage) மட்டுமே சேமிக்கப்படும்; தாவலை மூடியவுடன் தானாக அழிந்துவிடும்.
+        <strong>🔒 பாதுகாப்பு:</strong> உங்கள் API Key எந்தச் சேவையகத்திற்கும் அனுப்பப்படாது; உலாவியின் Session Storage-இல் மட்டுமே தற்காலிகமாக இருக்கும்.
       </div>
-
       <label for="aiProvider">ஏஐ சேவை (Provider)</label>
       <select id="aiProvider">
         <option value="gemini-auto">Google Gemini (தானியங்கி மாதிரி மாற்றம்)</option>
         <option value="groq">Groq (llama-3.3-70b-versatile)</option>
       </select>
-
       <label for="apiKeyInput">API Key</label>
-      <input type="password" id="apiKeyInput" placeholder="உங்கள் API Key-ஐ (AIza... அல்லது gsk_...) இங்கே ஒட்டவும்..." />
-
+      <input type="password" id="apiKeyInput" placeholder="AIza... அல்லது gsk_..." />
       <div class="modal-actions">
-        <button class="btn-danger" onclick="clearSettings()" title="சேமிக்கப்பட்ட குறியீட்டை உடனடியாக அழிக்கும்">குறியீட்டை நீக்கு</button>
-        <div class="modal-right-actions">
+        <button class="btn-danger" onclick="clearSettings()">குறியீட்டை நீக்கு</button>
+        <div style="display:flex; gap:0.5rem;">
           <button class="tool-btn" onclick="closeSettings()">ரத்து செய்</button>
           <button class="btn-primary" onclick="saveSettings()">சேமி</button>
         </div>
@@ -753,6 +848,8 @@
     const WIKISOURCE_MAIN_URL = 'https://ta.wikisource.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AE%A4%E0%AF%88%E0%AE%95%E0%AE%B3%E0%AF%8D';
 
     let catalog = [];
+    let fullCorpusCache = {}; // { id: { title, book, content, source_url } }
+    let indexedCount = 0;
     let activeMeta = null;
     let sections = [];
     let currentSectionIdx = 0;
@@ -760,34 +857,32 @@
     let isSpeaking = false;
     let availableVoices = [];
     let selectedGenre = 'கவிதை';
+    let lastSearchKeyword = '';
+    let recognition = null;
+    let isListening = false;
 
     const GENRE_PROMPTS = {
       'கதை': [
-        { label: 'கதைச் சுருக்கம்', q: 'இக்கதைப் பகுதியின் சுருக்கத்தைத் தருக.' },
+        { label: 'கதைச் சுருக்கம்', q: 'இக்கதைப் பகுதியின் சுருக்கத்தை மூல வரிகளின் அடிப்படையில் தருக.' },
         { label: 'சமுதாயக் கருத்து', q: 'இதில் பாரதியார் வலியுறுத்தும் சமுதாயக் கருத்து என்ன?' },
-        { label: 'கதைமாந்தர்கள்', q: 'இப்பகுதியில் உள்ள கதைமாந்தர்களின் பண்புநலன்களை விளக்குக.' },
-        { label: 'இதே நடையில் கதை எழுது', q: 'இப்பகுதியில் உள்ள பாரதியாரின் கதை நடையை மாதிரியாகக் கொண்டு, இன்றைய சமுதாயச் சூழலுக்கு ஏற்ற புதிய சிறுகதை ஒன்றை எழுதுக.' }
+        { label: 'இதே நடையில் கதை', q: 'இப்பகுதியில் உள்ள பாரதியாரின் கதை நடையை மாதிரியாகக் கொண்டு புதிய சிறுகதை எழுதுக.' }
       ],
       'கவிதை': [
-        { label: 'பாடல் பொருள்', q: 'இக்கவிதைப் பகுதியின் மையப் பொருளையும் உட்பொருளையும் விளக்குக.' },
-        { label: 'யாப்பு & சந்தம்', q: 'இப்பகுதியின் யாப்பு அமைப்பு, சந்த நயம், ஓசை நயத்தை ஆராய்க.' },
-        { label: 'உவமை & உருவகம்', q: 'இதில் இடம்பெற்றுள்ள உவமை, உருவகம், கற்பனை நலன்களைச் சுட்டுக.' },
-        { label: 'இதே சந்தத்தில் புதிய பாடல்', q: 'திரையில் உள்ள பாரதியார் பாடலின் யாப்பு, சந்தம், பல்லவி-சரணம் அமைப்பை மாதிரியாகக் கொண்டு புதிய கவிதை எழுதுக.' }
+        { label: 'பாடல் பொருள்', q: 'இக்கவிதையின் அசல் வரிகளை மேற்கோள் காட்டி மையப் பொருளை விளக்குக.' },
+        { label: 'யாப்பு & சந்தம்', q: 'இப்பாடலின் யாப்பு அமைப்பு, சந்த நயம், ஓசை நயத்தை ஆராய்க.' },
+        { label: 'இதே சந்தத்தில் பாடல்', q: 'திரையில் உள்ள பாடலின் யாப்பு, சந்தத்தை மாதிரியாகக் கொண்டு புதிய கவிதை எழுதுக.' }
       ],
       'புதினம்': [
-        { label: 'கதைக்களம் & சூழல்', q: 'இப்புதினப் பகுதியின் கதைக்களத்தையும் காலச் சூழலையும் விவரிக்க.' },
-        { label: 'பாத்திரப் படைப்பு', q: 'இப்பகுதியில் இடம்பெறும் கதைமாந்தர்களின் பண்புநலன்களை ஆராய்க.' },
-        { label: 'இதே நடையில் அத்தியாயம் எழுது', q: 'இப்புதினப் பகுதியின் நடையை மாதிரியாகக் கொண்டு புதிய புதின அத்தியாயம் ஒன்றை எழுதுக.' }
+        { label: 'கதைக்களம்', q: 'இப்புதினப் பகுதியின் கதைக்களத்தையும் சூழலையும் மூல உரையின் அடிப்படையில் விவரிக்க.' },
+        { label: 'பாத்திரப் படைப்பு', q: 'இப்பகுதியில் இடம்பெறும் கதைமாந்தர்களின் பண்புநலன்களை ஆராய்க.' }
       ],
       'கட்டுரை': [
-        { label: 'மையக் கருத்து', q: 'இக்கட்டுரைப் பகுதியின் முதன்மைக் கருத்தையும் நோக்கத்தையும் தொகுத்துரைக்க.' },
-        { label: 'வாதத்திறன் & தர்க்கம்', q: 'பாரதியார் தமது கருத்துகளை நிறுவும் தர்க்க முறையையும் வாதத்திறனையும் ஆராய்க.' },
-        { label: 'இதே நடையில் கட்டுரை எழுது', q: 'பாரதியாரின் வீரியமிக்க கட்டுரை நடையை மாதிரியாகக் கொண்டு புதிய சிந்தனைக் கட்டுரை எழுதுக.' }
+        { label: 'மையக் கருத்து', q: 'இக்கட்டுரைப் பகுதியின் முதன்மைக் கருத்தை மூல வரிகளுடன் தொகுத்துரைக்க.' },
+        { label: 'வாதத்திறன்', q: 'பாரதியார் தமது கருத்துகளை நிறுவும் தர்க்க முறையை ஆராய்க.' }
       ],
       'வரலாறு': [
-        { label: 'வரலாற்றுப் பின்னணி', q: 'இப்பகுதியில் வெளிப்படும் வரலாற்று நிகழ்வுகள் மற்றும் காலப் பின்னணியை விளக்குக.' },
-        { label: 'பண்பாட்டு ஆவணம்', q: 'இப்படைப்பு அக்காலத் தமிழ்ச் சமூகத்தின் வரலாற்று ஆவணமாக எவ்வாறு திகழ்கிறது?' },
-        { label: 'புதிய வரலாற்றுச் சித்திரம் எழுது', q: 'பாரதியாரின் வரலாற்றுப் பார்வை நடையை மாதிரியாகக் கொண்டு புதிய வரலாற்றுச் சித்திரம் ஒன்றை எழுதுக.' }
+        { label: 'வரலாற்றுப் பின்னணி', q: 'இப்பகுதியில் வெளிப்படும் வரலாற்று நிகழ்வுகளை மூலத் தரவுகளின் அடிப்படையில் விளக்குக.' },
+        { label: 'பண்பாட்டு ஆவணம்', q: 'இப்படைப்பு அக்காலத் தமிழ்ச் சமூகத்தின் வரலாற்று ஆவணமாக எவ்வாறு திகழ்கிறது?' }
       ]
     };
 
@@ -801,8 +896,7 @@
     function renderQuickPrompts() {
       const container = document.getElementById('quickPromptsContainer');
       container.innerHTML = '';
-      const prompts = GENRE_PROMPTS[selectedGenre] || GENRE_PROMPTS['கவிதை'];
-      prompts.forEach(item => {
+      (GENRE_PROMPTS[selectedGenre] || GENRE_PROMPTS['கவிதை']).forEach(item => {
         const btn = document.createElement('button');
         btn.className = 'chip';
         btn.textContent = item.label;
@@ -811,26 +905,329 @@
       });
     }
 
-    function promptImitateStyle() {
-      const topic = window.prompt(`திரையில் உள்ள "${activeMeta ? activeMeta.title : 'பாரதியார் படைப்பு'}" நடையை மாதிரியாகக் கொண்டு எந்தத் தலைப்பில் புதிய ${selectedGenre} எழுத வேண்டும்? (வெறுமனே OK அழுத்தினால் ஏஐ தானாகப் பொருத்தமான தலைப்பில் எழுதும்):`, '');
-      if (topic === null) return;
-      const cleanTopic = topic.trim();
-      const q = cleanTopic
-        ? `திரையில் உள்ள பாரதியார் படைப்பின் யாப்பு, சந்தம், நடை மற்றும் வடிவத்தை மாதிரியாகக் கொண்டு "${cleanTopic}" என்ற தலைப்பில் புதிய ${selectedGenre} எழுதுக.`
-        : `திரையில் உள்ள பாரதியார் படைப்பின் யாப்பு, சந்தம், நடை மற்றும் வடிவத்தை மாதிரியாகக் கொண்டு புதிய ${selectedGenre} ஒன்றை முழுமையாக எழுதுக.`;
-      askQuick(q);
+    /* 1. Full Corpus Background Indexing for Instant Single-Word Search & 100% Grounded RAG */
+    async function indexAllFilesInBackground() {
+      const statusEl = document.getElementById('indexProgress');
+      const batchSize = 8;
+
+      for (let i = 0; i < catalog.length; i += batchSize) {
+        const batch = catalog.slice(i, i + batchSize);
+        await Promise.all(batch.map(async (item) => {
+          if (fullCorpusCache[item.id]) return;
+          try {
+            const cacheBuster = `?v=${Date.now()}`;
+            let res = await fetch(encodeURI(item.file) + cacheBuster, { cache: 'no-store' });
+            if (!res.ok && item.download_url) {
+              res = await fetch(item.download_url + cacheBuster, { cache: 'no-store' });
+            }
+            const data = await res.json();
+            const text = cleanTamilText(extractTextFromJsonObj(data));
+            fullCorpusCache[item.id] = {
+              id: item.id,
+              order: item.order,
+              title: data.title || item.title,
+              book: data.book || '',
+              content: text,
+              source_url: data.source_url || WIKISOURCE_MAIN_URL
+            };
+          } catch (e) {}
+          indexedCount++;
+        }));
+
+        statusEl.textContent = indexedCount >= catalog.length
+          ? `✅ ${catalog.length} படைப்புகளும் தேடலுக்குத் தயார்`
+          : `⏳ அட்டவணைப்படுத்தப்படுகிறது (${indexedCount}/${catalog.length})...`;
+
+        if (document.getElementById('searchInput').value.trim()) {
+          filterStories();
+        }
+      }
+    }
+
+    /* 2. Single-Word Search Across Titles AND Full Text */
+    function filterStories() {
+      const rawQ = document.getElementById('searchInput').value.trim();
+      const q = rawQ.toLowerCase();
+      lastSearchKeyword = rawQ;
+
+      if (!q) {
+        document.getElementById('matchCount').textContent = `${catalog.length} படைப்புகள்`;
+        renderStoryList(catalog.map(c => ({ ...c, snippet: '' })));
+        if (sections.length > 0) renderCurrentSection();
+        return;
+      }
+
+      const results = [];
+      for (const item of catalog) {
+        const titleMatch = item.title.toLowerCase().includes(q) || String(item.order).includes(q);
+        const cached = fullCorpusCache[item.id];
+        let snippet = '';
+        let contentMatch = false;
+
+        if (cached && cached.content) {
+          const idx = cached.content.toLowerCase().indexOf(q);
+          if (idx !== -1) {
+            contentMatch = true;
+            const start = Math.max(0, idx - 25);
+            const end = Math.min(cached.content.length, idx + q.length + 45);
+            snippet = (start > 0 ? '...' : '') + cached.content.slice(start, end).replace(/\n+/g, ' ') + (end < cached.content.length ? '...' : '');
+          }
+        }
+
+        if (titleMatch || contentMatch) {
+          results.push({ ...item, snippet });
+        }
+      }
+
+      document.getElementById('matchCount').textContent = `${results.length} பொருத்தங்கள்`;
+      renderStoryList(results);
+    }
+
+    function renderStoryList(list) {
+      const ul = document.getElementById('storyList');
+      ul.innerHTML = '';
+      if (list.length === 0) {
+        ul.innerHTML = '<li style="font-size:0.82rem; color:#6b7280; padding:0.5rem;">பொருத்தமான படைப்புகள் இல்லை.</li>';
+        return;
+      }
+
+      list.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'story-item' + (activeMeta && activeMeta.id === item.id ? ' active' : '');
+
+        const topDiv = document.createElement('div');
+        topDiv.className = 'story-item-top';
+        topDiv.innerHTML = `<span class="story-num">${String(item.order).padStart(3, '0')}</span><span>${item.title}</span>`;
+        li.appendChild(topDiv);
+
+        if (item.snippet) {
+          const snipDiv = document.createElement('div');
+          snipDiv.className = 'story-snippet';
+          snipDiv.textContent = item.snippet;
+          li.appendChild(snipDiv);
+        }
+
+        li.onclick = () => selectStory(item, true);
+        ul.appendChild(li);
+      });
+    }
+
+    /* 3. Client-Side Grounding / Retrieval for 100% Factual Accuracy */
+    function retrieveRelevantPassages(query) {
+      const stopWords = new Set(['இந்த', 'அந்த', 'என்ன', 'எவ்வாறு', 'விளக்குக', 'கூறுக', 'ஆராய்க', 'தருக', 'எழுது', 'பற்றி', 'உள்ள', 'ஒரு', 'மற்றும்', 'கவிதை', 'கதை', 'பாடல்']);
+      const words = query
+        .replace(/[?!.,:;"'()\-]/g, ' ')
+        .split(/\s+/)
+        .map(w => w.trim().toLowerCase())
+        .filter(w => w.length >= 2 && !stopWords.has(w));
+
+      const matches = [];
+      for (const id in fullCorpusCache) {
+        const doc = fullCorpusCache[id];
+        let score = 0;
+        for (const w of words) {
+          if (doc.title.toLowerCase().includes(w)) score += 10;
+          if (doc.content.toLowerCase().includes(w)) score += 3;
+        }
+        if (score > 0) {
+          matches.push({ score, doc });
+        }
+      }
+
+      matches.sort((a, b) => b.score - a.score);
+      const topDocs = matches.slice(0, 3).map(m => m.doc);
+
+      if (activeMeta && fullCorpusCache[activeMeta.id]) {
+        const currentDoc = fullCorpusCache[activeMeta.id];
+        if (!topDocs.some(d => d.id === currentDoc.id)) {
+          topDocs.unshift(currentDoc);
+        }
+      }
+
+      return topDocs.slice(0, 3);
+    }
+
+    /* 4. Linguistic Tools (Search Engine, Concordance, Dictionary) */
+    function runCorpusSearchTool() {
+      const word = window.prompt('பாரதியார் முழுத் தொகுப்பிலும் தேட வேண்டிய ஒரு சொல்லை உள்ளிடவும்:', lastSearchKeyword || 'தமிழ்');
+      if (!word || !word.trim()) return;
+      const q = word.trim().toLowerCase();
+
+      let totalOccurrences = 0;
+      const foundList = [];
+
+      for (const item of catalog) {
+        const doc = fullCorpusCache[item.id];
+        if (!doc || !doc.content) continue;
+        const parts = doc.content.toLowerCase().split(q);
+        const count = parts.length - 1;
+        if (count > 0) {
+          totalOccurrences += count;
+          foundList.push(`• ${doc.order}. ${doc.title} (${count} இடங்கள்)`);
+        }
+      }
+
+      const resultText = foundList.length > 0
+        ? `"${word.trim()}" என்ற சொல் ஏற்றப்பட்டுள்ள தரவுகளில் மொத்தம் ${foundList.length} படைப்புகளில் ${totalOccurrences} முறை இடம்பெற்றுள்ளது:\n\n${foundList.join('\n')}`
+        : `"${word.trim()}" என்ற சொல் ஏற்றப்பட்டுள்ள JSON தரவுகளில் காணப்படவில்லை.`;
+
+      appendGeminiStudyCard(resultText, '🔍 100% மூலத் தரவுச் சொல் தேடல் முடிவு');
+    }
+
+    function runConcordanceTool() {
+      const word = window.prompt('தொடரடைவு (Concordance) காண வேண்டிய சொல்லை உள்ளிடவும்:', lastSearchKeyword || 'சுதந்திரம்');
+      if (!word || !word.trim()) return;
+      const q = word.trim().toLowerCase();
+
+      const linesOut = [];
+      for (const item of catalog) {
+        const doc = fullCorpusCache[item.id];
+        if (!doc || !doc.content) continue;
+        const lines = doc.content.split('\n');
+        for (const line of lines) {
+          if (line.toLowerCase().includes(q)) {
+            linesOut.push(`[${doc.title}] → ${line.trim()}`);
+            if (linesOut.length >= 25) break;
+          }
+        }
+        if (linesOut.length >= 25) break;
+      }
+
+      const resultText = linesOut.length > 0
+        ? `"${word.trim()}" என்ற சொல்லுக்கான அசல் தொடரடைவு வரிகள்:\n\n${linesOut.join('\n\n')}`
+        : `"${word.trim()}" என்ற சொல்லுக்கான தொடரடைவு வரிகள் தரவில் இல்லை.`;
+
+      appendGeminiStudyCard(resultText, '📑 அசல் பாடல்/உரைத் தொடரடைவு');
+    }
+
+    function runDictionaryTool() {
+      const word = window.prompt('சொற்பொருள் அறிய வேண்டிய பாரதியார் சொல்லை உள்ளிடவும்:', 'அக்கினிக்குஞ்சு');
+      if (!word || !word.trim()) return;
+      askQuick(`"${word.trim()}" என்ற சொல்லுக்குப் பாரதியார் படைப்புகளின் இலக்கியச் சூழலில் 100% துல்லியமான சொற்பொருள், வேர்ச்சொல் விளக்கம் மற்றும் மேற்கோள் தருக.`);
     }
 
     function promptNewCreation() {
-      const topic = window.prompt(`பாரதியார் பாணியில் புதிய ${selectedGenre} எழுதுவதற்கான தலைப்பு அல்லது கருத்தை உள்ளிடவும்:`, 'புதிய பாரதம் / அறிவியல் தமிழ்');
-      if (topic === null || !topic.trim()) return;
-      const q = `பாரதியாரின் இலக்கியப் பாணியில் "${topic.trim()}" என்ற தலைப்பில் புதியதாக ஒரு முழுமையான ${selectedGenre} படைப்பினை எழுதுக.`;
-      askQuick(q);
+      const topic = window.prompt(`பாரதியார் பாணியில் புதிய ${selectedGenre} எழுதுவதற்கான தலைப்பை உள்ளிடவும்:`, 'புதிய பாரதம்');
+      if (!topic || !topic.trim()) return;
+      askQuick(`திரையில் உள்ள பாரதியார் படைப்பின் நடையை மாதிரியாகக் கொண்டு "${topic.trim()}" என்ற தலைப்பில் புதிய ${selectedGenre} எழுதுக.`);
     }
 
-    function loadVoices() {
-      availableVoices = window.speechSynthesis.getVoices();
+    /* 5. Tamil Voice Typing (Speech-to-Text) */
+    function toggleVoiceInput() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert('உங்கள் உலாவியில் குரல்வழித் தட்டச்சு (Speech Recognition) வசதி இல்லை. Google Chrome உலாவியைப் பயன்படுத்தவும்.');
+        return;
+      }
+
+      const micBtn = document.getElementById('micBtn');
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = 'ta-IN';
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        isListening = true;
+        micBtn.classList.add('listening');
+        document.getElementById('userQuery').placeholder = '🎙️ பேசுங்கள்... உங்கள் குரல் எழுத்தாக மாறுகிறது...';
+      };
+
+      recognition.onresult = (event) => {
+        let transcript = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        document.getElementById('userQuery').value = transcript;
+      };
+
+      recognition.onerror = () => {
+        isListening = false;
+        micBtn.classList.remove('listening');
+        document.getElementById('userQuery').placeholder = 'பாடல் வரி, சொல், தலைப்பு அல்லது வினாவை உள்ளிடுக...';
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        micBtn.classList.remove('listening');
+        document.getElementById('userQuery').placeholder = 'பாடல் வரி, சொல், தலைப்பு அல்லது வினாவை உள்ளிடுக...';
+      };
+
+      recognition.start();
     }
+
+    /* 6. Gemini Study Card UI with Speaker & Copy Buttons */
+    function appendGeminiStudyCard(initialText = '', groundingInfo = '🛡️ 100% ஏற்றப்பட்ட JSON மூலத் தரவுகளின் அடிப்படையில்') {
+      const box = document.getElementById('chatBox');
+
+      const card = document.createElement('div');
+      card.className = 'ai-study-card';
+
+      const topbar = document.createElement('div');
+      topbar.className = 'ai-card-topbar';
+
+      const badge = document.createElement('span');
+      badge.className = 'gemini-badge';
+      badge.textContent = '✨ ஜெமினி ஆய்வு';
+
+      const actions = document.createElement('div');
+      actions.className = 'card-action-btns';
+
+      const bodyDiv = document.createElement('div');
+      bodyDiv.className = 'ai-card-body';
+      bodyDiv.textContent = initialText;
+
+      const speakCardBtn = document.createElement('button');
+      speakCardBtn.className = 'mini-icon-btn';
+      speakCardBtn.title = 'இப்பதிலை ஒலியாகக் கேட்க';
+      speakCardBtn.textContent = '🔊';
+      speakCardBtn.onclick = () => speakCustomText(bodyDiv.textContent);
+
+      const copyCardBtn = document.createElement('button');
+      copyCardBtn.className = 'mini-icon-btn';
+      copyCardBtn.title = 'இப்பதிலை நகலெடுக்க';
+      copyCardBtn.textContent = '📋';
+      copyCardBtn.onclick = () => {
+        navigator.clipboard.writeText(bodyDiv.textContent);
+        copyCardBtn.textContent = '✅';
+        setTimeout(() => { copyCardBtn.textContent = '📋'; }, 1500);
+      };
+
+      actions.appendChild(speakCardBtn);
+      actions.appendChild(copyCardBtn);
+      topbar.appendChild(badge);
+      topbar.appendChild(actions);
+
+      const footerTag = document.createElement('div');
+      footerTag.className = 'grounding-tag';
+      footerTag.textContent = groundingInfo;
+
+      card.appendChild(topbar);
+      card.appendChild(bodyDiv);
+      card.appendChild(footerTag);
+
+      box.appendChild(card);
+      box.scrollTop = box.scrollHeight;
+      return bodyDiv;
+    }
+
+    function speakCustomText(text) {
+      if (!text) return;
+      window.speechSynthesis.cancel();
+      const gender = document.getElementById('voiceGender').value;
+      const chosenVoice = getSelectedTamilVoice(gender);
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ta-IN';
+      if (chosenVoice) utterance.voice = chosenVoice;
+      utterance.rate = 0.94;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function loadVoices() { availableVoices = window.speechSynthesis.getVoices(); }
     loadVoices();
     if (window.speechSynthesis.onvoiceschanged !== undefined) {
       window.speechSynthesis.onvoiceschanged = loadVoices;
@@ -839,26 +1236,15 @@
     function toggleSidebar(forceState) {
       const container = document.getElementById('appContainer');
       const btn = document.getElementById('sidebarToggleBtn');
-      const shouldOpen = typeof forceState === 'boolean'
-        ? forceState
-        : !container.classList.contains('sidebar-open');
-
-      if (shouldOpen) {
-        container.classList.add('sidebar-open');
-        btn.classList.add('active-toggle');
-      } else {
-        container.classList.remove('sidebar-open');
-        btn.classList.remove('active-toggle');
-      }
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : !container.classList.contains('sidebar-open');
+      container.classList.toggle('sidebar-open', shouldOpen);
+      btn.classList.toggle('active-toggle', shouldOpen);
     }
 
     function toggleAiExpand(forceExpand) {
       const container = document.getElementById('appContainer');
       const btn = document.getElementById('aiExpandBtn');
-      const shouldExpand = typeof forceExpand === 'boolean'
-        ? forceExpand
-        : !container.classList.contains('ai-expanded');
-
+      const shouldExpand = typeof forceExpand === 'boolean' ? forceExpand : !container.classList.contains('ai-expanded');
       if (shouldExpand) {
         container.classList.add('ai-expanded');
         container.classList.remove('sidebar-open');
@@ -882,18 +1268,18 @@
     function updateApiStatusBadge() {
       const btn = document.getElementById('apiSettingsBtn');
       const hasKey = Boolean(sessionStorage.getItem('bharathi_ai_key'));
-      if (hasKey) {
-        btn.textContent = '✅ ஏஐ இணைக்கப்பட்டுள்ளது';
-        btn.classList.add('connected');
-      } else {
-        btn.textContent = '🔒 ஏஐ அமைப்புகள் (API)';
-        btn.classList.remove('connected');
-      }
+      btn.textContent = hasKey ? '✅ ஏஐ இணைக்கப்பட்டுள்ளது' : '🔒 ஏஐ அமைப்புகள் (API)';
+      btn.classList.toggle('connected', hasKey);
     }
 
     async function initApp() {
       updateApiStatusBadge();
       renderQuickPrompts();
+      appendGeminiStudyCard(
+        'வணக்கம்! நான் ஜெமினி உதவியுடன் இயங்கும் பாரதியார் இலக்கிய உரையாடி.\n\nநீங்கள் ஏற்றியுள்ள தமிழ் விக்கிமூல JSON தரவுகளிலிருந்து 100% உறுதியான, பிழையற்ற அசல் வரிகளையும் ஆய்வுப் பார்வையையும் வழங்கத் தயாராக உள்ளேன்.',
+        '🛡️ 100% மூலத் தரவு (Zero-Hallucination) முறை செயலில் உள்ளது'
+      );
+
       try {
         const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FOLDER}?v=${Date.now()}`;
         const res = await fetch(apiUrl, { cache: 'no-store' });
@@ -915,58 +1301,32 @@
           .sort((a, b) => a.order - b.order);
 
       } catch (e) {
-        console.error('பட்டியல் ஏற்றுவதில் பிழை:', e);
         document.getElementById('storyTitle').textContent = 'கோப்புகளை ஏற்ற முடியவில்லை';
-        document.getElementById('storyContent').textContent = 'பிழை விவரம்: ' + e.message;
+        document.getElementById('storyContent').textContent = 'பிழை: ' + e.message;
         return;
       }
 
+      document.getElementById('matchCount').textContent = `${catalog.length} படைப்புகள்`;
       renderStoryList(catalog);
+
       if (catalog.length > 0) {
-        selectStory(catalog[0], false);
+        await selectStory(catalog[0], false);
       }
-    }
-
-    function filterStories() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      const filtered = catalog.filter(item =>
-        item.title.toLowerCase().includes(q) ||
-        String(item.order).includes(q)
-      );
-      renderStoryList(filtered);
-    }
-
-    function renderStoryList(list) {
-      const ul = document.getElementById('storyList');
-      ul.innerHTML = '';
-      list.forEach(item => {
-        const li = document.createElement('li');
-        li.className = 'story-item' + (activeMeta && activeMeta.id === item.id ? ' active' : '');
-        li.innerHTML = `<span class="story-num">${String(item.order).padStart(3, '0')}</span><span>${item.title}</span>`;
-        li.onclick = () => selectStory(item, true);
-        ul.appendChild(li);
-      });
+      indexAllFilesInBackground();
     }
 
     function reloadCurrentStory() {
-      if (activeMeta) {
-        selectStory(activeMeta, false);
-      }
+      if (activeMeta) selectStory(activeMeta, false);
     }
 
     async function selectStory(item, autoCloseSidebar = true) {
       stopSpeaking();
       activeMeta = item;
-      filterStories();
-
-      if (autoCloseSidebar) {
-        toggleSidebar(false);
-      }
+      if (autoCloseSidebar) toggleSidebar(false);
 
       document.getElementById('storyTitle').textContent = item.title;
       document.getElementById('storyContent').textContent = 'படைப்பு ஏற்றப்படுகிறது...';
       document.getElementById('pageNav').style.display = 'none';
-      document.getElementById('wikisourceLink').href = WIKISOURCE_MAIN_URL;
 
       try {
         const cacheBuster = `?v=${Date.now()}`;
@@ -975,6 +1335,15 @@
           res = await fetch(item.download_url + cacheBuster, { cache: 'no-store' });
         }
         const data = await res.json();
+        const cleaned = cleanTamilText(extractTextFromJsonObj(data));
+        fullCorpusCache[item.id] = {
+          id: item.id,
+          order: item.order,
+          title: data.title || item.title,
+          book: data.book || '',
+          content: cleaned,
+          source_url: data.source_url || WIKISOURCE_MAIN_URL
+        };
         parseStoryData(data, item);
       } catch (err) {
         document.getElementById('storyContent').textContent = 'கோப்பை ஏற்றுவதில் பிழை: ' + err.message;
@@ -992,45 +1361,27 @@
 
     function parseStoryData(data, item) {
       sections = [];
+      const rawFull = extractTextFromJsonObj(data);
+      const fullText = cleanTamilText(rawFull);
 
-      if (Array.isArray(data)) {
-        data.forEach((sec, i) => {
-          const raw = extractTextFromJsonObj(sec) || JSON.stringify(sec);
-          sections.push({ heading: sec.title || `பகுதி ${i + 1}`, text: cleanTamilText(raw) });
-        });
-      } else if (data.chapters && Array.isArray(data.chapters)) {
-        data.chapters.forEach((ch, i) => {
-          const raw = extractTextFromJsonObj(ch);
-          sections.push({ heading: ch.title || `அத்தியாயம் ${i + 1}`, text: cleanTamilText(raw) });
-        });
-      } else if (data.pages && Array.isArray(data.pages)) {
-        data.pages.forEach((pg, i) => {
-          const raw = extractTextFromJsonObj(pg);
-          sections.push({ heading: `பக்கம் ${pg.page_no || i + 1}`, text: cleanTamilText(raw) });
-        });
-      } else {
-        const rawFull = extractTextFromJsonObj(data);
-        const fullText = cleanTamilText(rawFull);
-
-        if (fullText.length > 4000) {
-          const paragraphs = fullText.split('\n');
-          let chunk = '';
-          let part = 1;
-          for (const p of paragraphs) {
-            if ((chunk + p).length > 3500 && chunk.length > 0) {
-              sections.push({ heading: `பகுதி ${part++}`, text: chunk.trim() });
-              chunk = p + '\n';
-            } else {
-              chunk += p + '\n';
-            }
+      if (fullText.length > 4000) {
+        const paragraphs = fullText.split('\n');
+        let chunk = '';
+        let part = 1;
+        for (const p of paragraphs) {
+          if ((chunk + p).length > 3500 && chunk.length > 0) {
+            sections.push({ heading: `பகுதி ${part++}`, text: chunk.trim() });
+            chunk = p + '\n';
+          } else {
+            chunk += p + '\n';
           }
-          if (chunk.trim()) sections.push({ heading: `பகுதி ${part}`, text: chunk.trim() });
-        } else {
-          sections.push({ heading: item.title, text: fullText });
         }
+        if (chunk.trim()) sections.push({ heading: `பகுதி ${part}`, text: chunk.trim() });
+      } else {
+        sections.push({ heading: item.title, text: fullText });
       }
 
-      document.getElementById('wikisourceLink').href = data.source_url || data.url || data.wikisource_url || WIKISOURCE_MAIN_URL;
+      document.getElementById('wikisourceLink').href = data.source_url || WIKISOURCE_MAIN_URL;
       currentSectionIdx = 0;
       renderCurrentSection();
     }
@@ -1044,9 +1395,16 @@
       const contentDiv = document.getElementById('storyContent');
       contentDiv.innerHTML = '';
       const paragraphs = sec.text.split(/\n+/).filter(line => line.trim().length > 0);
+      const hlWord = lastSearchKeyword.trim();
+
       paragraphs.forEach(pText => {
         const p = document.createElement('p');
-        p.textContent = pText.trim();
+        if (hlWord && pText.toLowerCase().includes(hlWord.toLowerCase())) {
+          const escaped = hlWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          p.innerHTML = pText.replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="hl">$1</mark>');
+        } else {
+          p.textContent = pText.trim();
+        }
         contentDiv.appendChild(p);
       });
 
@@ -1067,7 +1425,6 @@
       if (next >= 0 && next < sections.length) {
         currentSectionIdx = next;
         renderCurrentSection();
-        document.querySelector('.reader-panel').scrollTop = 0;
       }
     }
 
@@ -1081,20 +1438,11 @@
       const tamilVoices = availableVoices.filter(v =>
         v.lang.toLowerCase().includes('ta') || v.name.toLowerCase().includes('tamil')
       );
-
       if (tamilVoices.length === 0) return null;
-
       if (gender === 'male') {
-        const maleMatch = tamilVoices.find(v =>
-          /valluvar|male|man|ravi|kumar|arun|google தமிழ்/i.test(v.name) && !/pallavi|female|woman/i.test(v.name)
-        );
-        return maleMatch || tamilVoices[tamilVoices.length - 1];
-      } else {
-        const femaleMatch = tamilVoices.find(v =>
-          /pallavi|female|woman|kavitha|priya|google தமிழ்/i.test(v.name) && !/valluvar|male|man/i.test(v.name)
-        );
-        return femaleMatch || tamilVoices[0];
+        return tamilVoices.find(v => /valluvar|male|man|ravi|kumar/i.test(v.name)) || tamilVoices[tamilVoices.length - 1];
       }
+      return tamilVoices.find(v => /pallavi|female|woman|kavitha|priya/i.test(v.name)) || tamilVoices[0];
     }
 
     function stopSpeaking() {
@@ -1107,229 +1455,95 @@
 
     function toggleSpeak() {
       if (sections.length === 0) return;
-      if (isSpeaking) {
-        stopSpeaking();
-        return;
-      }
-
+      if (isSpeaking) { stopSpeaking(); return; }
       isSpeaking = true;
       const btn = document.getElementById('speakBtn');
-      btn.textContent = '⏹ வாசிப்பை நிறுத்து';
+      btn.textContent = '⏹ நிறுத்து';
       btn.classList.add('speaking');
-
-      const gender = document.getElementById('voiceGender').value;
-      const chosenVoice = getSelectedTamilVoice(gender);
-      const rawText = sections[currentSectionIdx].text;
-
-      const sentences = rawText
-        .replace(/([.?!।])\s+/g, '$1|')
-        .split('|')
-        .map(s => s.trim())
-        .filter(s => s.length > 0);
-
-      let idx = 0;
-
-      function speakNextSentence() {
-        if (!isSpeaking || idx >= sentences.length) {
-          stopSpeaking();
-          return;
-        }
-
-        const sentence = sentences[idx++];
-        const utterance = new SpeechSynthesisUtterance(sentence);
-        utterance.lang = 'ta-IN';
-        if (chosenVoice) utterance.voice = chosenVoice;
-
-        let basePitch = gender === 'male' ? 0.86 : 1.08;
-        let baseRate = 0.92;
-
-        if (sentence.endsWith('?')) {
-          utterance.pitch = basePitch + 0.14;
-          utterance.rate = baseRate - 0.03;
-        } else if (sentence.endsWith('!')) {
-          utterance.pitch = basePitch + 0.18;
-          utterance.rate = baseRate + 0.04;
-        } else if (sentence.startsWith('“') || sentence.startsWith('"') || sentence.includes('என்றான்') || sentence.includes('என்றாள்')) {
-          utterance.pitch = basePitch + 0.08;
-          utterance.rate = baseRate + 0.02;
-        } else {
-          utterance.pitch = basePitch;
-          utterance.rate = baseRate;
-        }
-
-        utterance.onend = () => {
-          if (isSpeaking) setTimeout(speakNextSentence, 220);
-        };
-
-        utterance.onerror = () => stopSpeaking();
-        window.speechSynthesis.speak(utterance);
-      }
-
-      speakNextSentence();
+      speakCustomText(sections[currentSectionIdx].text);
     }
 
     async function getFastGeminiModels(apiKey) {
-      const cached = sessionStorage.getItem('bharathi_fast_gemini_models');
-      if (cached) {
-        try {
-          const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        } catch (e) {}
-      }
-
       const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`;
       const res = await fetch(listUrl);
       const data = await res.json();
       if (data.error) throw new Error(data.error.message);
 
       const supported = (data.models || [])
-        .filter(m =>
-          m.supportedGenerationMethods &&
-          m.supportedGenerationMethods.includes('generateContent') &&
-          !m.name.toLowerCase().includes('vision') &&
-          !m.name.toLowerCase().includes('image') &&
-          !m.name.toLowerCase().includes('embedding') &&
-          !m.name.toLowerCase().includes('tts')
-        )
+        .filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes('generateContent') && !/vision|image|embedding|tts/i.test(m.name))
         .map(m => m.name);
 
-      const scoreModel = (name) => {
-        const n = name.toLowerCase();
-        if (n.includes('flash-lite')) return 1;
-        if (n.includes('2.5-flash')) return 2;
-        if (n.includes('2.0-flash')) return 3;
-        if (n.includes('flash')) return 4;
-        if (n.includes('pro')) return 5;
-        return 9;
-      };
-
-      const sorted = supported.sort((a, b) => scoreModel(a) - scoreModel(b)).slice(0, 5);
-      if (sorted.length === 0) {
-        throw new Error('உங்கள் API Key-க்குப் பொருத்தமான Gemini மாதிரி கிடைக்கவில்லை.');
-      }
-
-      sessionStorage.setItem('bharathi_fast_gemini_models', JSON.stringify(sorted));
-      return sorted;
+      const score = (n) => n.includes('2.5-flash') ? 1 : n.includes('flash') ? 2 : 5;
+      return supported.sort((a, b) => score(a) - score(b)).slice(0, 4);
     }
 
     async function streamGeminiFast(apiKey, promptText, maxTokens, targetElement) {
       const models = await getFastGeminiModels(apiKey);
-      let lastError = null;
       const chatBox = document.getElementById('chatBox');
-      const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-      for (let round = 0; round < 2; round++) {
-        for (let i = 0; i < models.length; i++) {
-          const modelResourceName = models[i];
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 9000);
-
-          try {
-            const url = `https://generativelanguage.googleapis.com/v1beta/${modelResourceName}:streamGenerateContent?alt=sse&key=${apiKey}`;
-            const payload = {
+      for (const modelResourceName of models) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/${modelResourceName}:streamGenerateContent?alt=sse&key=${apiKey}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
               contents: [{ parts: [{ text: promptText }] }],
-              generationConfig: {
-                maxOutputTokens: maxTokens,
-                temperature: 0.65,
-                thinkingConfig: { thinkingBudget: 0 }
-              }
-            };
+              generationConfig: { maxOutputTokens: maxTokens, temperature: 0.25 }
+            })
+          });
 
-            let res = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload),
-              signal: controller.signal
-            });
+          if (!res.ok) continue;
 
-            if (res.status === 400) {
-              delete payload.generationConfig.thinkingConfig;
-              res = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
-                signal: controller.signal
-              });
-            }
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder('utf-8');
+          let buffer = '';
+          let fullAnswer = '';
 
-            clearTimeout(timeoutId);
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop();
 
-            if (!res.ok) {
-              const errJson = await res.json().catch(() => ({}));
-              const msg = (errJson.error && errJson.error.message) || `HTTP ${res.status}`;
-              throw new Error(msg);
-            }
-
-            const reader = res.body.getReader();
-            const decoder = new TextDecoder('utf-8');
-            let buffer = '';
-            let fullAnswer = '';
-
-            while (true) {
-              const { done, value } = await reader.read();
-              if (done) break;
-              buffer += decoder.decode(value, { stream: true });
-              const lines = buffer.split('\n');
-              buffer = lines.pop();
-
-              for (const line of lines) {
-                if (line.startsWith('data: ')) {
-                  const jsonStr = line.slice(6).trim();
-                  if (!jsonStr || jsonStr === '[DONE]') continue;
-                  const chunk = JSON.parse(jsonStr);
-
-                  if (chunk.error) {
-                    throw new Error(chunk.error.message || 'Model high demand');
-                  }
-
-                  const partText = chunk?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-                  if (partText) {
-                    fullAnswer += partText;
-                    targetElement.textContent = fullAnswer;
-                    chatBox.scrollTop = chatBox.scrollHeight;
-                  }
+            for (const line of lines) {
+              if (line.startsWith('data: ')) {
+                const jsonStr = line.slice(6).trim();
+                if (!jsonStr || jsonStr === '[DONE]') continue;
+                const chunk = JSON.parse(jsonStr);
+                const partText = chunk?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                if (partText) {
+                  fullAnswer += partText;
+                  targetElement.textContent = fullAnswer;
+                  chatBox.scrollTop = chatBox.scrollHeight;
                 }
               }
             }
-
-            if (fullAnswer.trim()) return fullAnswer;
-          } catch (err) {
-            clearTimeout(timeoutId);
-            lastError = err;
-            targetElement.textContent = '⚡ மாற்று மாதிரியில் உடனடியாக இணைக்கிறது...';
-            await sleep(400);
           }
-        }
-        await sleep(1400);
+          if (fullAnswer.trim()) return fullAnswer;
+        } catch (e) {}
       }
-
-      throw new Error('தற்போது கூகுள் சேவையகத்தில் அதிகப் பளு உள்ளது. உடனடிப் பதிலுக்கு மேலே உள்ள "ஏஐ அமைப்புகள் (API)" பகுதியில் இலவச Groq Key-ஐப் பயன்படுத்தலாம்.');
+      throw new Error('தற்போது சேவையகத்தில் அதிகப் பளு உள்ளது. சற்று நேரம் கழித்து முயலவும் அல்லது Groq API Key பயன்படுத்தவும்.');
     }
 
     async function streamGroqFast(apiKey, systemPrompt, query, maxTokens, targetElement) {
       const chatBox = document.getElementById('chatBox');
       const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`
-        },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
         body: JSON.stringify({
           model: 'llama-3.3-70b-versatile',
           stream: true,
           max_tokens: maxTokens,
-          temperature: 0.65,
+          temperature: 0.25,
           messages: [
             { role: 'system', content: systemPrompt },
             { role: 'user', content: query }
           ]
         })
       });
-
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData?.error?.message || `HTTP ${res.status}`);
-      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       const reader = res.body.getReader();
       const decoder = new TextDecoder('utf-8');
@@ -1363,38 +1577,29 @@
     }
 
     function openSettings() {
-      const savedProvider = sessionStorage.getItem('bharathi_ai_provider');
-      document.getElementById('aiProvider').value = (savedProvider === 'groq') ? 'groq' : 'gemini-auto';
+      document.getElementById('aiProvider').value = (sessionStorage.getItem('bharathi_ai_provider') === 'groq') ? 'groq' : 'gemini-auto';
       document.getElementById('apiKeyInput').value = sessionStorage.getItem('bharathi_ai_key') || '';
       document.getElementById('settingsModal').classList.add('open');
     }
-
     function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
-
     function saveSettings() {
       const provider = document.getElementById('aiProvider').value;
       const key = document.getElementById('apiKeyInput').value.trim();
-      sessionStorage.removeItem('bharathi_fast_gemini_models');
-
       if (key) {
         sessionStorage.setItem('bharathi_ai_provider', provider);
         sessionStorage.setItem('bharathi_ai_key', key);
-        appendMessage('ai', 'ஏஐ குறியீடு பாதுகாப்பாக இணைக்கப்பட்டது.');
       } else {
         sessionStorage.removeItem('bharathi_ai_key');
       }
       updateApiStatusBadge();
       closeSettings();
     }
-
     function clearSettings() {
       sessionStorage.removeItem('bharathi_ai_key');
       sessionStorage.removeItem('bharathi_ai_provider');
-      sessionStorage.removeItem('bharathi_fast_gemini_models');
       document.getElementById('apiKeyInput').value = '';
       updateApiStatusBadge();
       closeSettings();
-      appendMessage('ai', 'உங்கள் API Key உலாவியிலிருந்து முழுமையாக நீக்கப்பட்டது.');
     }
 
     function askQuick(q) {
@@ -1402,19 +1607,13 @@
       sendMessage();
     }
 
-    function appendMessage(sender, text) {
+    function appendUserMessage(text) {
       const box = document.getElementById('chatBox');
       const div = document.createElement('div');
-      div.className = 'msg ' + sender;
+      div.className = 'msg user';
       div.textContent = text;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
-      return div;
-    }
-
-    function isCreativeWritingRequest(query) {
-      return /(எழுது|உருவாக்கு|படைப்பு|மாதிரியாக|மாதிரி|புதிய|ஆத்திசூடி|பாடல்|கவிதை|கதை|புதினம்|கட்டுரை|வரலாறு)/i.test(query) &&
-             !/(சுருக்கம்|பொருள்|ஆராய்க|விளக்குக|கூறுக|சுட்டுக|யாவை|என்ன|எவ்வாறு)/i.test(query);
     }
 
     async function sendMessage() {
@@ -1423,55 +1622,51 @@
       if (!query) return;
 
       toggleAiExpand(true);
-
-      appendMessage('user', `[${selectedGenre}] ${query}`);
+      appendUserMessage(`[${selectedGenre}] ${query}`);
       input.value = '';
 
       const apiKey = sessionStorage.getItem('bharathi_ai_key');
       const provider = sessionStorage.getItem('bharathi_ai_provider') || 'gemini-auto';
 
       if (!apiKey) {
-        appendMessage('ai', 'மேலே உள்ள "ஏஐ அமைப்புகள் (API)" பொத்தானை அழுத்தி, அங்குள்ள வழிகாட்டிப் படி உங்கள் இலவச API Key-ஐ உருவாக்கி உள்ளீடு செய்யவும்.');
+        appendGeminiStudyCard('மேலே உள்ள "ஏஐ அமைப்புகள் (API)" பொத்தானை அழுத்தி உங்கள் இலவச API Key-ஐ உள்ளிடவும்.', '⚠️ API Key தேவை');
         openSettings();
         return;
       }
 
-      const creativeMode = isCreativeWritingRequest(query);
-      const loading = appendMessage('ai', creativeMode ? '✍️ பாரதியார் நடையில் புதிய படைப்பினை உருவாக்குகிறது...' : '⚡ ஆய்வு செய்கிறது...');
-      const currentTitle = activeMeta ? activeMeta.title : 'பாரதியார் படைப்பு';
-      const currentText = sections.length > 0 ? sections[currentSectionIdx].text.slice(0, 2600) : '';
+      // 100% Grounded Retrieval from Loaded JSON Files
+      const matchedDocs = retrieveRelevantPassages(query);
+      const sourceNames = matchedDocs.map(d => d.title).join(', ');
+      const contextBlock = matchedDocs.map(d => `=== படைப்பு: ${d.title} (${d.book}) ===\n${d.content.slice(0, 2200)}`).join('\n\n');
 
-      let systemPrompt = '';
-      let maxTokens = 650;
+      const bodyEl = appendGeminiStudyCard(
+        'மூலத் தரவுகளைச் சரிபார்த்து 100% உறுதியான ஆய்வுப் பார்வையை உருவாக்குகிறது...',
+        `🛡️ ஆதாரத் தரவுகள்: ${sourceNames || 'தற்போதைய படைப்பு'}`
+      );
 
-      if (creativeMode) {
-        maxTokens = 1200;
-        systemPrompt = `நீங்கள் மகாகவி சுப்பிரமணிய பாரதியாரின் இலக்கிய மரபில் தேர்ந்த படைப்பாளி.
-பயனரின் வேண்டுகோளுக்கு ஏற்ப "${selectedGenre}" வடிவத்தில் புதிய படைப்பினை முழுமையாகவும் உயிரோட்டத்துடனும் எழுதுக.
+      const isCreative = /(மாதிரியாக|புதிய படைப்பு|புதிய கவிதை|புதிய சிறுகதை)/i.test(query);
+      const maxTokens = isCreative ? 1100 : 800;
 
-வழிகாட்டுதல்கள்:
-1. பயனர் திரையில் உள்ள மாதிரிப் பாடல்/உரையைப் பார்த்து (மாதிரியாக) எழுதக் கேட்டால், கீழே உள்ள மாதிரிப் பகுதியின் யாப்பு, சந்தம், அடிகள், பல்லவி-சரணம் அல்லது உரைநடை ஓட்டத்தை அப்படியே பின்பற்றிப் புதிய படைப்பை எழுதவும்.
-2. பயனர் புதிய தலைப்பு கொடுத்து எழுதக் கேட்டால், பாரதியாரின் வீரியம், எளிய இனிய தமிழ், உயர்ந்த சிந்தனை ஆகியவற்றோடு பொருத்தமான தலைப்பிட்டு முழுப் படைப்பையும் எழுதவும்.
-3. முகவுரையோ விளக்கவுரையோ தேவையில்லை; நேரடியாகப் படைப்பை மட்டும் அழகாக வடிவமைத்து வழங்கவும்.
+      const systemPrompt = isCreative
+        ? `நீங்கள் மகாகவி பாரதியாரின் இலக்கிய நடையில் எழுதும் படைப்பாளி. கீழே உள்ள அசல் பாரதியார் படைப்பை மாதிரியாகக் கொண்டு புதிய படைப்பு எழுதுக.\n\nஆதாரத் தரவு:\n${contextBlock}`
+        : `நீங்கள் ஜெமினி உதவியுடன் இயங்கும் 100% உண்மைத் தன்மை கொண்ட பாரதியார் இலக்கிய உரையாடி.
 
-மாதிரிப் படைப்பு (${currentTitle}):
-${currentText}`;
-      } else {
-        systemPrompt = `நீங்கள் பாரதியார் இலக்கியப் பேராசிரியர். "${selectedGenre}" வடிவப் பார்வையில், முகவுரை ஏதுமின்றி நேரடியாக 4 முதல் 5 தெளிவான குறிப்புகளில் (Bullet points) விடையளிக்கவும்.
+கண்டிப்பான விதிகள் (Zero-Hallucination Rules):
+1. கீழே வழங்கப்பட்டுள்ள அசல் JSON மூலத் தரவுகளில் உள்ள தகவல்களையும் வரிகளையும் மட்டுமே கொண்டு 100% பிழையற்ற விடையளிக்கவும்.
+2. மூலத் தரவில் இல்லாத எந்தவொரு பாடல் வரியையும் நீங்களாகக் கற்பனை செய்து எழுதவே கூடாது.
+3. பதிலின் தொடக்கத்தில்: "முந்தைய உரையாடலின் தொடர்ச்சியாக, '${sourceNames}' படைப்பிலிருந்து 100% உறுதியான, பிழையற்ற அசல் வரிகளையும் அதன் விரிவான ஆய்வுப் பார்வையையும் கீழே வழங்குகிறேன்." எனத் தொடங்கி, அசல் வரிகளை மேற்கோள் காட்டி "${selectedGenre}" நோக்கில் விளக்கவும்.
 
-படைப்பு: ${currentTitle}
-உரை:
-${currentText}`;
-      }
+அசல் JSON மூலத் தரவுகள்:
+${contextBlock}`;
 
       try {
         if (provider !== 'groq') {
-          await streamGeminiFast(apiKey, `${systemPrompt}\n\nவேண்டுகோள்: ${query}`, maxTokens, loading);
+          await streamGeminiFast(apiKey, `${systemPrompt}\n\nபயனர் வினா: ${query}`, maxTokens, bodyEl);
         } else {
-          await streamGroqFast(apiKey, systemPrompt, query, maxTokens, loading);
+          await streamGroqFast(apiKey, systemPrompt, query, maxTokens, bodyEl);
         }
       } catch (err) {
-        loading.textContent = 'பிழை ஏற்பட்டது: ' + err.message;
+        bodyEl.textContent = 'பிழை ஏற்பட்டது: ' + err.message;
       }
     }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>பாரதியார் படைப்புகள் - ஏஐ வாசிப்பு & ஆய்வுச் செயலி</title>
+  <title>பாரதியார் கதைகள் - ஏஐ வாசிப்பு & ஆய்வுச் செயலி</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,6 +150,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
       margin-bottom: 0.5rem;
     }
 
@@ -186,6 +188,7 @@
       font-size: 0.84rem;
     }
     .tool-btn:hover { background: #e5e7eb; }
+    .tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .story-content {
       font-family: 'Noto Serif Tamil', serif;
@@ -303,7 +306,7 @@
 
   <header>
     <div class="brand">
-      <h1>பாரதியார் கதைகள் & உரைநடை</h1>
+      <h1>பாரதியார் கதைகள்</h1>
       <p>தமிழ் விக்கிமூலத் தொகுப்பு - ஏஐ வாசிப்பு & ஆய்வுத் தளம்</p>
     </div>
     <div>
@@ -323,7 +326,7 @@
       <div class="reader-card">
         <div class="story-meta">
           <span class="badge" id="storyBadge">பகுதி 1</span>
-          <a id="wikisourceLink" href="https://ta.wikisource.org/wiki/பாரதியார்_கதைகள்" target="_blank" style="font-size:0.82rem; color:var(--primary);">தமிழ் விக்கிமூலத்தில் காண்க ↗</a>
+          <a id="wikisourceLink" href="https://ta.wikisource.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AE%A4%E0%AF%88%E0%AE%95%E0%AE%B3%E0%AF%8D" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; color:var(--primary); font-weight:500;">தமிழ் விக்கிமூலத்தில் காண்க ↗</a>
         </div>
         <h2 class="story-title" id="storyTitle">ஏற்றப்படுகிறது...</h2>
 
@@ -333,7 +336,7 @@
           <button class="tool-btn" onclick="changeFontSize(-0.1)">அ- சிறிதாக்கு</button>
         </div>
 
-        <div class="story-content" id="storyContent">தரவுகள் ஏற்றப்படுகின்றன...</div>
+        <div class="story-content" id="storyContent">கதைப் பட்டியல் ஏற்றப்படுகிறது...</div>
 
         <div class="page-nav" id="pageNav" style="display:none;">
           <button class="tool-btn" onclick="changeSection(-1)" id="prevBtn">← முந்தைய பகுதி</button>
@@ -394,20 +397,43 @@
   </div>
 
   <script>
+    const GITHUB_OWNER = 'neyakkoot';
+    const GITHUB_REPO = 'Bharathiyar-AI-Reader';
+    const DATA_FOLDER = 'books.json/Data';
+    const WIKISOURCE_MAIN_URL = 'https://ta.wikisource.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AE%A4%E0%AF%88%E0%AE%95%E0%AE%B3%E0%AF%8D';
+
     let catalog = [];
     let activeMeta = null;
-    let sections = []; // ஒரு நூலில் பல அத்தியாயங்கள்/பக்கங்கள் இருந்தால் பிரித்துக் காட்ட
+    let sections = [];
     let currentSectionIdx = 0;
     let currentFontSize = 1.15;
 
+    // GitHub API வழியாக books.json/Data கோப்புறையில் உள்ள 001_ முதல் 037_ வரையிலான கோப்புகளைத் தானாக எடுத்தல்
     async function initApp() {
       try {
-        const res = await fetch('catalog.json');
-        catalog = await res.json();
+        const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FOLDER}`;
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error('GitHub கோப்புறையை அணுக முடியவில்லை');
+        
+        const files = await res.json();
+        catalog = files
+          .filter(f => /^\d{3}_.+\.json$/.test(f.name))
+          .map(f => {
+            const match = f.name.match(/^(\d{3})_(.+)\.json$/);
+            return {
+              id: `story-${match[1]}`,
+              order: parseInt(match[1], 10),
+              title: match[2].trim(),
+              file: `${DATA_FOLDER}/${f.name}`,
+              download_url: f.download_url
+            };
+          })
+          .sort((a, b) => a.order - b.order);
+
       } catch (e) {
-        console.error('catalog.json ஏற்ற முடியவில்லை:', e);
-        document.getElementById('storyTitle').textContent = 'catalog.json கோப்பைக் காணவில்லை';
-        document.getElementById('storyContent').textContent = 'களஞ்சியத்தின் முதன்மை இடத்தில் catalog.json கோப்பு உள்ளதா எனச் சரிபார்க்கவும்.';
+        console.error('பட்டியல் ஏற்றுவதில் பிழை:', e);
+        document.getElementById('storyTitle').textContent = 'கோப்புகளை ஏற்ற முடியவில்லை';
+        document.getElementById('storyContent').textContent = 'பிழை விவரம்: ' + e.message;
         return;
       }
 
@@ -442,15 +468,19 @@
       window.speechSynthesis.cancel();
       document.getElementById('speakBtn').textContent = '🔊 ஒலியாகக் கேள்';
       activeMeta = item;
-      renderStoryList(catalog);
+      filterStories();
 
       document.getElementById('storyTitle').textContent = item.title;
       document.getElementById('storyContent').textContent = 'கதை ஏற்றப்படுகிறது...';
       document.getElementById('pageNav').style.display = 'none';
+      document.getElementById('wikisourceLink').href = WIKISOURCE_MAIN_URL;
 
       try {
-        // GitHub Pages-இல் தமிழ் எழுத்துகள் கொண்ட கோப்புப் பெயர்களை encodeURI வழியாக அழைத்தல்
-        const res = await fetch(encodeURI(item.file));
+        // GitHub Pages-இல் சார்புப் பாதை (Relative path) வழியாகவும், இல்லையெனில் raw download_url வழியாகவும் ஏற்றுதல்
+        let res = await fetch(encodeURI(item.file));
+        if (!res.ok && item.download_url) {
+          res = await fetch(item.download_url);
+        }
         const data = await res.json();
         parseStoryData(data, item);
       } catch (err) {
@@ -461,7 +491,6 @@
     function parseStoryData(data, item) {
       sections = [];
 
-      // பல்வேறு JSON கட்டமைப்புகளைக் கையாளுதல்
       if (Array.isArray(data)) {
         data.forEach((sec, i) => {
           const text = sec.content || sec.text || (Array.isArray(sec.lines) ? sec.lines.join('\n') : JSON.stringify(sec));
@@ -479,7 +508,6 @@
         });
       } else {
         const fullText = data.content || data.text || (Array.isArray(data.lines) ? data.lines.join('\n') : '');
-        // நீளமான கதைகளை (எ.கா: ஞானரதம், சந்திரிகையின் கதை) வாசிக்க எளிதாக 3500 எழுத்துகளாகப் பிரித்தல்
         if (fullText.length > 4000) {
           const paragraphs = fullText.split('\n');
           let chunk = '';
@@ -498,9 +526,8 @@
         }
       }
 
-      if (data.url || data.wikisource_url) {
-        document.getElementById('wikisourceLink').href = data.url || data.wikisource_url;
-      }
+      // விக்கிமூலம் இணைப்பு: தரவில் குறிப்பிட்ட துணைப்பக்க இணைப்பு இருந்தால் அதையும், இல்லையெனில் பாரதியார் கதைகள் முதன்மைப் பக்கத்தையும் இணைத்தல்
+      document.getElementById('wikisourceLink').href = data.url || data.wikisource_url || WIKISOURCE_MAIN_URL;
 
       currentSectionIdx = 0;
       renderCurrentSection();

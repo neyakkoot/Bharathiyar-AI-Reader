@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>மகாகவி பாரதியார் படைப்புகள் - பிறந்தநாள் சிறப்பு ஏஐ வாசிப்பு & ஆய்வுத் தளம்</title>
+  <title>மகாகவி பாரதியார் படைப்புகள் - பிறந்தநாள் சிறப்பு ஏஐ வாசிப்பு & படைப்பாக்கத் தளம்</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,11 +136,7 @@
     }
     .btn-danger:hover { background: #fecaca; }
 
-    /* Dynamic Grid Layout:
-       1. Default: Sidebar Collapsed (0px) + Reader (1fr) + AI Panel (420px)
-       2. Sidebar Open: Sidebar (280px) + Reader (1fr) + AI Panel (380px)
-       3. AI Expanded: Sidebar (0px) + Reader (0.72fr) + AI Panel (1.28fr)
-    */
+    /* Dynamic Grid Layout */
     .app-container {
       display: grid;
       grid-template-columns: 0px 1fr 420px;
@@ -172,7 +168,7 @@
       .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 280px; }
     }
 
-    /* Sidebar - Collapsed by default */
+    /* Sidebar */
     .sidebar {
       background: #fff;
       border-right: none;
@@ -337,7 +333,7 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Right AI Study Panel */
+    /* Right AI Study & Creative Panel */
     .ai-panel {
       background: #fff;
       border-left: 2px solid var(--border);
@@ -412,7 +408,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.3rem;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.5rem;
     }
 
     .genre-btn {
@@ -434,6 +430,26 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+    }
+
+    .creative-bar {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .creative-chip {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      color: #78350f;
+      border: 1px solid #f59e0b;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.28rem 0.62rem;
+      border-radius: 6px;
+    }
+    .creative-chip:hover {
+      background: #fde68a;
     }
 
     .quick-prompts {
@@ -468,8 +484,14 @@
       line-height: 1.75;
     }
 
-    .msg { padding: 0.65rem 0.85rem; border-radius: 8px; max-width: 96%; white-space: pre-line; }
-    .msg.ai { background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--accent); align-self: flex-start; }
+    .msg { padding: 0.7rem 0.9rem; border-radius: 8px; max-width: 97%; white-space: pre-line; }
+    .msg.ai {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      align-self: flex-start;
+      font-family: 'Noto Serif Tamil', serif;
+    }
     .msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
 
     .chat-input-area { display: flex; gap: 0.4rem; }
@@ -482,7 +504,7 @@
       font-size: 0.88rem;
     }
 
-    /* Settings Modal with Beginner Guide */
+    /* Settings Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -520,17 +542,12 @@
       color: #92400e;
       font-size: 0.88rem;
       margin-bottom: 0.35rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
     }
     .guide-box ol {
       padding-left: 1.25rem;
       margin-bottom: 0.45rem;
     }
-    .guide-box li {
-      margin-bottom: 0.25rem;
-    }
+    .guide-box li { margin-bottom: 0.25rem; }
     .guide-box a {
       color: var(--primary);
       font-weight: 700;
@@ -562,16 +579,13 @@
       align-items: center;
       gap: 0.5rem;
     }
-    .modal-right-actions {
-      display: flex;
-      gap: 0.5rem;
-    }
+    .modal-right-actions { display: flex; gap: 0.5rem; }
   </style>
 </head>
 <body>
 
   <div class="birthday-ribbon">
-    🪔 மகாகவி சுப்பிரமணிய பாரதியார் பிறந்தநாள் (திசம்பர் 11) சிறப்பு இலக்கிய வாசிப்பு & செய்யறிவு ஆய்வுத் தளம் 🪔
+    🪔 மகாகவி சுப்பிரமணிய பாரதியார் பிறந்தநாள் (திசம்பர் 11) சிறப்பு இலக்கிய வாசிப்பு & செய்யறிவு படைப்பாக்கத் தளம் 🪔
   </div>
 
   <header>
@@ -579,7 +593,7 @@
       <button class="btn-light" onclick="toggleSidebar()" id="sidebarToggleBtn" title="படைப்புப் பட்டியலைத் திற / மூடு">☰ பட்டியல்</button>
       <div class="brand">
         <h1>மகாகவி பாரதியார் படைப்புகள்</h1>
-        <p>தமிழ் விக்கிமூலத் தொகுப்பு — வாசிப்பு & இலக்கிய ஆய்வுத் தளம்</p>
+        <p>தமிழ் விக்கிமூலத் தொகுப்பு — வாசிப்பு & இலக்கியப் படைப்பாக்கத் தளம்</p>
       </div>
     </div>
 
@@ -603,7 +617,6 @@
     </div>
   </header>
 
-  <!-- Default: sidebar is collapsed so reader and AI get maximum space -->
   <div class="app-container" id="appContainer">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
@@ -652,20 +665,26 @@
             <path d="M18 39C23 36.5 28.5 37.5 32 40C35.5 37.5 41 36.5 46 39V46C41 43.5 35.5 44.5 32 47C28.5 44.5 23 43.5 18 46V39Z" fill="#fffbeb"/>
           </svg>
           <div class="ai-header-text">
-            <h3>பாரதி ஏஐ ஆய்வு உதவியாளர்</h3>
-            <small>கவிதை, கதை, புதினம், கட்டுரை, வரலாறு ஆய்வு</small>
+            <h3>பாரதி ஏஐ ஆய்வு & படைப்பாக்க உதவியாளர்</h3>
+            <small>ஆய்வு & புதிய படைப்பாக்கம் (கவிதை, கதை, புதினம், கட்டுரை, வரலாறு)</small>
           </div>
         </div>
         <button class="expand-ai-btn" onclick="toggleAiExpand()" id="aiExpandBtn" title="ஏஐ ஆய்வுப் பகுதியைப் பெரிதாக்கு / சுருக்கு">⤢ விரிவாக்கு</button>
       </div>
 
-      <div class="genre-bar-label">ஆய்வு வடிவத்தைத் தேர்ந்தெடுக்கவும்:</div>
+      <div class="genre-bar-label">வடிவத்தைத் தேர்ந்தெடுக்கவும்:</div>
       <div class="genre-tabs" id="genreTabs">
-        <button class="genre-btn active" onclick="setGenre('கதை', this)">📖 கதை</button>
-        <button class="genre-btn" onclick="setGenre('கவிதை', this)">✒️ கவிதை</button>
+        <button class="genre-btn" onclick="setGenre('கதை', this)">📖 கதை</button>
+        <button class="genre-btn active" onclick="setGenre('கவிதை', this)">✒️ கவிதை</button>
         <button class="genre-btn" onclick="setGenre('புதினம்', this)">📚 புதினம்</button>
         <button class="genre-btn" onclick="setGenre('கட்டுரை', this)">📝 கட்டுரை</button>
         <button class="genre-btn" onclick="setGenre('வரலாறு', this)">🏛️ வரலாறு</button>
+      </div>
+
+      <!-- Creative Writing Quick Buttons -->
+      <div class="creative-bar">
+        <button class="creative-chip" onclick="promptImitateStyle()">✨ இதே நடையில் புதிய படைப்பு</button>
+        <button class="creative-chip" onclick="promptNewCreation()">✍️ புதிய தலைப்பில் படைப்பு எழுது</button>
       </div>
 
       <div class="quick-prompts" id="quickPromptsContainer"></div>
@@ -674,18 +693,21 @@
         <div class="msg ai">
           வணக்கம்! மகாகவி பாரதியாரின் பிறந்தநாள் நல்வாழ்த்துகள்! 🪔
 
-மேலே உள்ள <strong>☰ பட்டியல்</strong> (அல்லது <strong>📚 படைப்பு மாற்று</strong>) பொத்தானை அழுத்திப் படைப்பைத் தேர்ந்தெடுக்கலாம். ஆய்வுக் கேள்வியை அழுத்தும்போது ஏஐ பலகை தானாக விரிந்து தெளிவான விடையைத் தரும்.
+இங்கு நீங்கள்:
+1. <strong>இலக்கிய ஆய்வு:</strong> திரையில் உள்ள பாரதியார் படைப்பை ஆய்வு செய்யலாம்.
+2. <strong>மாதிரிப் படைப்பாக்கம்:</strong> திரையில் உள்ள பாரதியார் பாடல்/கதையின் அதே சந்தத்திலும் நடையிலும் புதிய படைப்பை எழுதச் சொல்லலாம்.
+3. <strong>புதிய படைப்பு:</strong> நீங்கள் தரும் புதிய தலைப்பில் பாரதியார் பாணியில் கவிதை, கதை, கட்டுரை அல்லது வரலாற்றுப் படைப்பை எழுதச் சொல்லலாம்.
         </div>
       </div>
 
       <div class="chat-input-area">
-        <input type="text" id="userQuery" placeholder="உங்கள் ஆய்வுக் கேள்வியைத் தமிழில் தட்டச்சு செய்க..." onkeypress="if(event.key==='Enter') sendMessage()" />
+        <input type="text" id="userQuery" placeholder="ஆய்வுக் கேள்வி அல்லது புதிய படைப்புத் தலைப்பை எழுதுக..." onkeypress="if(event.key==='Enter') sendMessage()" />
         <button class="btn-primary" onclick="sendMessage()">அனுப்பு</button>
       </div>
     </section>
   </div>
 
-  <!-- Settings Modal with Step-by-Step Beginner Guide -->
+  <!-- Settings Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <h3>ஏஐ இணைப்பு அமைப்புகள் & API Key வழிகாட்டி</h3>
@@ -693,20 +715,20 @@
       <div class="guide-box">
         <h4>🧭 புதிய பயனருக்கான இலவச API Key உருவாக்கும் வழிமுறை:</h4>
         <ol>
-          <li><strong>Google Gemini (பரிந்துரைக்கப்படுவது):</strong> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio (aistudio.google.com/apikey) ↗</a> தளத்திற்குச் சென்று உங்கள் Gmail கணக்கின் மூலம் உள்நுழையவும்.</li>
-          <li>அங்குள்ள <strong>“Create API key”</strong> பொத்தானை அழுத்தி புதிய குறியீட்டை உருவாக்கி நகலெடுக்கவும் (Copy).</li>
-          <li><strong>மாற்று வழி (Groq):</strong> அதிவேக மாற்றுச் சேவைக்கு <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq Console (console.groq.com/keys) ↗</a> தளத்திலும் இலவசமாக API Key பெறலாம்.</li>
-          <li>நகலெடுத்த குறியீட்டைக் கீழே உள்ள பெட்டியில் ஒட்டி (Paste) <strong>“சேமி”</strong> பொத்தானை அழுத்தவும்.</li>
+          <li><strong>Google Gemini:</strong> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio (aistudio.google.com/apikey) ↗</a> தளத்திற்குச் சென்று Gmail மூலம் உள்நுழையவும்.</li>
+          <li><strong>“Create API key”</strong> பொத்தானை அழுத்தி குறியீட்டை உருவாக்கி நகலெடுக்கவும் (Copy).</li>
+          <li><strong>Groq (அதிவேக மாற்று & அதிகப் பளு இல்லாத சேவை):</strong> <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq Console (console.groq.com/keys) ↗</a> தளத்திலும் இலவசமாக API Key பெறலாம்.</li>
+          <li>நகலெடுத்த குறியீட்டைக் கீழே ஒட்டி <strong>“சேமி”</strong> பொத்தானை அழுத்தவும்.</li>
         </ol>
       </div>
 
       <div class="security-note">
-        <strong>🔒 பாதுகாப்பு உறுதிமொழி:</strong> உங்கள் API Key எந்தச் சேவையகத்திற்கும் அனுப்பப்படாது. இது தற்போதைய உலாவித் தாவலில் (Session Storage) மட்டுமே தற்காலிகமாகச் சேமிக்கப்படும்; தாவலை மூடியவுடன் தானாக அழிந்துவிடும்.
+        <strong>🔒 பாதுகாப்பு உறுதிமொழி:</strong> உங்கள் API Key எந்தச் சேவையகத்திற்கும் அனுப்பப்படாது. இது தற்போதைய உலாவித் தாவலில் (Session Storage) மட்டுமே சேமிக்கப்படும்; தாவலை மூடியவுடன் தானாக அழிந்துவிடும்.
       </div>
 
       <label for="aiProvider">ஏஐ சேவை (Provider)</label>
       <select id="aiProvider">
-        <option value="gemini-auto">Google Gemini (அதிவேக நேரடி ஒழுக்கு)</option>
+        <option value="gemini-auto">Google Gemini (தானியங்கி மாதிரி மாற்றம்)</option>
         <option value="groq">Groq (llama-3.3-70b-versatile)</option>
       </select>
 
@@ -736,38 +758,35 @@
     let currentFontSize = 1.15;
     let isSpeaking = false;
     let availableVoices = [];
-    let selectedGenre = 'கதை';
+    let selectedGenre = 'கவிதை';
 
     const GENRE_PROMPTS = {
       'கதை': [
         { label: 'கதைச் சுருக்கம்', q: 'இக்கதைப் பகுதியின் சுருக்கத்தைத் தருக.' },
         { label: 'சமுதாயக் கருத்து', q: 'இதில் பாரதியார் வலியுறுத்தும் சமுதாயக் கருத்து என்ன?' },
         { label: 'கதைமாந்தர்கள்', q: 'இப்பகுதியில் உள்ள கதைமாந்தர்களின் பண்புநலன்களை விளக்குக.' },
-        { label: 'மொழிநடை ஆய்வு', q: 'பாரதியாரின் உரைநடை மொழிநடை சிறப்பைக் கூறுக.' }
+        { label: 'இதே நடையில் கதை எழுது', q: 'இப்பகுதியில் உள்ள பாரதியாரின் கதை நடையை மாதிரியாகக் கொண்டு, இன்றைய சமுதாயச் சூழலுக்கு ஏற்ற புதிய சிறுகதை ஒன்றை எழுதுக.' }
       ],
       'கவிதை': [
         { label: 'பாடல் பொருள்', q: 'இக்கவிதைப் பகுதியின் மையப் பொருளையும் உட்பொருளையும் விளக்குக.' },
         { label: 'யாப்பு & சந்தம்', q: 'இப்பகுதியின் யாப்பு அமைப்பு, சந்த நயம், ஓசை நயத்தை ஆராய்க.' },
         { label: 'உவமை & உருவகம்', q: 'இதில் இடம்பெற்றுள்ள உவமை, உருவகம், கற்பனை நலன்களைச் சுட்டுக.' },
-        { label: 'புரட்சிச் சிந்தனை', q: 'பாரதியாரின் விடுதலை மற்றும் சமூக மறுமலர்ச்சிச் சிந்தனைகள் எவ்வாறு வெளிப்படுகின்றன?' }
+        { label: 'இதே சந்தத்தில் புதிய பாடல்', q: 'திரையில் உள்ள பாரதியார் பாடலின் யாப்பு, சந்தம், பல்லவி-சரணம் அமைப்பை மாதிரியாகக் கொண்டு புதிய கவிதை எழுதுக.' }
       ],
       'புதினம்': [
         { label: 'கதைக்களம் & சூழல்', q: 'இப்புதினப் பகுதியின் கதைக்களத்தையும் காலச் சூழலையும் விவரிக்க.' },
-        { label: 'பாத்திரப் படைப்பு', q: 'இப்பகுதியில் இடம்பெறும் கதைமாந்தர்களின் உளவியல் மற்றும் பண்புநலன்களை ஆராய்க.' },
-        { label: 'கதைப்போக்கு', q: 'இப்பகுதி புதினத்தின் கதைப்போக்கை எவ்வாறு நகர்த்திச் செல்கிறது?' },
-        { label: 'சமூகப் பார்வை', q: 'அக்காலச் சமூக நிலைகளைப் பாரதியார் எவ்வாறு புதின வடிவில் பதிவு செய்துள்ளார்?' }
+        { label: 'பாத்திரப் படைப்பு', q: 'இப்பகுதியில் இடம்பெறும் கதைமாந்தர்களின் பண்புநலன்களை ஆராய்க.' },
+        { label: 'இதே நடையில் அத்தியாயம் எழுது', q: 'இப்புதினப் பகுதியின் நடையை மாதிரியாகக் கொண்டு புதிய புதின அத்தியாயம் ஒன்றை எழுதுக.' }
       ],
       'கட்டுரை': [
         { label: 'மையக் கருத்து', q: 'இக்கட்டுரைப் பகுதியின் முதன்மைக் கருத்தையும் நோக்கத்தையும் தொகுத்துரைக்க.' },
         { label: 'வாதத்திறன் & தர்க்கம்', q: 'பாரதியார் தமது கருத்துகளை நிறுவும் தர்க்க முறையையும் வாதத்திறனையும் ஆராய்க.' },
-        { label: 'சமூக சீர்திருத்தம்', q: 'இக்கட்டுரை முன்வைக்கும் சமூக, அரசியல், பண்பாட்டுச் சீர்திருத்தங்கள் யாவை?' },
-        { label: 'உரைநடை ஆற்றல்', q: 'பாரதியாரின் கட்டுரை நடையின் எளிமை, தெளிவு, வீரியம் குறித்து விளக்குக.' }
+        { label: 'இதே நடையில் கட்டுரை எழுது', q: 'பாரதியாரின் வீரியமிக்க கட்டுரை நடையை மாதிரியாகக் கொண்டு புதிய சிந்தனைக் கட்டுரை எழுதுக.' }
       ],
       'வரலாறு': [
         { label: 'வரலாற்றுப் பின்னணி', q: 'இப்பகுதியில் வெளிப்படும் வரலாற்று நிகழ்வுகள் மற்றும் காலப் பின்னணியை விளக்குக.' },
-        { label: 'ஆளுமைகள் & இடங்கள்', q: 'இதில் குறிப்பிடப்படும் வரலாற்று ஆளுமைகள், இடங்கள், நிறுவனங்களின் முக்கியத்துவம் என்ன?' },
         { label: 'பண்பாட்டு ஆவணம்', q: 'இப்படைப்பு அக்காலத் தமிழ்ச் சமூகத்தின் வரலாற்று ஆவணமாக எவ்வாறு திகழ்கிறது?' },
-        { label: 'இன்றைய பொருத்தப்பாடு', q: 'இதில் சுட்டப்படும் வரலாற்றுச் செய்திகள் இன்றைய காலத்திற்கு எவ்வாறு பொருந்துகின்றன?' }
+        { label: 'புதிய வரலாற்றுச் சித்திரம் எழுது', q: 'பாரதியாரின் வரலாற்றுப் பார்வை நடையை மாதிரியாகக் கொண்டு புதிய வரலாற்றுச் சித்திரம் ஒன்றை எழுதுக.' }
       ]
     };
 
@@ -781,7 +800,7 @@
     function renderQuickPrompts() {
       const container = document.getElementById('quickPromptsContainer');
       container.innerHTML = '';
-      const prompts = GENRE_PROMPTS[selectedGenre] || GENRE_PROMPTS['கதை'];
+      const prompts = GENRE_PROMPTS[selectedGenre] || GENRE_PROMPTS['கவிதை'];
       prompts.forEach(item => {
         const btn = document.createElement('button');
         btn.className = 'chip';
@@ -789,6 +808,23 @@
         btn.onclick = () => askQuick(item.q);
         container.appendChild(btn);
       });
+    }
+
+    function promptImitateStyle() {
+      const topic = window.prompt(`திரையில் உள்ள "${activeMeta ? activeMeta.title : 'பாரதியார் படைப்பு'}" நடையை மாதிரியாகக் கொண்டு எந்தத் தலைப்பில் புதிய ${selectedGenre} எழுத வேண்டும்? (வெறுமனே OK அழுத்தினால் ஏஐ தானாகப் பொருத்தமான தலைப்பில் எழுதும்):`, '');
+      if (topic === null) return;
+      const cleanTopic = topic.trim();
+      const q = cleanTopic
+        ? `திரையில் உள்ள பாரதியார் படைப்பின் யாப்பு, சந்தம், நடை மற்றும் வடிவத்தை மாதிரியாகக் கொண்டு "${cleanTopic}" என்ற தலைப்பில் புதிய ${selectedGenre} எழுதுக.`
+        : `திரையில் உள்ள பாரதியார் படைப்பின் யாப்பு, சந்தம், நடை மற்றும் வடிவத்தை மாதிரியாகக் கொண்டு புதிய ${selectedGenre} ஒன்றை முழுமையாக எழுதுக.`;
+      askQuick(q);
+    }
+
+    function promptNewCreation() {
+      const topic = window.prompt(`பாரதியார் பாணியில் புதிய ${selectedGenre} எழுதுவதற்கான தலைப்பு அல்லது கருத்தை உள்ளிடவும்:`, 'புதிய பாரதம் / அறிவியல் தமிழ்');
+      if (topic === null || !topic.trim()) return;
+      const q = `பாரதியாரின் இலக்கியப் பாணியில் "${topic.trim()}" என்ற தலைப்பில் புதியதாக ஒரு முழுமையான ${selectedGenre} படைப்பினை எழுதுக.`;
+      askQuick(q);
     }
 
     function loadVoices() {
@@ -799,7 +835,6 @@
       window.speechSynthesis.onvoiceschanged = loadVoices;
     }
 
-    // பட்டியலைத் திறக்க / மூட (இயல்புநிலையில் மூடியிருக்கும்)
     function toggleSidebar(forceState) {
       const container = document.getElementById('appContainer');
       const btn = document.getElementById('sidebarToggleBtn');
@@ -816,7 +851,6 @@
       }
     }
 
-    // ஏஐ ஆய்வுப் பலகையைப் பெரிதாக்க / சுருக்க
     function toggleAiExpand(forceExpand) {
       const container = document.getElementById('appContainer');
       const btn = document.getElementById('aiExpandBtn');
@@ -918,7 +952,6 @@
       activeMeta = item;
       filterStories();
 
-      // படைப்பைத் தேர்ந்தெடுத்ததும் பட்டியலைத் தானாகச் சுருக்கி வாசிப்பு இடத்தை விரிவாக்குதல்
       if (autoCloseSidebar) {
         toggleSidebar(false);
       }
@@ -1108,15 +1141,10 @@
         }
 
         utterance.onend = () => {
-          if (isSpeaking) {
-            setTimeout(speakNextSentence, 220);
-          }
+          if (isSpeaking) setTimeout(speakNextSentence, 220);
         };
 
-        utterance.onerror = () => {
-          stopSpeaking();
-        };
-
+        utterance.onerror = () => stopSpeaking();
         window.speechSynthesis.speak(utterance);
       }
 
@@ -1143,18 +1171,22 @@
           m.supportedGenerationMethods.includes('generateContent') &&
           !m.name.toLowerCase().includes('vision') &&
           !m.name.toLowerCase().includes('image') &&
-          !m.name.toLowerCase().includes('embedding')
+          !m.name.toLowerCase().includes('embedding') &&
+          !m.name.toLowerCase().includes('tts')
         )
         .map(m => m.name);
 
       const scoreModel = (name) => {
         const n = name.toLowerCase();
         if (n.includes('flash-lite')) return 1;
-        if (n.includes('flash')) return 2;
+        if (n.includes('2.5-flash')) return 2;
+        if (n.includes('2.0-flash')) return 3;
+        if (n.includes('flash')) return 4;
+        if (n.includes('pro')) return 5;
         return 9;
       };
 
-      const sorted = supported.sort((a, b) => scoreModel(a) - scoreModel(b)).slice(0, 3);
+      const sorted = supported.sort((a, b) => scoreModel(a) - scoreModel(b)).slice(0, 5);
       if (sorted.length === 0) {
         throw new Error('உங்கள் API Key-க்குப் பொருத்தமான Gemini மாதிரி கிடைக்கவில்லை.');
       }
@@ -1163,95 +1195,101 @@
       return sorted;
     }
 
-    async function streamGeminiFast(apiKey, promptText, targetElement) {
+    async function streamGeminiFast(apiKey, promptText, maxTokens, targetElement) {
       const models = await getFastGeminiModels(apiKey);
       let lastError = null;
       const chatBox = document.getElementById('chatBox');
+      const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-      for (let i = 0; i < models.length; i++) {
-        const modelResourceName = models[i];
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 7000);
+      for (let round = 0; round < 2; round++) {
+        for (let i = 0; i < models.length; i++) {
+          const modelResourceName = models[i];
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 9000);
 
-        try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/${modelResourceName}:streamGenerateContent?alt=sse&key=${apiKey}`;
-          const payload = {
-            contents: [{ parts: [{ text: promptText }] }],
-            generationConfig: {
-              maxOutputTokens: 550,
-              temperature: 0.4,
-              thinkingConfig: { thinkingBudget: 0 }
-            }
-          };
+          try {
+            const url = `https://generativelanguage.googleapis.com/v1beta/${modelResourceName}:streamGenerateContent?alt=sse&key=${apiKey}`;
+            const payload = {
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: {
+                maxOutputTokens: maxTokens,
+                temperature: 0.65,
+                thinkingConfig: { thinkingBudget: 0 }
+              }
+            };
 
-          let res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-            signal: controller.signal
-          });
-
-          if (res.status === 400) {
-            delete payload.generationConfig.thinkingConfig;
-            res = await fetch(url, {
+            let res = await fetch(url, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload),
               signal: controller.signal
             });
-          }
 
-          clearTimeout(timeoutId);
+            if (res.status === 400) {
+              delete payload.generationConfig.thinkingConfig;
+              res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+                signal: controller.signal
+              });
+            }
 
-          if (!res.ok) {
-            const errJson = await res.json().catch(() => ({}));
-            const msg = (errJson.error && errJson.error.message) || `HTTP ${res.status}`;
-            throw new Error(msg);
-          }
+            clearTimeout(timeoutId);
 
-          const reader = res.body.getReader();
-          const decoder = new TextDecoder('utf-8');
-          let buffer = '';
-          let fullAnswer = '';
+            if (!res.ok) {
+              const errJson = await res.json().catch(() => ({}));
+              const msg = (errJson.error && errJson.error.message) || `HTTP ${res.status}`;
+              throw new Error(msg);
+            }
 
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            buffer += decoder.decode(value, { stream: true });
-            const lines = buffer.split('\n');
-            buffer = lines.pop();
+            const reader = res.body.getReader();
+            const decoder = new TextDecoder('utf-8');
+            let buffer = '';
+            let fullAnswer = '';
 
-            for (const line of lines) {
-              if (line.startsWith('data: ')) {
-                const jsonStr = line.slice(6).trim();
-                if (!jsonStr || jsonStr === '[DONE]') continue;
-                try {
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              buffer += decoder.decode(value, { stream: true });
+              const lines = buffer.split('\n');
+              buffer = lines.pop();
+
+              for (const line of lines) {
+                if (line.startsWith('data: ')) {
+                  const jsonStr = line.slice(6).trim();
+                  if (!jsonStr || jsonStr === '[DONE]') continue;
                   const chunk = JSON.parse(jsonStr);
+
+                  if (chunk.error) {
+                    throw new Error(chunk.error.message || 'Model high demand');
+                  }
+
                   const partText = chunk?.candidates?.[0]?.content?.parts?.[0]?.text || '';
                   if (partText) {
                     fullAnswer += partText;
                     targetElement.textContent = fullAnswer;
                     chatBox.scrollTop = chatBox.scrollHeight;
                   }
-                } catch (e) {}
+                }
               }
             }
-          }
 
-          if (fullAnswer.trim()) return fullAnswer;
-        } catch (err) {
-          clearTimeout(timeoutId);
-          lastError = err;
-          if (i < models.length - 1) {
-            continue;
+            if (fullAnswer.trim()) return fullAnswer;
+          } catch (err) {
+            clearTimeout(timeoutId);
+            lastError = err;
+            targetElement.textContent = '⚡ மாற்று மாதிரியில் உடனடியாக இணைக்கிறது...';
+            await sleep(400);
           }
         }
+        await sleep(1400);
       }
 
-      throw lastError || new Error('தற்காலிகத் தாமதம். மீண்டும் முயலவும்.');
+      throw new Error('தற்போது கூகுள் சேவையகத்தில் அதிகப் பளு உள்ளது. உடனடிப் பதிலுக்கு மேலே உள்ள "ஏஐ அமைப்புகள் (API)" பகுதியில் இலவச Groq Key-ஐப் பயன்படுத்தலாம்.');
     }
 
-    async function streamGroqFast(apiKey, systemPrompt, query, targetElement) {
+    async function streamGroqFast(apiKey, systemPrompt, query, maxTokens, targetElement) {
       const chatBox = document.getElementById('chatBox');
       const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
@@ -1262,8 +1300,8 @@
         body: JSON.stringify({
           model: 'llama-3.3-70b-versatile',
           stream: true,
-          max_tokens: 550,
-          temperature: 0.4,
+          max_tokens: maxTokens,
+          temperature: 0.65,
           messages: [
             { role: 'system', content: systemPrompt },
             { role: 'user', content: query }
@@ -1357,12 +1395,16 @@
       return div;
     }
 
+    function isCreativeWritingRequest(query) {
+      return /(எழுது|உருவாக்கு|படைப்பு|மாதிரியாக|மாதிரி|புதிய|ஆத்திசூடி|பாடல்|கவிதை|கதை|புதினம்|கட்டுரை|வரலாறு)/i.test(query) &&
+             !/(சுருக்கம்|பொருள்|ஆராய்க|விளக்குக|கூறுக|சுட்டுக|யாவை|என்ன|எவ்வாறு)/i.test(query);
+    }
+
     async function sendMessage() {
       const input = document.getElementById('userQuery');
       const query = input.value.trim();
-      if (!query || sections.length === 0) return;
+      if (!query) return;
 
-      // ஏஐ ஆய்வுத் தொடங்கியதும் பட்டியலைச் சுருக்கி ஏஐ பலகையைப் பெரிதாக்குதல்
       toggleAiExpand(true);
 
       appendMessage('user', `[${selectedGenre}] ${query}`);
@@ -1377,19 +1419,39 @@
         return;
       }
 
-      const loading = appendMessage('ai', '⚡ ஆய்வு செய்கிறது...');
-      const currentText = sections[currentSectionIdx].text.slice(0, 2500);
-      const systemPrompt = `நீங்கள் பாரதியார் இலக்கியப் பேராசிரியர். "${selectedGenre}" வடிவப் பார்வையில், முகவுரை ஏதுமின்றி நேரடியாக 4 முதல் 5 சுருக்கமான குறிப்புகளில் (Bullet points) தெளிவான தமிழில் விடையளிக்கவும்.
+      const creativeMode = isCreativeWritingRequest(query);
+      const loading = appendMessage('ai', creativeMode ? '✍️ பாரதியார் நடையில் புதிய படைப்பினை உருவாக்குகிறது...' : '⚡ ஆய்வு செய்கிறது...');
+      const currentTitle = activeMeta ? activeMeta.title : 'பாரதியார் படைப்பு';
+      const currentText = sections.length > 0 ? sections[currentSectionIdx].text.slice(0, 2600) : '';
 
-படைப்பு: ${activeMeta.title}
+      let systemPrompt = '';
+      let maxTokens = 650;
+
+      if (creativeMode) {
+        maxTokens = 1200;
+        systemPrompt = `நீங்கள் மகாகவி சுப்பிரமணிய பாரதியாரின் இலக்கிய மரபில் தேர்ந்த படைப்பாளி.
+பயனரின் வேண்டுகோளுக்கு ஏற்ப "${selectedGenre}" வடிவத்தில் புதிய படைப்பினை முழுமையாகவும் உயிரோட்டத்துடனும் எழுதுக.
+
+வழிகாட்டுதல்கள்:
+1. பயனர் திரையில் உள்ள மாதிரிப் பாடல்/உரையைப் பார்த்து (மாதிரியாக) எழுதக் கேட்டால், கீழே உள்ள மாதிரிப் பகுதியின் யாப்பு, சந்தம், அடிகள், பல்லவி-சரணம் அல்லது உரைநடை ஓட்டத்தை அப்படியே பின்பற்றிப் புதிய படைப்பை எழுதவும்.
+2. பயனர் புதிய தலைப்பு கொடுத்து எழுதக் கேட்டால், பாரதியாரின் வீரியம், எளிய இனிய தமிழ், உயர்ந்த சிந்தனை ஆகியவற்றோடு பொருத்தமான தலைப்பிட்டு முழுப் படைப்பையும் எழுதவும்.
+3. முகவுரையோ விளக்கவுரையோ தேவையில்லை; நேரடியாகப் படைப்பை மட்டும் அழகாக வடிவமைத்து வழங்கவும்.
+
+மாதிரிப் படைப்பு (${currentTitle}):
+${currentText}`;
+      } else {
+        systemPrompt = `நீங்கள் பாரதியார் இலக்கியப் பேராசிரியர். "${selectedGenre}" வடிவப் பார்வையில், முகவுரை ஏதுமின்றி நேரடியாக 4 முதல் 5 தெளிவான குறிப்புகளில் (Bullet points) விடையளிக்கவும்.
+
+படைப்பு: ${currentTitle}
 உரை:
 ${currentText}`;
+      }
 
       try {
         if (provider !== 'groq') {
-          await streamGeminiFast(apiKey, `${systemPrompt}\n\nகேள்வி: ${query}`, loading);
+          await streamGeminiFast(apiKey, `${systemPrompt}\n\nவேண்டுகோள்: ${query}`, maxTokens, loading);
         } else {
-          await streamGroqFast(apiKey, systemPrompt, query, loading);
+          await streamGroqFast(apiKey, systemPrompt, query, maxTokens, loading);
         }
       } catch (err) {
         loading.textContent = 'பிழை ஏற்பட்டது: ' + err.message;

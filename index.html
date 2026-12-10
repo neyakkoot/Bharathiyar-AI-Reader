@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>பாரதியார் கதைகள் - ஏஐ வாசிப்பு & ஆய்வுச் செயலி</title>
+  <title>மகாகவி பாரதியார் படைப்புகள் - பிறந்தநாள் சிறப்பு ஏஐ வாசிப்பு & ஆய்வுத் தளம்</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,8 +12,10 @@
   <style>
     :root {
       --primary: #8b1e1e;
-      --primary-dark: #631212;
+      --primary-dark: #5c1010;
       --accent: #d97706;
+      --gold: #f59e0b;
+      --gold-light: #fef3c7;
       --bg-page: #fdfbf7;
       --bg-card: #ffffff;
       --text-main: #1f2937;
@@ -31,16 +33,29 @@
       line-height: 1.8;
     }
 
+    /* Birthday Celebration Top Ribbon */
+    .birthday-ribbon {
+      background: linear-gradient(90deg, #78350f, #b45309, #d97706, #b45309, #78350f);
+      color: #fffbeb;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.35rem 1rem;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid #fbbf24;
+    }
+
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
-      padding: 0.9rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.16);
+      border-bottom: 3px solid var(--gold);
     }
 
     .header-left {
@@ -49,13 +64,43 @@
       gap: 0.9rem;
     }
 
-    .brand h1 { font-family: 'Noto Serif Tamil', serif; font-size: 1.35rem; font-weight: 700; }
-    .brand p { font-size: 0.84rem; opacity: 0.9; }
+    /* Bharathiyar Emblem / Seal */
+    .bharathi-seal {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(255, 251, 235, 0.12);
+      border: 1.5px solid #fbbf24;
+      border-radius: 50px;
+      padding: 0.3rem 0.85rem 0.3rem 0.45rem;
+    }
+
+    .seal-motto {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+
+    .seal-motto span:first-child {
+      font-family: 'Noto Serif Tamil', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .seal-motto span:last-child {
+      font-size: 0.68rem;
+      color: #fff;
+      opacity: 0.9;
+    }
+
+    .brand h1 { font-family: 'Noto Serif Tamil', serif; font-size: 1.32rem; font-weight: 700; color: #fff; }
+    .brand p { font-size: 0.82rem; color: #fde68a; }
 
     button, select {
       font-family: 'Noto Sans Tamil', sans-serif;
       border-radius: 6px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       transition: all 0.2s;
     }
 
@@ -67,13 +112,13 @@
     }
 
     .btn-light {
-      background: rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.16);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
+      border: 1px solid rgba(255,255,255,0.35);
     }
     .btn-light:hover { background: rgba(255,255,255,0.28); }
     .btn-light.connected {
-      background: rgba(22, 163, 74, 0.35);
+      background: rgba(22, 163, 74, 0.38);
       border-color: #86efac;
     }
 
@@ -87,22 +132,22 @@
     }
     .btn-danger:hover { background: #fecaca; }
 
-    /* Grid Layout with Collapsible Sidebar */
+    /* Grid Layout */
     .app-container {
       display: grid;
-      grid-template-columns: 300px 1fr 340px;
-      min-height: calc(100vh - 70px);
+      grid-template-columns: 290px 1fr 375px;
+      min-height: calc(100vh - 105px);
       transition: grid-template-columns 0.25s ease;
     }
 
     .app-container.sidebar-collapsed {
-      grid-template-columns: 0px 1fr 340px;
+      grid-template-columns: 0px 1fr 375px;
     }
 
-    @media (max-width: 1100px) {
-      .app-container { grid-template-columns: 270px 1fr; }
+    @media (max-width: 1150px) {
+      .app-container { grid-template-columns: 260px 1fr; }
       .app-container.sidebar-collapsed { grid-template-columns: 0px 1fr; }
-      .ai-panel { grid-column: 1 / -1; border-top: 1px solid var(--border); height: 460px; }
+      .ai-panel { grid-column: 1 / -1; border-top: 2px solid var(--gold); height: 520px; }
     }
 
     @media (max-width: 768px) {
@@ -111,14 +156,14 @@
       .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 280px; }
     }
 
-    /* Collapsible Sidebar */
+    /* Sidebar */
     .sidebar {
       background: #fff;
       border-right: 1px solid var(--border);
       padding: 1rem;
       overflow-y: auto;
       overflow-x: hidden;
-      max-height: calc(100vh - 70px);
+      max-height: calc(100vh - 105px);
       transition: padding 0.25s ease, opacity 0.2s ease;
     }
 
@@ -146,13 +191,13 @@
       border-radius: 6px;
       border: 1px solid transparent;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       display: flex;
       gap: 0.5rem;
       align-items: baseline;
     }
 
-    .story-item:hover { background: #fef3c7; }
+    .story-item:hover { background: var(--gold-light); }
     .story-item.active {
       background: #fef2f2;
       border-color: #fca5a5;
@@ -166,19 +211,20 @@
       min-width: 28px;
     }
 
-    /* Main Reader */
+    /* Center Reader */
     .reader-panel {
-      padding: 1.5rem 1.8rem;
+      padding: 1.4rem 1.6rem;
       overflow-y: auto;
-      max-height: calc(100vh - 70px);
+      max-height: calc(100vh - 105px);
     }
 
     .reader-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
       border-radius: 10px;
-      padding: 1.75rem;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      padding: 1.65rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
       max-width: 840px;
       margin: 0 auto;
     }
@@ -193,8 +239,9 @@
     }
 
     .badge {
-      background: #fef3c7;
+      background: var(--gold-light);
       color: #92400e;
+      border: 1px solid #fcd34d;
       padding: 0.2rem 0.65rem;
       border-radius: 999px;
       font-size: 0.8rem;
@@ -203,10 +250,10 @@
 
     .story-title {
       font-family: 'Noto Serif Tamil', serif;
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       color: var(--primary);
       margin-bottom: 1rem;
-      border-bottom: 2px solid #fef3c7;
+      border-bottom: 2px solid var(--gold-light);
       padding-bottom: 0.5rem;
     }
 
@@ -223,13 +270,12 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       padding: 0.42rem 0.75rem;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
     .tool-btn:hover { background: #e5e7eb; }
     .tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .tool-btn.speaking { background: #fee2e2; border-color: #f87171; color: var(--primary); font-weight: 600; }
 
-    /* Clean Tamil Text Alignment */
     .story-content {
       font-family: 'Noto Serif Tamil', serif;
       font-size: var(--reader-font-size);
@@ -262,36 +308,90 @@
       border-top: 1px solid var(--border);
     }
 
-    /* AI Panel */
+    /* Right AI Study Panel with Bharathiyar Seal & Multi-Genre Tabs */
     .ai-panel {
       background: #fff;
       border-left: 1px solid var(--border);
-      padding: 1rem;
+      padding: 0.95rem;
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 70px);
+      height: calc(100vh - 105px);
     }
 
-    .ai-header {
-      padding-bottom: 0.65rem;
-      border-bottom: 1px solid var(--border);
+    .ai-header-card {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
       margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
     }
-    .ai-header h3 { font-size: 1.05rem; color: var(--primary); }
+
+    .ai-header-text h3 {
+      font-family: 'Noto Serif Tamil', serif;
+      font-size: 1.02rem;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    .ai-header-text small {
+      display: block;
+      font-size: 0.76rem;
+      color: #78350f;
+      margin-top: 0.15rem;
+    }
+
+    /* Genre Selector Tabs */
+    .genre-bar-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .genre-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .genre-btn {
+      background: #f3f4f6;
+      color: #374151;
+      border: 1px solid #d1d5db;
+      font-size: 0.76rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .genre-btn:hover {
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+
+    .genre-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
     .quick-prompts {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-bottom: 0.65rem;
+      gap: 0.32rem;
+      margin-bottom: 0.6rem;
     }
 
     .chip {
       background: #fef2f2;
       color: var(--primary);
       border: 1px solid #fecaca;
-      font-size: 0.76rem;
-      padding: 0.28rem 0.58rem;
+      font-size: 0.74rem;
+      padding: 0.24rem 0.55rem;
       border-radius: 999px;
     }
     .chip:hover { background: #fee2e2; }
@@ -302,16 +402,16 @@
       background: #f9fafb;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.8rem;
+      padding: 0.75rem;
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
-      margin-bottom: 0.7rem;
-      font-size: 0.88rem;
+      gap: 0.65rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.87rem;
     }
 
-    .msg { padding: 0.6rem 0.8rem; border-radius: 8px; max-width: 92%; white-space: pre-line; }
-    .msg.ai { background: #fff; border: 1px solid var(--border); align-self: flex-start; }
+    .msg { padding: 0.6rem 0.8rem; border-radius: 8px; max-width: 94%; white-space: pre-line; }
+    .msg.ai { background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--accent); align-self: flex-start; }
     .msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
 
     .chat-input-area { display: flex; gap: 0.4rem; }
@@ -321,6 +421,7 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       font-family: 'Noto Sans Tamil', sans-serif;
+      font-size: 0.86rem;
     }
 
     /* Modal */
@@ -375,15 +476,39 @@
 </head>
 <body>
 
+  <!-- Birthday Celebration Banner -->
+  <div class="birthday-ribbon">
+    🪔 மகாகவி சுப்பிரமணிய பாரதியார் பிறந்தநாள் (திசம்பர் 11) சிறப்பு இலக்கிய வாசிப்பு & செய்யறிவு ஆய்வுத் தளம் 🪔
+  </div>
+
   <header>
     <div class="header-left">
       <button class="btn-light" onclick="toggleSidebar()" id="sidebarToggleBtn" title="பட்டியலைச் சுருக்கு / விரி">☰ பட்டியல்</button>
       <div class="brand">
-        <h1>பாரதியார் கதைகள்</h1>
-        <p>தமிழ் விக்கிமூலத் தொகுப்பு - ஏஐ வாசிப்பு & ஆய்வுத் தளம்</p>
+        <h1>மகாகவி பாரதியார் படைப்புகள்</h1>
+        <p>தமிழ் விக்கிமூலத் தொகுப்பு — வாசிப்பு & இலக்கிய ஆய்வுத் தளம்</p>
       </div>
     </div>
-    <div>
+
+    <div style="display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap;">
+      <!-- Bharathiyar Official Literary Seal / Emblem -->
+      <div class="bharathi-seal" title="மகாகவி பாரதியார் முத்திரை">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="30" fill="#78350f" stroke="#fbbf24" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="25" stroke="#fde68a" stroke-width="1" stroke-dasharray="3 2"/>
+          <!-- Flame / Torch of Wisdom -->
+          <path d="M32 11C32 11 39 19 39 25C39 28.866 35.866 32 32 32C28.134 32 25 28.866 25 25C25 19 32 11 32 11Z" fill="#fbbf24"/>
+          <path d="M32 17C32 17 35.5 21.5 35.5 24.5C35.5 26.433 33.933 28 32 28C30.067 28 28.5 26.433 28.5 24.5C28.5 21.5 32 17 32 17Z" fill="#fffbeb"/>
+          <!-- Open Palm Leaf / Book & Quill -->
+          <path d="M16 40C22 37 28 38 32 41C36 38 42 37 48 40V48C42 45 36 46 32 49C28 46 22 45 16 48V40Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+          <line x1="32" y1="41" x2="32" y2="49" stroke="#92400e" stroke-width="1.5"/>
+        </svg>
+        <div class="seal-motto">
+          <span>“சொல்லில் உயர்வு தமிழ்ச் சொல்லே”</span>
+          <span>மகாகவி பாரதியார் முத்திரை (1882 – 1921)</span>
+        </div>
+      </div>
+
       <button class="btn-light" onclick="openSettings()" id="apiSettingsBtn">🔒 ஏஐ அமைப்புகள் (API)</button>
     </div>
   </header>
@@ -391,7 +516,7 @@
   <div class="app-container" id="appContainer">
     <!-- Left Collapsible Sidebar -->
     <aside class="sidebar" id="sidebar">
-      <input type="text" id="searchInput" class="search-box" placeholder="கதைத் தலைப்பு தேடுக..." oninput="filterStories()" />
+      <input type="text" id="searchInput" class="search-box" placeholder="படைப்புத் தலைப்பு தேடுக..." oninput="filterStories()" />
       <ul id="storyList" class="story-list"></ul>
     </aside>
 
@@ -400,7 +525,7 @@
       <div class="reader-card">
         <div class="story-meta">
           <span class="badge" id="storyBadge">பகுதி 1</span>
-          <a id="wikisourceLink" href="https://ta.wikisource.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AE%A4%E0%AF%88%E0%AE%95%E0%AE%B3%E0%AF%8D" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; color:var(--primary); font-weight:500;">தமிழ் விக்கிமூலத்தில் காண்க ↗</a>
+          <a id="wikisourceLink" href="https://ta.wikisource.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AE%A4%E0%AF%88%E0%AE%95%E0%AE%B3%E0%AF%8D" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; color:var(--primary); font-weight:600;">தமிழ் விக்கிமூலத்தில் காண்க ↗</a>
         </div>
         <h2 class="story-title" id="storyTitle">ஏற்றப்படுகிறது...</h2>
 
@@ -414,7 +539,7 @@
           <button class="tool-btn" onclick="changeFontSize(-0.1)">அ- சிறிதாக்கு</button>
         </div>
 
-        <div class="story-content" id="storyContent">கதைப் பட்டியல் ஏற்றப்படுகிறது...</div>
+        <div class="story-content" id="storyContent">படைப்புப் பட்டியல் ஏற்றப்படுகிறது...</div>
 
         <div class="page-nav" id="pageNav" style="display:none;">
           <button class="tool-btn" onclick="changeSection(-1)" id="prevBtn">← முந்தைய பகுதி</button>
@@ -424,28 +549,44 @@
       </div>
     </main>
 
-    <!-- Right AI Panel -->
+    <!-- Right Multi-Genre AI Panel -->
     <section class="ai-panel">
-      <div class="ai-header">
-        <h3>பாரதி ஏஐ ஆய்வு உதவியாளர்</h3>
-        <small style="color:var(--text-muted);">தற்போதைய கதைப் பகுதி குறித்துக் கேள்வி கேட்கலாம்</small>
+      <div class="ai-header-card">
+        <!-- Mini Bharathiyar Seal inside AI Panel -->
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+          <circle cx="32" cy="32" r="30" fill="#8b1e1e" stroke="#d97706" stroke-width="3"/>
+          <path d="M32 12C32 12 38 19 38 24.5C38 27.8 35.3 30.5 32 30.5C28.7 30.5 26 27.8 26 24.5C26 19 32 12 32 12Z" fill="#fbbf24"/>
+          <path d="M18 39C23 36.5 28.5 37.5 32 40C35.5 37.5 41 36.5 46 39V46C41 43.5 35.5 44.5 32 47C28.5 44.5 23 43.5 18 46V39Z" fill="#fffbeb"/>
+        </svg>
+        <div class="ai-header-text">
+          <h3>பாரதி ஏஐ ஆய்வு உதவியாளர்</h3>
+          <small>கவிதை, கதை, புதினம், கட்டுரை, வரலாறு ஆகிய வடிவங்களில் ஆய்வு செய்யலாம்</small>
+        </div>
       </div>
 
-      <div class="quick-prompts">
-        <button class="chip" onclick="askQuick('இக்கதைப் பகுதியின் சுருக்கத்தைத் தருக.')">கதைச் சுருக்கம்</button>
-        <button class="chip" onclick="askQuick('இதில் பாரதியார் வலியுறுத்தும் சமுதாயக் கருத்து என்ன?')">சமுதாயக் கருத்து</button>
-        <button class="chip" onclick="askQuick('இப்பகுதியில் உள்ள கதைமாந்தர்களின் பண்புநலன்களை விளக்குக.')">கதைமாந்தர்கள்</button>
-        <button class="chip" onclick="askQuick('பாரதியாரின் உரைநடை மொழிநடை சிறப்பைக் கூறுக.')">மொழிநடை ஆய்வு</button>
+      <!-- Literary Form Selector -->
+      <div class="genre-bar-label">ஆய்வு வடிவத்தைத் தேர்ந்தெடுக்கவும்:</div>
+      <div class="genre-tabs" id="genreTabs">
+        <button class="genre-btn active" onclick="setGenre('கதை', this)">📖 கதை</button>
+        <button class="genre-btn" onclick="setGenre('கவிதை', this)">✒️ கவிதை</button>
+        <button class="genre-btn" onclick="setGenre('புதினம்', this)">📚 புதினம்</button>
+        <button class="genre-btn" onclick="setGenre('கட்டுரை', this)">📝 கட்டுரை</button>
+        <button class="genre-btn" onclick="setGenre('வரலாறு', this)">🏛️ வரலாறு</button>
       </div>
+
+      <!-- Dynamic Quick Prompts based on Selected Genre -->
+      <div class="quick-prompts" id="quickPromptsContainer"></div>
 
       <div class="chat-box" id="chatBox">
         <div class="msg ai">
-          வணக்கம்! இடதுபுறம் உள்ள பட்டியலிலிருந்து பாரதியாரின் கதையைத் தேர்ந்தெடுத்து வாசியுங்கள்; அதன் கருத்து, கதைமாந்தர்கள், மொழிநடை குறித்து என்னிடம் கேளுங்கள்.
+          வணக்கம்! மகாகவி பாரதியாரின் பிறந்தநாள் நல்வாழ்த்துகள்! 🪔
+
+இடதுபுறம் உள்ள பட்டியலிலிருந்து பாரதியாரின் படைப்பைத் தேர்ந்தெடுத்து வாசியுங்கள்; மேலே உள்ள <strong>கவிதை, கதை, புதினம், கட்டுரை, வரலாறு</strong> ஆகிய வடிவங்களைத் தேர்ந்தெடுத்து அதன் கருத்து, பாத்திரங்கள், மொழிநடை, வரலாற்றுப் பின்னணி குறித்து என்னிடம் கேளுங்கள்.
         </div>
       </div>
 
       <div class="chat-input-area">
-        <input type="text" id="userQuery" placeholder="உங்கள் கேள்வியைத் தமிழில் தட்டச்சு செய்க..." onkeypress="if(event.key==='Enter') sendMessage()" />
+        <input type="text" id="userQuery" placeholder="உங்கள் ஆய்வுக் கேள்வியைத் தமிழில் தட்டச்சு செய்க..." onkeypress="if(event.key==='Enter') sendMessage()" />
         <button class="btn-primary" onclick="sendMessage()">அனுப்பு</button>
       </div>
     </section>
@@ -491,6 +632,60 @@
     let currentFontSize = 1.15;
     let isSpeaking = false;
     let availableVoices = [];
+    let selectedGenre = 'கதை';
+
+    const GENRE_PROMPTS = {
+      'கதை': [
+        { label: 'கதைச் சுருக்கம்', q: 'இக்கதைப் பகுதியின் சுருக்கத்தைத் தருக.' },
+        { label: 'சமுதாயக் கருத்து', q: 'இதில் பாரதியார் வலியுறுத்தும் சமுதாயக் கருத்து என்ன?' },
+        { label: 'கதைமாந்தர்கள்', q: 'இப்பகுதியில் உள்ள கதைமாந்தர்களின் பண்புநலன்களை விளக்குக.' },
+        { label: 'மொழிநடை ஆய்வு', q: 'பாரதியாரின் உரைநடை மொழிநடை சிறப்பைக் கூறுக.' }
+      ],
+      'கவிதை': [
+        { label: 'பாடல் பொருள்', q: 'இக்கவிதைப் பகுதியின் மையப் பொருளையும் உட்பொருளையும் விளக்குக.' },
+        { label: 'யாப்பு & சந்தம்', q: 'இப்பகுதியின் யாப்பு அமைப்பு, சந்த நயம், ஓசை நயத்தை ஆராய்க.' },
+        { label: 'உவமை & உருவகம்', q: 'இதில் இடம்பெற்றுள்ள உவமை, உருவகம், கற்பனை நலன்களைச் சுட்டுக.' },
+        { label: 'புரட்சிச் சிந்தனை', q: 'பாரதியாரின் விடுதலை மற்றும் சமூக மறுமலர்ச்சிச் சிந்தனைகள் எவ்வாறு வெளிப்படுகின்றன?' }
+      ],
+      'புதினம்': [
+        { label: 'கதைக்களம் & சூழல்', q: 'இப்புதினப் பகுதியின் கதைக்களத்தையும் காலச் சூழலையும் விவரிக்க.' },
+        { label: 'பாத்திரப் படைப்பு', q: 'இப்பகுதியில் இடம்பெறும் கதைமாந்தர்களின் உளவியல் மற்றும் பண்புநலன்களை ஆராய்க.' },
+        { label: 'கதைப்போக்கு', q: 'இப்பகுதி புதினத்தின் கதைப்போக்கை எவ்வாறு நகர்த்திச் செல்கிறது?' },
+        { label: 'சமூகப் பார்வை', q: 'அக்காலச் சமூக நிலைகளைப் பாரதியார் எவ்வாறு புதின வடிவில் பதிவு செய்துள்ளார்?' }
+      ],
+      'கட்டுரை': [
+        { label: 'மையக் கருத்து', q: 'இக்கட்டுரைப் பகுதியின் முதன்மைக் கருத்தையும் நோக்கத்தையும் தொகுத்துரைக்க.' },
+        { label: 'வாதத்திறன் & தர்க்கம்', q: 'பாரதியார் தமது கருத்துகளை நிறுவும் தர்க்க முறையையும் வாதத்திறனையும் ஆராய்க.' },
+        { label: 'சமூக சீர்திருத்தம்', q: 'இக்கட்டுரை முன்வைக்கும் சமூக, அரசியல், பண்பாட்டுச் சீர்திருத்தங்கள் யாவை?' },
+        { label: 'உரைநடை ஆற்றல்', q: 'பாரதியாரின் கட்டுரை நடையின் எளிமை, தெளிவு, வீரியம் குறித்து விளக்குக.' }
+      ],
+      'வரலாறு': [
+        { label: 'வரலாற்றுப் பின்னணி', q: 'இப்பகுதியில் வெளிப்படும் வரலாற்று நிகழ்வுகள் மற்றும் காலப் பின்னணியை விளக்குக.' },
+        { label: 'ஆளுமைகள் & இடங்கள்', q: 'இதில் குறிப்பிடப்படும் வரலாற்று ஆளுமைகள், இடங்கள், நிறுவனங்களின் முக்கியத்துவம் என்ன?' },
+        { label: 'பண்பாட்டு ஆவணம்', q: 'இப்படைப்பு அக்காலத் தமிழ்ச் சமூகத்தின் வரலாற்று ஆவணமாக எவ்வாறு திகழ்கிறது?' },
+        { label: 'இன்றைய பொருத்தப்பாடு', q: 'இதில் சுட்டப்படும் வரலாற்றுச் செய்திகள் இன்றைய காலத்திற்கு எவ்வாறு பொருந்துகின்றன?' }
+      ]
+    };
+
+    function setGenre(genre, btnEl) {
+      selectedGenre = genre;
+      document.querySelectorAll('.genre-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderQuickPrompts();
+    }
+
+    function renderQuickPrompts() {
+      const container = document.getElementById('quickPromptsContainer');
+      container.innerHTML = '';
+      const prompts = GENRE_PROMPTS[selectedGenre] || GENRE_PROMPTS['கதை'];
+      prompts.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'chip';
+        btn.textContent = item.label;
+        btn.onclick = () => askQuick(item.q);
+        container.appendChild(btn);
+      });
+    }
 
     function loadVoices() {
       availableVoices = window.speechSynthesis.getVoices();
@@ -527,6 +722,7 @@
 
     async function initApp() {
       updateApiStatusBadge();
+      renderQuickPrompts();
       try {
         const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FOLDER}`;
         const res = await fetch(apiUrl);
@@ -587,7 +783,7 @@
       filterStories();
 
       document.getElementById('storyTitle').textContent = item.title;
-      document.getElementById('storyContent').textContent = 'கதை ஏற்றப்படுகிறது...';
+      document.getElementById('storyContent').textContent = 'படைப்பு ஏற்றப்படுகிறது...';
       document.getElementById('pageNav').style.display = 'none';
       document.getElementById('wikisourceLink').href = WIKISOURCE_MAIN_URL;
 
@@ -652,7 +848,7 @@
       if (sections.length === 0) return;
       const sec = sections[currentSectionIdx];
       document.getElementById('storyBadge').textContent =
-        sections.length > 1 ? `${sec.heading} (${currentSectionIdx + 1} / ${sections.length})` : 'முழுக் கதை';
+        sections.length > 1 ? `${sec.heading} (${currentSectionIdx + 1} / ${sections.length})` : 'முழுப் படைப்பு';
 
       const contentDiv = document.getElementById('storyContent');
       contentDiv.innerHTML = '';
@@ -786,7 +982,6 @@
       speakNextSentence();
     }
 
-    // உங்கள் API Key-க்கு அனுமதிக்கப்பட்ட Gemini மாதிரியைத் தானாகக் கண்டறிதல்
     async function detectWorkingGeminiModel(apiKey) {
       const cached = sessionStorage.getItem('bharathi_gemini_detected_model');
       if (cached) return cached;
@@ -800,7 +995,6 @@
         m.supportedGenerationMethods && m.supportedGenerationMethods.includes('generateContent')
       );
 
-      // Flash மாதிரிகளுக்கு முன்னுரிமை அளித்தல்
       const preferredOrder = ['flash-lite', 'flash', 'pro'];
       for (const keyword of preferredOrder) {
         const found = supported.find(m => m.name.toLowerCase().includes(keyword) && !m.name.includes('vision') && !m.name.includes('image'));
@@ -873,7 +1067,7 @@
       const query = input.value.trim();
       if (!query || sections.length === 0) return;
 
-      appendMessage('user', query);
+      appendMessage('user', `[${selectedGenre} ஆய்வு] ${query}`);
       input.value = '';
 
       const apiKey = sessionStorage.getItem('bharathi_ai_key');
@@ -884,9 +1078,11 @@
         return;
       }
 
-      const loading = appendMessage('ai', 'ஆய்வு செய்கிறது...');
+      const loading = appendMessage('ai', `${selectedGenre} இலக்கிய வடிவ அடிப்படையில் ஆய்வு செய்கிறது...`);
       const currentText = sections[currentSectionIdx].text.slice(0, 6000);
-      const systemPrompt = `நீங்கள் மகாகவி பாரதியார் இலக்கியம் மற்றும் தமிழ் உரைநடை ஆய்வில் தேர்ந்த தமிழ்ப் பேராசிரியர். தெளிவான தமிழ் நடையில் விடையளிக்கவும்.
+      const systemPrompt = `நீங்கள் மகாகவி சுப்பிரமணிய பாரதியார் இலக்கியம், கவிதை, சிறுகதை, புதினம், கட்டுரை, மற்றும் இந்திய விடுதலைப் போராட்ட வரலாறு ஆகியவற்றில் ஆழ்ந்த புலமை பெற்ற தமிழ்ப் பேராசிரியர்.
+தற்போது பயனர் தேர்ந்தெடுத்துள்ள இலக்கிய ஆய்வு வடிவம்: "${selectedGenre}".
+தெளிவான, செம்மையான தமிழ் நடையில், இந்த இலக்கிய வடிவத்திற்கான கூறுகளை (கவிதை எனில் யாப்பு/உருவகம்/சந்தம்; கதை/புதினம் எனில் கதைக்களம்/பாத்திரம்/உரையாடல்; கட்டுரை எனில் வாதத்திறன்/சமூக நோக்கு; வரலாறு எனில் காலப் பின்னணி/ஆவண மதிப்பு) மையப்படுத்தி விடையளிக்கவும்.
 
 தற்போது வாசிக்கப்படும் படைப்பு: ${activeMeta.title} (${sections[currentSectionIdx].heading})
 படைப்பின் உரை:
@@ -901,7 +1097,7 @@ ${currentText}`;
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: `${systemPrompt}\n\nகேள்வி: ${query}` }] }]
+              contents: [{ parts: [{ text: `${systemPrompt}\n\nஆய்வுக் கேள்வி: ${query}` }] }]
             })
           });
           const data = await res.json();

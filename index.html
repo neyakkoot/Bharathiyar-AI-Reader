@@ -1503,20 +1503,25 @@
       speakCustomText(sections[currentSectionIdx].text);
     }
 
-    async function getFastGeminiModels(apiKey) {
+async function getFastGeminiModels(apiKey) {
       const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`;
       const res = await fetch(listUrl);
       const data = await res.json();
       if (data.error) throw new Error(data.error.message);
 
       const supported = (data.models || [])
-        .filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes('generateContent') && !/vision|image|embedding|tts/i.test(m.name))
+        .filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes('generateContent') && !/vision|image|embedding|tts|thinking/i.test(m.name))
         .map(m => m.name);
 
-      const score = (n) => n.includes('2.5-flash') ? 1 : n.includes('flash') ? 2 : 5;
+      const score = (n) => {
+        if (n.includes('2.0-flash')) return 1;
+        if (n.includes('2.5-flash')) return 2;
+        if (n.includes('1.5-flash')) return 3;
+        if (n.includes('flash')) return 4;
+        return 6;
+      };
       return supported.sort((a, b) => score(a) - score(b)).slice(0, 4);
     }
-
     async function streamGeminiFast(apiKey, promptText, maxTokens, targetElement) {
       const models = await getFastGeminiModels(apiKey);
       const chatBox = document.getElementById('chatBox');

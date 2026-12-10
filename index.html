@@ -34,7 +34,7 @@
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
-      padding: 1rem 1.5rem;
+      padding: 0.9rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -43,18 +43,27 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
 
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
     .brand h1 { font-family: 'Noto Serif Tamil', serif; font-size: 1.35rem; font-weight: 700; }
-    .brand p { font-size: 0.85rem; opacity: 0.9; }
+    .brand p { font-size: 0.84rem; opacity: 0.9; }
+
+    button, select {
+      font-family: 'Noto Sans Tamil', sans-serif;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      transition: all 0.2s;
+    }
 
     button {
-      font-family: 'Noto Sans Tamil', sans-serif;
       cursor: pointer;
       border: none;
-      border-radius: 6px;
       padding: 0.45rem 0.85rem;
-      font-size: 0.88rem;
       font-weight: 500;
-      transition: all 0.2s;
     }
 
     .btn-light {
@@ -67,29 +76,46 @@
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
 
+    /* Grid Layout with Collapsible Sidebar */
     .app-container {
       display: grid;
       grid-template-columns: 300px 1fr 340px;
-      min-height: calc(100vh - 72px);
+      min-height: calc(100vh - 70px);
+      transition: grid-template-columns 0.25s ease;
+    }
+
+    .app-container.sidebar-collapsed {
+      grid-template-columns: 0px 1fr 340px;
     }
 
     @media (max-width: 1100px) {
       .app-container { grid-template-columns: 270px 1fr; }
-      .ai-panel { grid-column: 1 / -1; border-top: 1px solid var(--border); height: 480px; }
+      .app-container.sidebar-collapsed { grid-template-columns: 0px 1fr; }
+      .ai-panel { grid-column: 1 / -1; border-top: 1px solid var(--border); height: 460px; }
     }
 
     @media (max-width: 768px) {
       .app-container { grid-template-columns: 1fr; }
-      .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 300px; }
+      .app-container.sidebar-collapsed .sidebar { display: none; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 280px; }
     }
 
-    /* Sidebar */
+    /* Collapsible Sidebar */
     .sidebar {
       background: #fff;
       border-right: 1px solid var(--border);
       padding: 1rem;
       overflow-y: auto;
-      max-height: calc(100vh - 72px);
+      overflow-x: hidden;
+      max-height: calc(100vh - 70px);
+      transition: padding 0.25s ease, opacity 0.2s ease;
+    }
+
+    .app-container.sidebar-collapsed .sidebar {
+      padding: 0;
+      border-right: none;
+      opacity: 0;
+      pointer-events: none;
     }
 
     .search-box {
@@ -131,9 +157,9 @@
 
     /* Main Reader */
     .reader-panel {
-      padding: 1.5rem 2rem;
+      padding: 1.5rem 1.8rem;
       overflow-y: auto;
-      max-height: calc(100vh - 72px);
+      max-height: calc(100vh - 70px);
     }
 
     .reader-card {
@@ -142,7 +168,7 @@
       border-radius: 10px;
       padding: 1.75rem;
       box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
     }
 
@@ -181,25 +207,39 @@
       align-items: center;
     }
 
-    .tool-btn {
+    .tool-btn, .voice-select {
       background: #f3f4f6;
       color: var(--text-main);
       border: 1px solid var(--border);
+      padding: 0.42rem 0.75rem;
       font-size: 0.84rem;
     }
     .tool-btn:hover { background: #e5e7eb; }
     .tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .tool-btn.speaking { background: #fee2e2; border-color: #f87171; color: var(--primary); font-weight: 600; }
 
+    /* Clean Tamil Text Alignment (No word breaks or wide gaps) */
     .story-content {
       font-family: 'Noto Serif Tamil', serif;
       font-size: var(--reader-font-size);
-      line-height: 2;
+      line-height: 2.05;
       background: #fffbeb;
-      padding: 1.4rem 1.6rem;
+      padding: 1.5rem 1.75rem;
       border-left: 4px solid var(--accent);
       border-radius: 6px;
-      white-space: pre-line;
-      text-align: justify;
+      text-align: left;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      word-spacing: 0.08em;
+    }
+
+    .story-content p {
+      margin-bottom: 1.1rem;
+      text-indent: 1.5rem;
+    }
+
+    .story-content p:first-child {
+      text-indent: 0;
     }
 
     .page-nav {
@@ -218,7 +258,7 @@
       padding: 1rem;
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 72px);
+      height: calc(100vh - 70px);
     }
 
     .ai-header {
@@ -305,18 +345,21 @@
 <body>
 
   <header>
-    <div class="brand">
-      <h1>பாரதியார் கதைகள்</h1>
-      <p>தமிழ் விக்கிமூலத் தொகுப்பு - ஏஐ வாசிப்பு & ஆய்வுத் தளம்</p>
+    <div class="header-left">
+      <button class="btn-light" onclick="toggleSidebar()" id="sidebarToggleBtn" title="பட்டியலைச் சுருக்கு / விரி">☰ பட்டியல்</button>
+      <div class="brand">
+        <h1>பாரதியார் கதைகள்</h1>
+        <p>தமிழ் விக்கிமூலத் தொகுப்பு - ஏஐ வாசிப்பு & ஆய்வுத் தளம்</p>
+      </div>
     </div>
     <div>
       <button class="btn-light" onclick="openSettings()">ஏஐ அமைப்புகள் (API)</button>
     </div>
   </header>
 
-  <div class="app-container">
-    <!-- Left Sidebar -->
-    <aside class="sidebar">
+  <div class="app-container" id="appContainer">
+    <!-- Left Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar">
       <input type="text" id="searchInput" class="search-box" placeholder="கதைத் தலைப்பு தேடுக..." oninput="filterStories()" />
       <ul id="storyList" class="story-list"></ul>
     </aside>
@@ -331,7 +374,11 @@
         <h2 class="story-title" id="storyTitle">ஏற்றப்படுகிறது...</h2>
 
         <div class="toolbar">
-          <button class="tool-btn" onclick="speakText()" id="speakBtn">🔊 ஒலியாகக் கேள்</button>
+          <select id="voiceGender" class="voice-select" title="குரல் தேர்வு">
+            <option value="female">👩 பெண் குரல்</option>
+            <option value="male">👨 ஆண் குரல்</option>
+          </select>
+          <button class="tool-btn" onclick="toggleSpeak()" id="speakBtn">🔊 ஒலியாகக் கேள்</button>
           <button class="tool-btn" onclick="changeFontSize(0.1)">அ+ பெரிதாக்கு</button>
           <button class="tool-btn" onclick="changeFontSize(-0.1)">அ- சிறிதாக்கு</button>
         </div>
@@ -407,8 +454,38 @@
     let sections = [];
     let currentSectionIdx = 0;
     let currentFontSize = 1.15;
+    let isSpeaking = false;
+    let availableVoices = [];
 
-    // GitHub API வழியாக books.json/Data கோப்புறையில் உள்ள 001_ முதல் 037_ வரையிலான கோப்புகளைத் தானாக எடுத்தல்
+    // உலாவியில் உள்ள தமிழ் குரல்களை ஏற்றுதல்
+    function loadVoices() {
+      availableVoices = window.speechSynthesis.getVoices();
+    }
+    loadVoices();
+    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    // பட்டியல் சுருங்கி விரியும் வசதி
+    function toggleSidebar() {
+      const container = document.getElementById('appContainer');
+      container.classList.toggle('sidebar-collapsed');
+    }
+
+    // சொற்கள் உடையாமலும், விக்கிமூல Drop-cap தனி எழுத்துகளை இணைத்தும் உரையைச் சீரமைத்தல்
+    function cleanTamilText(rawText) {
+      if (!rawText) return '';
+      let cleaned = rawText
+        // Drop-cap தனித் தமிழ் எழுத்து (எ.கா: "பி\nன்மாலைப்" -> "பின்மாலைப்") இணைத்தல்
+        .replace(/(^|\n)\s*([\u0B80-\u0BFF][\u0BBE-\u0BCD\u0BD7]?)\s*\n+\s*([\u0B80-\u0BFF])/g, '$1$2$3')
+        // தேவையற்ற பல இடைவெளிகளைச் சீரமைத்தல்
+        .replace(/[ \t]+/g, ' ')
+        // 3-க்கும் மேற்பட்ட புதிய வரிகளை 2 வரிகளாகச் சுருக்குதல்
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+      return cleaned;
+    }
+
     async function initApp() {
       try {
         const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FOLDER}`;
@@ -465,8 +542,7 @@
     }
 
     async function selectStory(item) {
-      window.speechSynthesis.cancel();
-      document.getElementById('speakBtn').textContent = '🔊 ஒலியாகக் கேள்';
+      stopSpeaking();
       activeMeta = item;
       filterStories();
 
@@ -476,7 +552,6 @@
       document.getElementById('wikisourceLink').href = WIKISOURCE_MAIN_URL;
 
       try {
-        // GitHub Pages-இல் சார்புப் பாதை (Relative path) வழியாகவும், இல்லையெனில் raw download_url வழியாகவும் ஏற்றுதல்
         let res = await fetch(encodeURI(item.file));
         if (!res.ok && item.download_url) {
           res = await fetch(item.download_url);
@@ -493,21 +568,23 @@
 
       if (Array.isArray(data)) {
         data.forEach((sec, i) => {
-          const text = sec.content || sec.text || (Array.isArray(sec.lines) ? sec.lines.join('\n') : JSON.stringify(sec));
-          sections.push({ heading: sec.title || `பகுதி ${i + 1}`, text });
+          const raw = sec.content || sec.text || (Array.isArray(sec.lines) ? sec.lines.join('\n') : JSON.stringify(sec));
+          sections.push({ heading: sec.title || `பகுதி ${i + 1}`, text: cleanTamilText(raw) });
         });
       } else if (data.chapters && Array.isArray(data.chapters)) {
         data.chapters.forEach((ch, i) => {
-          const text = ch.content || ch.text || (Array.isArray(ch.lines) ? ch.lines.join('\n') : '');
-          sections.push({ heading: ch.title || `அத்தியாயம் ${i + 1}`, text });
+          const raw = ch.content || ch.text || (Array.isArray(ch.lines) ? ch.lines.join('\n') : '');
+          sections.push({ heading: ch.title || `அத்தியாயம் ${i + 1}`, text: cleanTamilText(raw) });
         });
       } else if (data.pages && Array.isArray(data.pages)) {
         data.pages.forEach((pg, i) => {
-          const text = pg.content || pg.text || (Array.isArray(pg.lines) ? pg.lines.join('\n') : '');
-          sections.push({ heading: `பக்கம் ${pg.page_no || i + 1}`, text });
+          const raw = pg.content || pg.text || (Array.isArray(pg.lines) ? pg.lines.join('\n') : '');
+          sections.push({ heading: `பக்கம் ${pg.page_no || i + 1}`, text: cleanTamilText(raw) });
         });
       } else {
-        const fullText = data.content || data.text || (Array.isArray(data.lines) ? data.lines.join('\n') : '');
+        const rawFull = data.content || data.text || (Array.isArray(data.lines) ? data.lines.join('\n') : '');
+        const fullText = cleanTamilText(rawFull);
+
         if (fullText.length > 4000) {
           const paragraphs = fullText.split('\n');
           let chunk = '';
@@ -526,9 +603,7 @@
         }
       }
 
-      // விக்கிமூலம் இணைப்பு: தரவில் குறிப்பிட்ட துணைப்பக்க இணைப்பு இருந்தால் அதையும், இல்லையெனில் பாரதியார் கதைகள் முதன்மைப் பக்கத்தையும் இணைத்தல்
       document.getElementById('wikisourceLink').href = data.url || data.wikisource_url || WIKISOURCE_MAIN_URL;
-
       currentSectionIdx = 0;
       renderCurrentSection();
     }
@@ -538,7 +613,16 @@
       const sec = sections[currentSectionIdx];
       document.getElementById('storyBadge').textContent =
         sections.length > 1 ? `${sec.heading} (${currentSectionIdx + 1} / ${sections.length})` : 'முழுக் கதை';
-      document.getElementById('storyContent').textContent = sec.text;
+
+      // பத்திகளாகப் பிரித்து நேர்த்தியாகக் காட்டுதல்
+      const contentDiv = document.getElementById('storyContent');
+      contentDiv.innerHTML = '';
+      const paragraphs = sec.text.split(/\n+/).filter(line => line.trim().length > 0);
+      paragraphs.forEach(pText => {
+        const p = document.createElement('p');
+        p.textContent = pText.trim();
+        contentDiv.appendChild(p);
+      });
 
       const nav = document.getElementById('pageNav');
       if (sections.length > 1) {
@@ -552,6 +636,7 @@
     }
 
     function changeSection(delta) {
+      stopSpeaking();
       const next = currentSectionIdx + delta;
       if (next >= 0 && next < sections.length) {
         currentSectionIdx = next;
@@ -565,22 +650,105 @@
       document.documentElement.style.setProperty('--reader-font-size', currentFontSize + 'rem');
     }
 
-    function speakText() {
+    // ஆண் / பெண் குரல் தேர்வு & தமிழ் உச்சரிப்புடன் ஏற்ற இறக்க வாசிப்பு (Expressive Prosody)
+    function getSelectedTamilVoice(gender) {
+      if (availableVoices.length === 0) loadVoices();
+      const tamilVoices = availableVoices.filter(v =>
+        v.lang.toLowerCase().includes('ta') || v.name.toLowerCase().includes('tamil')
+      );
+
+      if (tamilVoices.length === 0) return null;
+
+      if (gender === 'male') {
+        const maleMatch = tamilVoices.find(v =>
+          /valluvar|male|man|ravi|kumar|arun|google தமிழ்/i.test(v.name) && !/pallavi|female|woman/i.test(v.name)
+        );
+        return maleMatch || tamilVoices[tamilVoices.length - 1];
+      } else {
+        const femaleMatch = tamilVoices.find(v =>
+          /pallavi|female|woman|kavitha|priya|google தமிழ்/i.test(v.name) && !/valluvar|male|man/i.test(v.name)
+        );
+        return femaleMatch || tamilVoices[0];
+      }
+    }
+
+    function stopSpeaking() {
+      isSpeaking = false;
+      window.speechSynthesis.cancel();
+      const btn = document.getElementById('speakBtn');
+      btn.textContent = '🔊 ஒலியாகக் கேள்';
+      btn.classList.remove('speaking');
+    }
+
+    function toggleSpeak() {
       if (sections.length === 0) return;
-      if (window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
-        document.getElementById('speakBtn').textContent = '🔊 ஒலியாகக் கேள்';
+      if (isSpeaking) {
+        stopSpeaking();
         return;
       }
-      const text = sections[currentSectionIdx].text;
-      const utterance = new SpeechSynthesisUtterance(text.slice(0, 3000));
-      utterance.lang = 'ta-IN';
-      utterance.rate = 0.95;
-      utterance.onend = () => {
-        document.getElementById('speakBtn').textContent = '🔊 ஒலியாகக் கேள்';
-      };
-      document.getElementById('speakBtn').textContent = '⏹ நிறுத்து';
-      window.speechSynthesis.speak(utterance);
+
+      isSpeaking = true;
+      const btn = document.getElementById('speakBtn');
+      btn.textContent = '⏹ வாசிப்பை நிறுத்து';
+      btn.classList.add('speaking');
+
+      const gender = document.getElementById('voiceGender').value;
+      const chosenVoice = getSelectedTamilVoice(gender);
+      const rawText = sections[currentSectionIdx].text;
+
+      // உணர்ச்சிக்கு ஏற்ப ஏற்ற இறக்கத்துடன் வாசிக்க வாக்கியங்களாகப் பிரித்தல்
+      const sentences = rawText
+        .replace(/([.?!।])\s+/g, '$1|')
+        .split('|')
+        .map(s => s.trim())
+        .filter(s => s.length > 0);
+
+      let idx = 0;
+
+      function speakNextSentence() {
+        if (!isSpeaking || idx >= sentences.length) {
+          stopSpeaking();
+          return;
+        }
+
+        const sentence = sentences[idx++];
+        const utterance = new SpeechSynthesisUtterance(sentence);
+        utterance.lang = 'ta-IN';
+        if (chosenVoice) utterance.voice = chosenVoice;
+
+        // ஆண் / பெண் அடிப்படை சுருதி (Pitch) & வாசிப்பு வேகம்
+        let basePitch = gender === 'male' ? 0.86 : 1.08;
+        let baseRate = 0.92;
+
+        // வாக்கியத்தின் தன்மைக்கு ஏற்ப ஏற்ற இறக்கம் (Intonation)
+        if (sentence.endsWith('?')) {
+          utterance.pitch = basePitch + 0.14; // வினாத் தொனி
+          utterance.rate = baseRate - 0.03;
+        } else if (sentence.endsWith('!')) {
+          utterance.pitch = basePitch + 0.18; // உணர்ச்சி / வியப்புத் தொனி
+          utterance.rate = baseRate + 0.04;
+        } else if (sentence.startsWith('“') || sentence.startsWith('"') || sentence.includes('என்றான்') || sentence.includes('என்றாள்')) {
+          utterance.pitch = basePitch + 0.08; // உரையாடல் தொனி
+          utterance.rate = baseRate + 0.02;
+        } else {
+          utterance.pitch = basePitch;
+          utterance.rate = baseRate;
+        }
+
+        utterance.onend = () => {
+          if (isSpeaking) {
+            setTimeout(speakNextSentence, 220); // வாக்கியங்களுக்கு இடையே இயல்பான நிறுத்தம்
+          }
+        };
+
+        utterance.onerror = () => {
+          stopSpeaking();
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      speakNextSentence();
     }
 
     function openSettings() {

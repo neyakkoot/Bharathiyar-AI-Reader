@@ -644,6 +644,7 @@
           <button class="tool-btn" onclick="toggleSpeak()" id="speakBtn">🔊 ஒலியாகக் கேள்</button>
           <button class="tool-btn" onclick="changeFontSize(0.1)">அ+ பெரிதாக்கு</button>
           <button class="tool-btn" onclick="changeFontSize(-0.1)">அ- சிறிதாக்கு</button>
+          <button class="tool-btn" onclick="reloadCurrentStory()" title="புதிய தரவை உடனடியாக ஏற்றுக">🔄 புதுப்பி</button>
         </div>
 
         <div class="story-content" id="storyContent">படைப்புப் பட்டியல் ஏற்றப்படுகிறது...</div>
@@ -894,8 +895,8 @@
       updateApiStatusBadge();
       renderQuickPrompts();
       try {
-        const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FOLDER}`;
-        const res = await fetch(apiUrl);
+        const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FOLDER}?v=${Date.now()}`;
+        const res = await fetch(apiUrl, { cache: 'no-store' });
         if (!res.ok) throw new Error('GitHub கோப்புறையை அணுக முடியவில்லை');
         
         const files = await res.json();
@@ -947,6 +948,12 @@
       });
     }
 
+    function reloadCurrentStory() {
+      if (activeMeta) {
+        selectStory(activeMeta, false);
+      }
+    }
+
     async function selectStory(item, autoCloseSidebar = true) {
       stopSpeaking();
       activeMeta = item;
@@ -962,9 +969,10 @@
       document.getElementById('wikisourceLink').href = WIKISOURCE_MAIN_URL;
 
       try {
-        let res = await fetch(encodeURI(item.file));
+        const cacheBuster = `?v=${Date.now()}`;
+        let res = await fetch(encodeURI(item.file) + cacheBuster, { cache: 'no-store' });
         if (!res.ok && item.download_url) {
-          res = await fetch(item.download_url);
+          res = await fetch(item.download_url + cacheBuster, { cache: 'no-store' });
         }
         const data = await res.json();
         parseStoryData(data, item);
@@ -973,26 +981,35 @@
       }
     }
 
+    function extractTextFromJsonObj(obj) {
+      if (typeof obj === 'string') return obj;
+      if (obj.content && typeof obj.content === 'string' && obj.content.trim()) return obj.content;
+      if (obj.text && typeof obj.text === 'string' && obj.text.trim()) return obj.text;
+      if (Array.isArray(obj.paragraphs) && obj.paragraphs.length > 0) return obj.paragraphs.join('\n\n');
+      if (Array.isArray(obj.lines) && obj.lines.length > 0) return obj.lines.join('\n');
+      return '';
+    }
+
     function parseStoryData(data, item) {
       sections = [];
 
       if (Array.isArray(data)) {
         data.forEach((sec, i) => {
-          const raw = sec.content || sec.text || (Array.isArray(sec.lines) ? sec.lines.join('\n') : JSON.stringify(sec));
+          const raw = extractTextFromJsonObj(sec) || JSON.stringify(sec);
           sections.push({ heading: sec.title || `பகுதி ${i + 1}`, text: cleanTamilText(raw) });
         });
       } else if (data.chapters && Array.isArray(data.chapters)) {
         data.chapters.forEach((ch, i) => {
-          const raw = ch.content || ch.text || (Array.isArray(ch.lines) ? ch.lines.join('\n') : '');
+          const raw = extractTextFromJsonObj(ch);
           sections.push({ heading: ch.title || `அத்தியாயம் ${i + 1}`, text: cleanTamilText(raw) });
         });
       } else if (data.pages && Array.isArray(data.pages)) {
         data.pages.forEach((pg, i) => {
-          const raw = pg.content || pg.text || (Array.isArray(pg.lines) ? pg.lines.join('\n') : '');
+          const raw = extractTextFromJsonObj(pg);
           sections.push({ heading: `பக்கம் ${pg.page_no || i + 1}`, text: cleanTamilText(raw) });
         });
       } else {
-        const rawFull = data.content || data.text || (Array.isArray(data.lines) ? data.lines.join('\n') : '');
+        const rawFull = extractTextFromJsonObj(data);
         const fullText = cleanTamilText(rawFull);
 
         if (fullText.length > 4000) {
@@ -1013,7 +1030,7 @@
         }
       }
 
-      document.getElementById('wikisourceLink').href = data.url || data.wikisource_url || WIKISOURCE_MAIN_URL;
+      document.getElementById('wikisourceLink').href = data.source_url || data.url || data.wikisource_url || WIKISOURCE_MAIN_URL;
       currentSectionIdx = 0;
       renderCurrentSection();
     }

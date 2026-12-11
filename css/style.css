@@ -1186,3 +1186,211 @@ code {
   align-items: center;
   gap: 0.5rem;
 }
+/* ==========================================
+   கூட்டுத்தொடரடைவு (Concordance View) ஒப்பனை
+   ========================================== */
+.concordance-view-container {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.concordance-sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 14px 0;
+}
+
+.conc-alpha-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #faf6ee;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  overflow-x: auto;
+}
+
+.conc-alpha-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(38px, 1fr));
+  gap: 4px;
+}
+
+.conc-alpha-cell {
+  border: 1px solid #dfd3be;
+  background: #ffffff;
+  color: var(--text);
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 4px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.conc-alpha-cell:hover:not(.empty) {
+  background: #fef3c7;
+  border-color: #d97706;
+}
+
+.conc-alpha-cell.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.conc-alpha-cell.empty {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.conc-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.conc-filter-bar input {
+  flex: 1;
+  min-width: 220px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.conc-meta-badge {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: #fef3c7;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.conc-split-workspace {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.conc-word-pane,
+.conc-lines-pane {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fffdf9;
+  overflow: hidden;
+}
+
+.conc-pane-head {
+  background: #f4ede0;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 1px solid var(--border);
+}
+
+.conc-word-list {
+  max-height: 620px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.conc-word-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border: none;
+  border-bottom: 1px solid #f0e8d8;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.92rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.conc-word-item:hover {
+  background: #fef3c7;
+}
+
+.conc-word-item.active {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.cw-count {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.conc-lines-body {
+  padding: 16px 18px;
+  max-height: 620px;
+  overflow-y: auto;
+  line-height: 1.9;
+}
+
+.conc-word-banner {
+  font-size: 1.15rem;
+  color: var(--primary);
+  border-bottom: 2px solid #e5dccb;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+.conc-entry-line {
+  padding: 5px 0;
+  border-bottom: 1px dashed #ece2d0;
+  font-size: 0.95rem;
+}
+
+.conc-hl {
+  background: #fde68a;
+  color: #7c2d12;
+  padding: 0 3px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.conc-ref-link {
+  color: #1e40af;
+  text-decoration: underline;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.conc-ref-link:hover {
+  color: var(--primary);
+}
+
+.conc-top-jump {
+  margin-top: 14px;
+  text-align: right;
+}
+
+.conc-top-jump a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .conc-split-workspace {
+    grid-template-columns: 1fr;
+  }
+  .conc-word-list,
+  .conc-lines-body {
+    max-height: 360px;
+  }
+}

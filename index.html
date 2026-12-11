@@ -3,128 +3,399 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>மகாகவி பாரதியார் படைப்புகள் - 100% துல்லிய ஏஐ வாசிப்பு & ஆய்வுக் கருவிகள்</title>
+  <title>மகாகவி பாரதியார் படைப்புகள் — வாசிப்பு, சொல்லாய்வு & ஏஐ தளம்</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- தனி CSS கோப்பு இணைப்பு -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-  <div class="birthday-ribbon">
-    🪔 மகாகவி சுப்பிரமணிய பாரதியார் பிறந்தநாள் (திசம்பர் 11) — 100% மூலத் தரவு அடிப்படையிலான ஏஐ ஆய்வு & இலக்கியக் கருவிகள் 🪔
-  </div>
-
-  <header>
-    <div class="header-left">
-      <button class="btn-light" onclick="toggleSidebar()" id="sidebarToggleBtn">☰ பட்டியல்</button>
-      <div class="brand">
-        <h1>மகாகவி பாரதியார் படைப்புகள்</h1>
-        <p>தமிழ் விக்கிமூலம், மதுரைத் திட்டத் தொகுப்புத் தரவுகளை வைத்து — துல்லிய வாசிப்பு & ஆய்வுத் தளம்</p>
+  <!-- 1. மேல் சிறு அறிவிப்புப் பட்டை -->
+  <div class="top-utility-bar">
+    <div class="container utility-inner">
+      <span>🪔 மகாகவி சுப்பிரமணிய பாரதியார் பிறந்தநாள் (திசம்பர் 11) — 100% மூலத் தரவு அடிப்படையிலான இலக்கிய & சொல்லாய்வுத் தளம்</span>
+      <div class="utility-links">
+        <a href="#reader-workspace" onclick="switchViewTab('reader')">வாசிப்புப் பகுதி</a>
+        <a href="#glossary-section" onclick="switchViewTab('glossary')">அருஞ்சொற்களஞ்சியம்</a>
+        <a href="#rules-section" onclick="switchViewTab('rules')">சொற்பிரிப்பு நெறிகள்</a>
+        <a href="#author-footer">உருவாக்குநர்</a>
       </div>
     </div>
+  </div>
 
-    <div class="header-right">
-      <div class="bharathi-seal">
-        <img src="Bharathiar & Sathiyaraj thangasamy photos/subramanya-bharathi-6f3059.jpg" alt="மகாகவி பாரதியார்" class="round-avatar" width="42" height="42" />        
-        <div class="seal-motto">
-          <span>“சொல்லில் உயர்வு தமிழ்ச் சொல்லே”</span>
-          <span>மகாகவி பாரதியார் (1882 – 1921)</span>
-        </div>
+  <!-- 2. முதன்மைத் தலைப்புப் பட்டை (Thirukural.ai + Sangampedia பாணி) -->
+  <header class="editorial-header">
+    <div class="container header-inner">
+      <div class="brand-cluster">
+        <button class="pill-btn outline-btn" onclick="toggleSidebar()" id="sidebarToggleBtn">☰ படைப்புப் பட்டியல்</button>
+        <a href="#" class="brand-logo" onclick="switchViewTab('reader'); return false;">
+          <img src="Bharathiar & Sathiyaraj thangasamy photos/subramanya-bharathi-6f3059.jpg" alt="மகாகவி பாரதியார்" class="round-avatar" width="44" height="44" />
+          <div>
+            <span class="brand-title">பாரதியார்.ai</span>
+            <span class="brand-sub">மகாகவி பாரதியார் படைப்புகள் & சொல்லாய்வுக் களஞ்சியம்</span>
+          </div>
+        </a>
       </div>
 
-      <button class="btn-light" onclick="openSettings()" id="apiSettingsBtn">⚡ உள்ளூர் ஆய்வு (API விருப்பம்)</button>
+      <nav class="main-nav">
+        <button class="nav-pill active" id="tab-reader" onclick="switchViewTab('reader')">📖 வாசிப்பு & ஏஐ ஆய்வு</button>
+        <button class="nav-pill" id="tab-glossary" onclick="switchViewTab('glossary')">🔤 அருஞ்சொற்களஞ்சியம்</button>
+        <button class="nav-pill" id="tab-rules" onclick="switchViewTab('rules')">📜 சொற்பிரிப்பு நெறிகள்</button>
+        <button class="pill-btn primary-pill" onclick="openSettings()" id="apiSettingsBtn">⚡ உள்ளூர் ஆய்வு (API)</button>
+      </nav>
     </div>
   </header>
 
-  <div class="app-container" id="appContainer">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <span>📚 படைப்பு & முழுத் தேடல்</span>
-        <button class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem;" onclick="toggleSidebar(false)">✕ மூடு</button>
-      </div>
-      <input type="text" id="searchInput" class="search-box" placeholder="தலைப்பு அல்லது உள்ளே உள்ள ஒரு சொல்..." oninput="filterStories()" />
-      <div class="search-status">
-        <span id="indexProgress">தொகுப்பு அட்டவணைப்படுத்தப்படுகிறது...</span>
-        <span id="matchCount"></span>
-      </div>
-      <ul id="storyList" class="story-list"></ul>
-    </aside>
-
-    <main class="reader-panel">
-      <div class="reader-card">
-        <div class="story-meta">
-          <span class="badge" id="storyBadge">முழுப் படைப்பு</span>
-          <a id="wikisourceLink" href="https://ta.wikisource.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AE%A4%E0%AF%88%E0%AE%95%E0%AE%B3%E0%AF%8D" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; color:var(--primary); font-weight:600;">தமிழ் விக்கிமூலத்தில் காண்க ↗</a>
+  <!-- 3. முகப்பு அறிமுகப் பகுதி (Heritage Editorial Hero Banner) -->
+  <section class="hero-banner">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          <span>தமிழ் விக்கிமூலம் • மதுரைத் திட்டம் • சொற்பிரிப்பு ஆய்வு</span>
         </div>
-        <h2 class="story-title" id="storyTitle">ஏற்றப்படுகிறது...</h2>
-
-        <div class="toolbar">
-          <button class="tool-btn" onclick="toggleSidebar(true)" style="background:#fef3c7; border-color:#f59e0b; font-weight:600;">📚 படைப்பு / சொல் தேடு</button>
-          <select id="voiceGender" class="voice-select">
-            <option value="female">👩 பெண் குரல்</option>
-            <option value="male">👨 ஆண் குரல்</option>
-          </select>
-          <button class="tool-btn" onclick="toggleSpeak()" id="speakBtn">🔊 ஒலியாகக் கேள்</button>
-          <button class="tool-btn" onclick="changeFontSize(0.1)">அ+ பெரிதாக்கு</button>
-          <button class="tool-btn" onclick="changeFontSize(-0.1)">அ- சிறிதாக்கு</button>
-          <button class="tool-btn" onclick="reloadCurrentStory()">🔄 புதுப்பி</button>
+        <h1 class="hero-heading">“சொல்லில் உயர்வு தமிழ்ச் சொல்லே”</h1>
+        <p class="hero-desc">
+          மகாகவி சுப்பிரமணிய பாரதியாரின் கவிதைகள், கதைகள், கட்டுரைகள் மற்றும் புதினங்களை மூல வடிவிலும், <strong>சொற்பிரிப்பு நெறிகளின்</strong> அடிப்படையிலான அகரவரிசை <strong>அருஞ்சொற்களஞ்சியம்</strong>, தொடரடைவு, யாப்பு ஆய்வு மற்றும் <strong>தமிழ் ஒலி வாசிப்புடன்</strong> ஆராயும் திறந்தநிலை இணையத் தளம்.
+        </p>
+        <div class="hero-actions">
+          <button class="pill-btn primary-pill" onclick="switchViewTab('reader'); document.getElementById('reader-workspace').scrollIntoView({behavior:'smooth'});">
+            படைப்புகளை வாசிக்க →
+          </button>
+          <button class="pill-btn outline-btn" onclick="switchViewTab('glossary')">
+            அருஞ்சொற்களஞ்சியம் (அ – வௌ) →
+          </button>
+          <button class="pill-btn outline-btn" onclick="switchViewTab('rules')">
+            சொற்பிரிப்பு நெறிகள் 11 →
+          </button>
         </div>
 
-        <div class="story-content" id="storyContent">படைப்புப் பட்டியல் ஏற்றப்படுகிறது...</div>
-
-        <div class="page-nav" id="pageNav" style="display:none;">
-          <button class="tool-btn" onclick="changeSection(-1)" id="prevBtn">← முந்தைய பகுதி</button>
-          <span id="pageIndicator" style="font-size:0.86rem; font-weight:600;"></span>
-          <button class="tool-btn" onclick="changeSection(1)" id="nextBtn">அடுத்த பகுதி →</button>
-        </div>
-      </div>
-    </main>
-
-    <section class="ai-panel" id="aiPanel">
-      <div class="ai-header-card">
-        <div class="ai-header-left">
-          <div class="ai-header-text">
-            <h3>பாரதி ஏஐ ஆய்வு & இலக்கியக் கருவிகள்</h3>
-            <small>🛡️ API Key இல்லாமலும் உடனடிப் பதில் தரும் 100% மூலத் தரவுப் பொறி</small>
+        <!-- 5 இலக்கிய வகை அட்டைகள் (Thirukural.ai முப்பால்கள் பாணி) -->
+        <div class="genre-cards-row">
+          <div class="mini-genre-card active" onclick="selectGenreCard('கவிதை', this)">
+            <div class="mg-icon">✒️</div>
+            <div>
+              <strong>கவிதைகள்</strong>
+              <span>பாடல் பொருள் & யாப்பு</span>
+            </div>
+          </div>
+          <div class="mini-genre-card" onclick="selectGenreCard('கதை', this)">
+            <div class="mg-icon">📖</div>
+            <div>
+              <strong>சிறுகதைகள்</strong>
+              <span>கதைச்சுருக்கம் & நடை</span>
+            </div>
+          </div>
+          <div class="mini-genre-card" onclick="selectGenreCard('புதினம்', this)">
+            <div class="mg-icon">📚</div>
+            <div>
+              <strong>புதினங்கள்</strong>
+              <span>கதைக்களம் & பாத்திரம்</span>
+            </div>
+          </div>
+          <div class="mini-genre-card" onclick="selectGenreCard('கட்டுரை', this)">
+            <div class="mg-icon">📝</div>
+            <div>
+              <strong>கட்டுரைகள்</strong>
+              <span>மையக் கருத்து & தர்க்கம்</span>
+            </div>
+          </div>
+          <div class="mini-genre-card" onclick="selectGenreCard('வரலாறு', this)">
+            <div class="mg-icon">🏛️</div>
+            <div>
+              <strong>வரலாறு</strong>
+              <span>பண்பாட்டு ஆவண ஆய்வு</span>
+            </div>
           </div>
         </div>
-        <button class="expand-ai-btn" onclick="toggleAiExpand()" id="aiExpandBtn">⤢ விரிவாக்கு</button>
       </div>
 
-      <!-- மொழியியல் & ஆய்வுக் கருவிகள் -->
-      <div class="tools-strip">
-        <button class="ling-tool-btn" onclick="runCorpusSearchTool()">🔍 சொல் தேடுபொறி</button>
-        <button class="ling-tool-btn" onclick="runConcordanceTool()">📑 தொடரடைவு</button>
-        <button class="ling-tool-btn" onclick="runDictionaryTool()">📖 சொற்பொருள் அகராதி</button>
-        <button class="ling-tool-btn" onclick="promptNewCreation()">✍️ புதிய படைப்பு</button>
+      <div class="hero-portrait-box">
+        <div class="portrait-frame">
+          <img src="Bharathiar & Sathiyaraj thangasamy photos/subramanya-bharathi-6f3059.jpg" alt="மகாகவி சுப்பிரமணிய பாரதியார்" class="hero-portrait-img" />
+          <div class="portrait-caption">
+            <strong>மகாகவி சுப்பிரமணிய பாரதியார்</strong>
+            <span>11 திசம்பர் 1882 – 11 செப்டம்பர் 1921</span>
+          </div>
+        </div>
       </div>
+    </div>
+  </section>
 
-      <div class="genre-tabs" id="genreTabs">
-        <button class="genre-btn" onclick="setGenre('கதை', this)">📖 கதை</button>
-        <button class="genre-btn active" onclick="setGenre('கவிதை', this)">✒️ கவிதை</button>
-        <button class="genre-btn" onclick="setGenre('புதினம்', this)">📚 புதினம்</button>
-        <button class="genre-btn" onclick="setGenre('கட்டுரை', this)">📝 கட்டுரை</button>
-        <button class="genre-btn" onclick="setGenre('வரலாறு', this)">🏛️ வரலாறு</button>
+  <!-- 4. முதன்மைச் செயல்பாட்டுப் பகுதி (3 தாவல்கள்: வாசிப்பு / அருஞ்சொற்களஞ்சியம் / சொற்பிரிப்பு நெறிகள்) -->
+  <div id="reader-workspace">
+
+    <!-- தாவல் 1: வாசிப்பு & ஏஐ ஆய்வு -->
+    <div id="view-reader" class="view-section active">
+      <div class="app-container" id="appContainer">
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-header">
+            <span>📚 படைப்பு & முழுத் தேடல்</span>
+            <button class="tool-btn" style="padding:0.2rem 0.5rem; font-size:0.74rem;" onclick="toggleSidebar(false)">✕ மூடு</button>
+          </div>
+          <input type="text" id="searchInput" class="search-box" placeholder="தலைப்பு அல்லது உள்ளே உள்ள ஒரு சொல்..." oninput="filterStories()" />
+          <div class="search-status">
+            <span id="indexProgress">தொகுப்பு அட்டவணைப்படுத்தப்படுகிறது...</span>
+            <span id="matchCount"></span>
+          </div>
+          <ul id="storyList" class="story-list"></ul>
+        </aside>
+
+        <main class="reader-panel">
+          <div class="reader-card">
+            <div class="story-meta">
+              <span class="badge" id="storyBadge">முழுப் படைப்பு</span>
+              <a id="wikisourceLink" href="https://ta.wikisource.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AE%A4%E0%AF%88%E0%AE%95%E0%AE%B3%E0%AF%8D" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; color:var(--primary); font-weight:600;">தமிழ் விக்கிமூலத்தில் காண்க ↗</a>
+            </div>
+            <h2 class="story-title" id="storyTitle">ஏற்றப்படுகிறது...</h2>
+
+            <div class="toolbar">
+              <button class="tool-btn" onclick="toggleSidebar(true)" style="background:#fef3c7; border-color:#f59e0b; font-weight:600;">📚 படைப்பு / சொல் தேடு</button>
+              <select id="voiceGender" class="voice-select">
+                <option value="female">👩 பெண் குரல்</option>
+                <option value="male">👨 ஆண் குரல்</option>
+              </select>
+              <button class="tool-btn" onclick="toggleSpeak()" id="speakBtn">🔊 ஒலியாகக் கேள்</button>
+              <button class="tool-btn" onclick="changeFontSize(0.1)">அ+ பெரிதாக்கு</button>
+              <button class="tool-btn" onclick="changeFontSize(-0.1)">அ- சிறிதாக்கு</button>
+              <button class="tool-btn" onclick="reloadCurrentStory()">🔄 புதுப்பி</button>
+            </div>
+
+            <div class="story-content" id="storyContent">படைப்புப் பட்டியல் ஏற்றப்படுகிறது...</div>
+
+            <div class="page-nav" id="pageNav" style="display:none;">
+              <button class="tool-btn" onclick="changeSection(-1)" id="prevBtn">← முந்தைய பகுதி</button>
+              <span id="pageIndicator" style="font-size:0.86rem; font-weight:600;"></span>
+              <button class="tool-btn" onclick="changeSection(1)" id="nextBtn">அடுத்த பகுதி →</button>
+            </div>
+          </div>
+        </main>
+
+        <section class="ai-panel" id="aiPanel">
+          <div class="ai-header-card">
+            <div class="ai-header-left">
+              <div class="ai-header-text">
+                <h3>பாரதி ஏஐ ஆய்வு & இலக்கியக் கருவிகள்</h3>
+                <small>🛡️ API Key இல்லாமலும் உடனடிப் பதில் தரும் 100% மூலத் தரவுப் பொறி</small>
+              </div>
+            </div>
+            <button class="expand-ai-btn" onclick="toggleAiExpand()" id="aiExpandBtn">⤢ விரிவாக்கு</button>
+          </div>
+
+          <div class="tools-strip">
+            <button class="ling-tool-btn" onclick="runCorpusSearchTool()">🔍 சொல் தேடுபொறி</button>
+            <button class="ling-tool-btn" onclick="runConcordanceTool()">📑 தொடரடைவு</button>
+            <button class="ling-tool-btn" onclick="runDictionaryTool()">📖 சொற்பொருள் அகராதி</button>
+            <button class="ling-tool-btn" onclick="promptNewCreation()">✍️ புதிய படைப்பு</button>
+          </div>
+
+          <div class="genre-tabs" id="genreTabs">
+            <button class="genre-btn" onclick="setGenre('கதை', this)">📖 கதை</button>
+            <button class="genre-btn active" onclick="setGenre('கவிதை', this)">✒️ கவிதை</button>
+            <button class="genre-btn" onclick="setGenre('புதினம்', this)">📚 புதினம்</button>
+            <button class="genre-btn" onclick="setGenre('கட்டுரை', this)">📝 கட்டுரை</button>
+            <button class="genre-btn" onclick="setGenre('வரலாறு', this)">🏛️ வரலாறு</button>
+          </div>
+
+          <div class="quick-prompts" id="quickPromptsContainer"></div>
+
+          <div class="chat-box" id="chatBox"></div>
+
+          <div class="chat-input-area">
+            <input type="text" id="userQuery" placeholder="பாடல் வரி, சொல், தலைப்பு அல்லது வினாவை உள்ளிடுக..." onkeypress="if(event.key==='Enter') sendMessage()" />
+            <button class="mic-btn" id="micBtn" onclick="toggleVoiceInput()" title="குரல்வழிப் பேசித் தட்டச்சிடுக (Tamil Voice Typing)">🎤</button>
+            <button class="send-round-btn" onclick="sendMessage()" title="அனுப்பு">➤</button>
+          </div>
+        </section>
       </div>
+    </div>
 
-      <div class="quick-prompts" id="quickPromptsContainer"></div>
+    <!-- தாவல் 2: அருஞ்சொற்களஞ்சியம் (Sangampedia 10x12 உயிர்மெய் அட்டவணை + நேரடிப் பாகுபாடு) -->
+    <section id="view-glossary" class="view-section">
+      <div class="container editorial-article-layout">
+        <div class="article-main-card">
+          <div class="section-tag">சொல்லாய்வு & அகரவரிசைத் தொகுப்பு</div>
+          <h2 class="article-title">அருஞ்சொற்களஞ்சியம் (அகர வரிசை அட்டவணை)</h2>
+          <p class="article-lead">
+            பாரதியார் படைப்புத் தொகுப்பில் இடம்பெற்றுள்ள சொற்களை <strong>சொற்பிரிப்பு நெறிகளின்</strong> அடிப்படையில் பிரித்து, உயிர் மற்றும் உயிர்மெய் எழுத்துகளின் வரிசையில் தொகுத்துப் பார்க்கும் ஊடாடும் களஞ்சியம். கீழ்க்காணும் அட்டவணையில் உள்ள எந்தவொரு எழுத்தையும் சொடுக்கினால், அத்தொகுப்பில் அவ்வெழுத்தில் தொடங்கும் அனைத்துச் சொற்களும் அவை இடம்பெற்ற வரிகளும் உடனடியாகப் பட்டியலிடப்படும்.
+          </p>
 
-      <div class="chat-box" id="chatBox"></div>
+          <div class="glossary-stats-bar" id="glossaryStatsBar">
+            <span>📊 தொகுப்பு நிலை: <strong id="glossaryCorpusCount">தரவுகள் கணக்கிடப்படுகின்றன...</strong></span>
+            <button class="pill-btn outline-btn" style="padding:0.25rem 0.75rem; font-size:0.78rem;" onclick="resetGlossarySelection()">அனைத்தையும் காட்டு</button>
+          </div>
 
-      <div class="chat-input-area">
-        <input type="text" id="userQuery" placeholder="பாடல் வரி, சொல், தலைப்பு அல்லது வினாவை உள்ளிடுக..." onkeypress="if(event.key==='Enter') sendMessage()" />
-        <button class="mic-btn" id="micBtn" onclick="toggleVoiceInput()" title="குரல்வழிப் பேசித் தட்டச்சிடுக (Tamil Voice Typing)">🎤</button>
-        <button class="send-round-btn" onclick="sendMessage()" title="அனுப்பு">➤</button>
+          <!-- 10 x 12 தமிழ் எழுத்து அட்டவணை (Sangampedia பாணி) -->
+          <div class="syllable-matrix-wrapper">
+            <table class="syllable-matrix" id="syllableMatrixTable" aria-label="தமிழ் எழுத்து வரிசை அட்டவணை"></table>
+          </div>
+
+          <!-- தேர்ந்தெடுக்கப்பட்ட எழுத்துக்கான சொல் பட்டியல் -->
+          <div class="glossary-results-panel" id="glossaryResultsPanel">
+            <div class="glossary-results-header">
+              <h3 id="selectedSyllableTitle">மேலேயுள்ள அட்டவணையில் ஏதேனும் ஒரு எழுத்தைச் சொடுக்கவும்</h3>
+              <span class="badge" id="selectedSyllableCount">0 சொற்கள்</span>
+            </div>
+            <div id="glossaryWordsGrid" class="glossary-words-grid">
+              <p style="color:var(--text-muted); font-size:0.9rem;">எடுத்துக்காட்டாக: <strong>அ, ஆ, க, கா, சு, த, தா, ப, பா, ம, வ</strong> ஆகிய எழுத்துகளைச் சொடுக்கிப் பாரதியார் சொற்களையும் அவற்றின் மூல வரிகளையும் காண்க.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="article-sidebar-card">
+          <h4>அருஞ்சொற்களஞ்சியப் பயன்பாடு</h4>
+          <ul class="sidebar-notes">
+            <li><strong>புணர்ச்சி நீக்கம்:</strong> மெய்யொற்று மிகுந்த சொற்களும் புணர்ந்த சொற்களும் இயல்பு வடிவில் பிரிக்கப்பட்டு அகரவரிசைப்படுத்தப்பட்டுள்ளன.</li>
+            <li><strong>இடஞ்சுட்டிப் பொருள்:</strong> ஒவ்வொரு சொல்லின் கீழும் அச்சொல் பயின்று வரும் பாரதியார் படைப்பின் தலைப்பும் அசல் வரியும் காட்டப்படும்.</li>
+            <li><strong>சொல்லாட்சி எண்ணிக்கை:</strong> ஒரு சொல் முழுத் தொகுப்பிலும் எத்தனை முறை பயின்று வந்துள்ளது என்ற நிகழ்வெண் (Word Frequency) உடனடியாகக் கணக்கிடப்படும்.</li>
+          </ul>
+          <button class="pill-btn primary-pill" style="width:100%; margin-top:0.8rem;" onclick="switchViewTab('rules')">
+            சொற்பிரிப்பு நெறிகளைப் படிக்க →
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- தாவல் 3: சொற்பிரிப்பு நெறிகள் (11 நெறிகள் + சொற்குறியீட்டு முறை + பார்வை நூல்கள்) -->
+    <section id="view-rules" class="view-section">
+      <div class="container editorial-article-layout">
+        <article class="article-main-card rules-typography">
+          <div class="section-tag">தமிழ் மொழியியல் & கணினிச் சொல்லாய்வு அடிப்படை</div>
+          <h2 class="article-title">சொற்பிரிப்பு நெறிகள்</h2>
+
+          <p>தமிழ் மொழியில் உள்ள புணர்ச்சி விதிகளால், தமிழ் இலக்கியங்களின் மரபு வழி மூலங்களைப் படித்துப் புரிந்துகொள்வது மிகவும் கடினமாக அமைகின்றது.</p>
+
+          <blockquote class="classical-quote">
+            “கூருகிர் ஞமலிக் கொடுந்தா ளேற்றை யேழகத் தகரோ டுகளு முன்றிற்”<br>
+            <cite>— பட்டினப்பாலை 140, 141</cite>
+          </blockquote>
+
+          <p>என்ற வரிகளில் பெரும்பாலும் இயல்புப் புணர்ச்சிகளே இருப்பினும், மனத்திற்குள்ளேனும் இந்தப் புணர்ச்சிகளைப் பிரித்த பின்னரே சொற்பொருள் காண்பது எளிதாக அமையும். சொல்லாய்வாளர்கள், குறிப்பாக, சொற்கணக்கீட்டாளர்கள் செய்யும் முதற் பணியே இவ்விலக்கிய வரிகளைத் தனித்தனிச் சொற்களாகப் பிரித்துக்கொள்வது தான்.</p>
+
+          <p>இத்தகைய ஆய்வுகளுக்குத் துணைபுரியும் வண்ணமாக சொற்பிரிப்புப் பதிப்புகள் பல வந்திருக்கின்றன. அவற்றில் முதன்மையானது <strong>மர்ரே எஸ்.ராஜம்</strong> நிறுவனத்தாரின் பதிப்புக்களே. எனினும், இப்பதிப்புக்களில் உள்ள குறைபாடுகளை <strong>முத்துச்சண்முகன், மாதையன்</strong> போன்றோர் சுட்டிக் காண்பித்துள்ளனர். சங்க இலக்கியங்களின் சொல்லடைவை உருவாக்கியிருக்கும் <strong>Thomas Lehmann and Thomas Malten</strong> (ஆசியவியல் நிறுவன வெளியீடு) மற்றும் <strong>மாதையன்</strong> (தமிழ்ப் பல்கலைக் கழக வெளியீடு) ஆகியோர் தங்கள் நூற்களில், சொற்பிரிப்புக்காகத் தாங்கள் கையாண்டுள்ள நெறிகளைக் குறிப்பிட்டுள்ளனர்.</p>
+
+          <p>ஒரு சொல்லைத் தக்க இடத்தில் பயன்படுத்துவதில் ஆசிரியருக்கு உரிமையுண்டு. ‘கண்’ என்பதற்குப் பதிலாக ‘விழி’ என்றும் ஆசிரியர் அழைக்கலாம். எனவே ‘கண்’, ‘விழி’ என்ற சொற்களின் எண்ணிக்கை ஆசிரியரின் நடையை விளக்கவும் புரிந்துகொள்ளவும் உதவும். இது அவரின் சொல்வளத்திற்கு (Vocabulary) ஓர் அளவுகோலாகவும் அமையும். ஆனால், வேற்றுமை உருபுகள், கால இடைநிலைகள், விகுதிகள் போன்றவற்றை வேர்ச்சொல்லோடு சேர்த்துப் பயன்படுத்துவதில் ஆசிரியருக்கு உரிமையில்லை.</p>
+
+          <div class="info-callout">
+            <strong>சொல் வகுப்பும் (Word Class) சொல் குடும்பமும் (Word Family):</strong><br>
+            ‘கண்ணை, கண்ணோடு, கண்ணால், கண்ணுக்கு’ என்பவை ‘கண்’ என்ற பெயர்ச்சொல் வகுப்பைச் சேர்ந்த இலக்கண வேறுபாடுகள் (Grammatical variations). அதுபோல ‘வர, வந்து, வரும், வந்தான்’ என்பவை ‘வா’ என்ற வினைச்சொல் வகுப்பையும், ‘வந்தவன், வருகின்றவன், வந்தோன்’ போன்ற வினையாலணையும் பெயர்கள் ‘வா’ என்ற சொல் குடும்பத்தையும் சார்ந்தவை. ஆனால் ‘வருகை, வரவு’ போன்ற தொழிற்பெயர்கள் வெவ்வேறு சொற்களாகவே கொள்ளப்பெறும்.
+          </div>
+
+          <h3>பதினொரு சொற்பிரிப்பு நெறிகள்</h3>
+
+          <div class="rule-card">
+            <h4>நெறி 1 – புணர்ச்சி விதிகளைக் களைதல்</h4>
+            <p>தமிழ் இலக்கண விதிகளின்படி சொற்சேர்க்கையின் போது நிகழும் மாற்றங்கள் இலக்கணம் சார்ந்தவை. எனவே, இவற்றை முற்றும் களைவது அவசியம்.</p>
+            <ul>
+              <li><em>குழலினி தியாழினி தென்பதம் மக்கண் மழலைச்சொற் கேளா தவர்</em> → <strong>குழல் இனிது யாழ் இனிது என்ப தம் மக்கள் மழலை சொல் கேளாதவர்</strong></li>
+              <li>ஒற்று மிகுகின்ற இடங்களில் அவை நீக்கப்பெறுகின்றன: <strong>மழலைச் சொல் → மழலை சொல்</strong></li>
+              <li>இயல்பான புணர்ச்சி மாற்றங்கள் களையப்படுகின்றன: <strong>பொற்சிலம்பு → பொன் சிலம்பு</strong> | <strong>கட்புலன் → கண் புலன்</strong> | <strong>பெருஞ்சிறப்பு → பெரும் சிறப்பு</strong></li>
+            </ul>
+          </div>
+
+          <div class="rule-card">
+            <h4>நெறி 2 – வேற்றுமை உருபுகள்</h4>
+            <p>வேற்றுமை உருபுகள் பெயர்ச்சொல்லின் பயன்பாட்டை விளக்கிநிற்பன. எனவே எந்தவொரு வேற்றுமை உருபும் பெயர்ச்சொல்லிலிருந்து பிரிக்கப்படவில்லை. எனினும் ‘கண்’ என்ற ஏழன் உருபு ‘அதன்கண்’ என்பது போன்று வருமிடங்களில் <strong>அதன்-கண்</strong> என்று எடுத்துக்கொள்ளப்படுகிறது.</p>
+          </div>
+
+          <div class="rule-card">
+            <h4>நெறி 3 – கூட்டுச்சொற்கள் (Compound Words)</h4>
+            <ul>
+              <li><strong>அ. நேர்ப்பொருள் கூட்டுச்சொற்கள்:</strong> தலைநாள், வழிநாள், முன்நாள், நாள்மலர், நாள்மீன், கோள்மீன், பல்லியம், இன்னியம், முருகியம் (பல்லியம், இன்னியம், முருகியம் ஆகியவை பிரிக்கப்பட்டே எடுக்கப்பட்டுள்ளன).</li>
+              <li><strong>ஆ. விரிவுப்பொருள் கூட்டுச்சொற்கள்:</strong> ஆகுபெயர்கள், அன்மொழித்தொகைகள் (நன்னுதல், ஒண்ணுதல், ஆயிழை, ஆர்பதம்) சூழலுக்கேற்ப ஒரே சொல்லாகக் கொள்ளப்படும்.</li>
+              <li><strong>இ. சிறப்புப்பொருள் கூட்டுச்சொற்கள்:</strong> விழுப்புண், முந்நீர், வெண்கொற்றக்குடை, குடைநிழல், வெய்துயிர்த்து (பெருமூச்சு), சுடுமண் (செங்கல்) ஆகியவை ஒரே சொல்லாக எடுத்துக்கொள்ளப்படும்.</li>
+              <li><strong>ஈ. மாறுபொருள் கூட்டுச்சொற்கள்:</strong> பெரும்பிறிது, கண்படை, கடுங்கண், வன்கண், பருவரல், செவ்வழி ஆகியவை ஒரே சொல்லாகக் கொள்ளப்படும்.</li>
+              <li><strong>உ. கலைச்சொல்லாகும் கூட்டுச்சொற்கள்:</strong> மெய்ப்பை, தொடுதோல், சிறுகுடி, சிறுபறை, தண்பணை, பசிப்பிணிமருத்துவன், இறுவரை (cliff), நாள்செய்த ஆகியவை ஒரே சொல்லாகக் கொள்ளப்படும்.</li>
+              <li><strong>ஊ. உருமாறிய கூட்டுச்சொற்கள்:</strong> சீறடி, சீறிதழ், சீறியாழ், சேவடி, பச்சூன், பாசடை, பாசிலை, பேரியாறு, பேரியாழ் ஆகியவை சிறப்பு வடிவங்களாகப் பிரிக்கப்படாமல் எடுத்துக்கொள்ளப்பட்டுள்ளன.</li>
+            </ul>
+          </div>
+
+          <div class="rule-card">
+            <h4>நெறி 4 – துணைவினைகள் (Auxiliary Verbs)</h4>
+            <ul>
+              <li><strong>(அ) வினையாக்கிகள் & ‘உறு’:</strong> நசை_உறு, செவி_உறு, விதுப்பு_உறு எனப் பகுக்கப்படும். ‘உறு’ உரிச்சொல்லாகவும் (உறு துயர்), தனிவினையாகவும் (ஏ உறு மஞ்ஞை), துணைவினையாகவும் (இன்புறு, கண்ணுறு, காமுறு, துன்புறு) வரும் இடங்களுக்கேற்பப் பிரிக்கப்படும்.</li>
+              <li><strong>(ஆ) ‘வர’, ‘வரு’, ‘வரும்’ வகை:</strong> அஞ்சுவரு, துயல்வரு, காண்வர, மேவர, வெருவர, அமைவர ஆகியவை ஒரே சொல்லாகக் கொள்ளப்பட்டுள்ளன.</li>
+              <li><strong>(இ) ‘தர’, ‘தரு’, ‘தரும்’ வகை:</strong> திரிதரு, இழிதரு, விழைதரு, இவர்தரு, உழிதரு ஆகியவையும் துணைவினை வகைகளாகக் கொள்ளப்பட்டுள்ளன.</li>
+            </ul>
+          </div>
+
+          <div class="rule-card">
+            <h4>நெறி 5 – ‘அன்ன’ என்ற உவம உருபு</h4>
+            <p>பெயர்ச்சொல்லோடு வரும்போது <em>குளப்பு வழி அன்ன</em> எனப் பிரிக்கப்படும். வினையெச்சத் தொடர்களில் மொழியியலார் நெறிப்படி <strong>கிளர்ந்து அன்ன, குயின்று அன்ன, புக்கு அன்ன, தோன்றி அன்ன</strong> எனப் பிரிக்கப்பட்டுள்ளன.</p>
+          </div>
+
+          <div class="rule-card">
+            <h4>நெறி 6 – ‘தொறு/தொறும், தோறு/தோறும்’ என்ற கட்டுருபன்</h4>
+            <p>வினைச்சொல்லோடும் பெயர்ச்சொல்லோடும் வரும்போது கட்டுருபனாகக் கொள்ளப்பட்டு <strong>எறி_தொறும், நுழை_தொறும், வைகல்_தொறும், நாள்_தொறும்</strong> என அடிக்கோடிட்டு இணைக்கப்பட்டுள்ளன.</p>
+          </div>
+
+          <div class="rule-card">
+            <h4>நெறி 7 – அசைச்சொற்கள்</h4>
+            <p>மன், மதி, கொல், மின், தில்ல, மாள, அத்தை போன்ற அசைச்சொற்கள் முன்னர் வரும் சொற்களோடு அடிக்கோட்டுடன் சேர்த்துக் கொள்ளப்படும்: <strong>விடுநள்_மன்_கொல்லோ, நன்று_மன்_தில்ல, ஒழுகு_மதி, உண்_மின்</strong>.</p>
+          </div>
+
+          <div class="rule-card">
+            <h4>நெறி 8 – ‘என்’, ‘என’ என்னும் சொற்கள்</h4>
+            <p>விரைவுக்குறிப்பு, ஒலிக்குறிப்புச் சொற்களோடு (<em>இழுமென, கதுமென, கல்லென், நள்ளென், ஒய்யென</em>) பிரிக்கப்படாமலும், தனிச்சொல் அல்லது உவம உருபாக வரும்போது (<em>இது என, பெரிது என்று, அணங்கு என</em>) பிரிக்கப்பட்டும் உள்ளன.</p>
+          </div>
+
+          <div class="rule-card">
+            <h4>நெறி 9 – ‘உழி’ என்னும் சொல்</h4>
+            <p>ஒட்டுச்சொல்லாக வினை அடையாகவோ அல்லது ஏழன் உருபாகவோ வருமிடங்களில் அடிக்கோடிட்டுச் (<strong>செல்வு_உழி, கேட்பு_உழி</strong>) சேர்க்கப்பட்டுள்ளது.</p>
+          </div>
+
+          <div class="rule-card">
+            <h4>நெறி 10 – அடுக்குத்தொடர் அல்லது சொல் இரட்டிப்பு (Repetitions)</h4>
+            <p>அடுத்தடுத்து இரண்டு முறை வந்து பொருள் மாற்றம் தரும் சொற்கள் ஒரே சொல்லாகக் கொள்ளப்படும்: <strong>ஊரூர், வைகல்வைகல், வயின்வயின், வழிவழி, கொளக்கொள, தரத்தர, மென்மெல, புதல்புதல், துறைதுறைதோறும், முயங்குதொறும்முயங்குதொறும்</strong>.</p>
+          </div>
+
+          <div class="rule-card">
+            <h4>நெறி 11 – ‘ஆங்கு’ எனும் சொல்</h4>
+            <p>தனி வினையடையாகவும் உவம உருபாகவும் (<em>கண்டு ஆங்கு, படர்ந்து ஆங்கு</em>) பிரிக்கப்பட்டும், பெயரெச்ச விகுதியாக ‘அவ்வாறு/அப்படி’ என்ற பொருளில் வரும்போது (<em>வேண்டியாங்கு, பெட்டாங்கு, வேட்டாங்கு</em>) பிரிக்கப்படாமலும் கொள்ளப்பட்டுள்ளன.</p>
+          </div>
+
+          <h3>சொற்குறியீட்டு முறை</h3>
+          <div class="info-callout">
+            <p><strong>1. கூட்டுச்சொற்கள்:</strong> உறுப்புச் சொற்கள் கீழ்க்கோட்டால் (<code>_</code>) இணைக்கப்பட்டுள்ளன. எ.டு: <code>மயிர்_குறை_கருவி</code>, <code>சில்_பத_உணவு</code>, <code>அறு_கால்_பறவை</code>.</p>
+            <p style="margin-top:0.45rem;"><strong>2. கட்டுருபன் கொண்ட சொற்கள்:</strong> பின்னொட்டுக் கட்டுருபன்கள் சிறுகோட்டால் (<code>-</code>) இணைக்கப்பட்டுள்ளன. எ.டு: <code>நாள்-தொறும்</code>, <code>கேள்-மதி</code>, <code>விடுநள்-மன்-கொல்லோ</code>, <code>ஆற்றலர்-மன்னே</code>.</p>
+          </div>
+
+          <h3>பார்வை நூல்கள்</h3>
+          <ul class="bib-list">
+            <li><strong>சங்க இலக்கியச் சொல்லடைவு</strong> – முனைவர் பெ. மாதையன், தமிழ்ப் பல்கலைக்கழகம், தஞ்சாவூர் – 2007.</li>
+            <li><strong>A Word Index for Cankam Literature</strong> – Thomas Lehmann and Thomas Malten – Institute of Asian Studies, Chennai, Second Edition 2007 (முன்னுரை – முனைவர் முத்துச்சண்முகன்).</li>
+            <li><strong>சங்க இலக்கியங்கள் (பன்னிரண்டு பாகங்கள்)</strong> – பதிப்பு: ஆசிரியர் குழு – மர்ரே எஸ். ராஜம் பதிப்பு – வெளியிட்டோர்: நியூ செஞ்சுரி புக் ஹவுஸ் பிரைவேட் லிமிடெட், சென்னை, இரண்டாம் பதிப்பு – 1981.</li>
+          </ul>
+        </article>
+
+        <aside class="article-sidebar-card">
+          <h4>விரைவுத் தாவல்</h4>
+          <ul class="sidebar-notes">
+            <li>நெறி 1: புணர்ச்சி விதிகளைக் களைதல்</li>
+            <li>நெறி 2: வேற்றுமை உருபுகள்</li>
+            <li>நெறி 3: கூட்டுச்சொற்கள் (6 வகைகள்)</li>
+            <li>நெறி 4: துணைவினைகள் (உறு, வரு, தரு)</li>
+            <li>நெறி 5: ‘அன்ன’ உவம உருபு</li>
+            <li>நெறி 6: ‘தொறும் / தோறும்’ கட்டுருபன்</li>
+            <li>நெறி 7: அசைச்சொற்கள்</li>
+            <li>நெறி 8: ‘என் / என’ சொற்கள்</li>
+            <li>நெறி 9: ‘உழி’ என்னும் சொல்</li>
+            <li>நெறி 10: அடுக்குத்தொடர் / இரட்டிப்பு</li>
+            <li>நெறி 11: ‘ஆங்கு’ எனும் சொல்</li>
+          </ul>
+          <button class="pill-btn primary-pill" style="width:100%; margin-top:0.8rem;" onclick="switchViewTab('glossary')">
+            அருஞ்சொற்களஞ்சியம் காண்க →
+          </button>
+        </aside>
       </div>
     </section>
   </div>
 
-  <!-- கீழடி (Footer - உருவாக்குநர் விவரம்) -->
-  <footer class="site-footer">
+  <!-- 5. கீழடி (Footer - உருவாக்குநர் விவரம்) -->
+  <footer class="site-footer" id="author-footer">
     <img src="Bharathiar & Sathiyaraj thangasamy photos/Sathiyaraj_500kb.jpg.jpg" alt="முனைவர் சத்தியராசு தங்கச்சாமி" class="round-avatar" width="84" height="84" />
     <div class="footer-info">
       <div style="font-size:0.78rem; color:#fcd34d; font-weight:600;">தள உருவாக்கம் & வடிவமைப்பு</div>
@@ -167,11 +438,12 @@
     </div>
   </div>
 
-  <!-- தனித்தனி JavaScript கூறுகள் (Modular JS Scripts) -->
+  <!-- தனித்தனி JavaScript கூறுகள் -->
   <script src="js/state.js"></script>
   <script src="js/reader.js"></script>
   <script src="js/speech.js"></script>
   <script src="js/linguistics.js"></script>
+  <script src="js/glossary.js"></script>
   <script src="js/ai-engine.js"></script>
   <script src="js/app.js"></script>
 </body>

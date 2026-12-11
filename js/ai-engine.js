@@ -1,6 +1,12 @@
 // ==========================================
 // 5. ஏஐ ஆய்வு & இலவச உள்ளூர் ஆய்வுப் பொறி (ai-engine.js)
 // ==========================================
+const GEMINI_FALLBACK_MODELS = [
+  'gemini-2.5-flash',
+  'gemini-2.0-flash',
+  'gemini-1.5-flash'
+];
+
 async function sendMessage(speakResponseAutomatically = false) {
   const input = document.getElementById('userQuery');
   const query = input.value.trim();
@@ -8,22 +14,30 @@ async function sendMessage(speakResponseAutomatically = false) {
   input.value = '';
   appendUserMessage(query);
 
-  const shouldSpeakOut = speakResponseAutomatically || handsFreeVoiceMode;
+  const shouldSpeakOut = speakResponseAutomatically || (typeof handsFreeVoiceMode !== 'undefined' && handsFreeVoiceMode);
 
   const provider = sessionStorage.getItem('bharathi_ai_provider') || 'gemini-auto';
   const apiKey = sessionStorage.getItem('bharathi_ai_key');
 
-  const activeText = currentSections[currentSectionIndex] || '';
+  const contentEl = document.getElementById('storyContent');
+  const activeText = (typeof currentSections !== 'undefined' && currentSections[currentSectionIndex])
+    ? currentSections[currentSectionIndex]
+    : (contentEl ? contentEl.innerText : '');
   const activeTitle = document.getElementById('storyTitle').textContent;
 
-  const relatedDocs = retrieveRelevantDocsFromCorpus(query, 3);
+  const relatedDocs = typeof retrieveRelevantPassages === 'function'
+    ? retrieveRelevantPassages(query)
+    : [];
+
   let multiDocContext = '';
   relatedDocs.forEach((doc, idx) => {
     multiDocContext += `\n--- தொடர்புடைய படைப்பு ${idx + 1}: ${doc.title} ---\n${doc.content.slice(0, 3200)}\n`;
   });
 
   if (!apiKey) {
-    const localReply = generateLocalLiteraryAnalysis(query, activeTitle, activeText, relatedDocs);
+    const localReply = typeof generateZeroKeyLocalResponse === 'function'
+      ? generateZeroKeyLocalResponse(query, activeTitle, activeText, relatedDocs, selectedGenre)
+      : 'உள்ளூர் ஆய்வுப் பொறி தயாராக உள்ளது.';
     const bodyEl = appendGeminiStudyCard(
       localReply,
       `🛡️ API Key இல்லாமல் இயங்கும் 100% உள்ளூர் மூலத் தரவுப் பொறி (ஆதாரம்: "${activeTitle}")`,
@@ -65,7 +79,9 @@ ${multiDocContext}`;
       startChunkedSpeech(cleanText, cardBtn, handsFreeVoiceMode);
     }
   } catch (err) {
-    const fallbackReply = generateLocalLiteraryAnalysis(query, activeTitle, activeText, relatedDocs);
+    const fallbackReply = typeof generateZeroKeyLocalResponse === 'function'
+      ? generateZeroKeyLocalResponse(query, activeTitle, activeText, relatedDocs, selectedGenre)
+      : err.message;
     bodyEl.textContent = `⚠️ வெளிப்புற API இணைப்பு வரம்பு காரணமாக உள்ளூர் ஆய்வுப் பொறி வழியே பதில் வழங்கப்படுகிறது:\n\n${fallbackReply}`;
     if (shouldSpeakOut) {
       const cardBtn = bodyEl.parentElement.querySelector('.card-speak-btn');

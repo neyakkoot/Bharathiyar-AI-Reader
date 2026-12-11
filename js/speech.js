@@ -1,5 +1,5 @@
 // ==========================================
-// 3. தமிழ் ஒலி வாசிப்பு (TTS), ஆண்/பெண் குரல் பிரிப்பு & பார்வைத்திறன் அற்றோருக்கான குரல்வழி உரையாடல் (speech.js)
+// 3. தமிழ் ஒலி வாசிப்பு (TTS) & குரல்வழி உரையாடல் - செல்பேசி & கணினி பதிப்பு (speech.js)
 // ==========================================
 let isSpeaking = false;
 let speechChunks = [];
@@ -8,42 +8,60 @@ let activeCardSpeakBtn = null;
 let recognition = null;
 let isListening = false;
 let handsFreeVoiceMode = false;
+let cachedVoices = [];
+
+function refreshVoicesList() {
+  if ('speechSynthesis' in window) {
+    cachedVoices = window.speechSynthesis.getVoices() || [];
+  }
+  return cachedVoices;
+}
+
+if ('speechSynthesis' in window) {
+  refreshVoicesList();
+  window.speechSynthesis.onvoiceschanged = refreshVoicesList;
+}
 
 function getTamilVoices() {
-  const voices = window.speechSynthesis.getVoices();
+  const voices = refreshVoicesList();
   return voices.filter(v =>
     (v.lang && v.lang.toLowerCase().includes('ta')) ||
-    (v.name && v.name.toLowerCase().includes('tamil'))
+    (v.name && (v.name.toLowerCase().includes('tamil') || v.name.includes('தமிழ்')))
   );
 }
 
 function classifyTamilVoice(gender) {
   const taVoices = getTamilVoices();
-  if (taVoices.length === 0) return { voice: null, pitch: gender === 'female' ? 1.28 : 0.82, rate: gender === 'female' ? 1.0 : 0.94 };
+  const allVoices = refreshVoicesList();
 
-  const femaleKeywords = ['female', 'woman', 'girl', 'pallavi', 'shruti', 'lekha', 'heera', 'kalpana', 'vani', 'geetha', 'priya', 'ananya', 'neerja', 'swara', 'google தமிழ்', 'microsoft pallavi'];
-  const maleKeywords = ['male', 'man', 'boy', 'valluvar', 'ravi', 'hemant', 'prabhat', 'karthik', 'surya', 'kumar', 'madhur', 'microsoft valluvar'];
+  if (taVoices.length === 0) {
+    // செல்பேசியில் பிரத்யேகத் தமிழ்க் குரல் இல்லையெனில் இந்திய ஆங்கிலம்/இயல்புநிலைக் குரலைப் பயன்படுத்துதல்
+    const fallbackVoice = allVoices.find(v => v.lang && v.lang.toLowerCase().includes('in')) || allVoices[0] || null;
+    return {
+      voice: fallbackVoice,
+      lang: fallbackVoice ? fallbackVoice.lang : 'ta-IN',
+      pitch: gender === 'female' ? 1.2 : 0.85,
+      rate: 0.95
+    };
+  }
+
+  const femaleKeywords = ['female', 'woman', 'girl', 'pallavi', 'shruti', 'lekha', 'heera', 'kalpana', 'vani', 'geetha', 'priya', 'ananya', 'neerja', 'swara', 'tamil', 'தமிழ்'];
+  const maleKeywords = ['male', 'man', 'boy', 'valluvar', 'ravi', 'hemant', 'prabhat', 'karthik', 'surya', 'kumar', 'madhur'];
 
   if (gender === 'female') {
     const exactFemale = taVoices.find(v => {
       const n = v.name.toLowerCase();
       return femaleKeywords.some(k => n.includes(k)) && !maleKeywords.some(m => n.includes(m));
     });
-    if (exactFemale) return { voice: exactFemale, pitch: 1.06, rate: 0.98 };
-
-    const nonMale = taVoices.find(v => !maleKeywords.some(m => v.name.toLowerCase().includes(m)));
-    if (nonMale) return { voice: nonMale, pitch: 1.15, rate: 1.0 };
-
-    return { voice: taVoices[0], pitch: 1.38, rate: 1.03 };
+    const chosen = exactFemale || taVoices[0];
+    return { voice: chosen, lang: chosen.lang || 'ta-IN', pitch: 1.08, rate: 0.98 };
   } else {
     const exactMale = taVoices.find(v => {
       const n = v.name.toLowerCase();
       return maleKeywords.some(k => n.includes(k)) && !femaleKeywords.some(f => n.includes(f));
     });
-    if (exactMale) return { voice: exactMale, pitch: 0.96, rate: 0.94 };
-
-    const anyTa = taVoices[taVoices.length - 1] || taVoices[0];
-    return { voice: anyTa, pitch: 0.72, rate: 0.92 };
+    const chosen = exactMale || taVoices[taVoices.length - 1] || taVoices[0];
+    return { voice: chosen, lang: chosen.lang || 'ta-IN', pitch: 0.78, rate: 0.94 };
   }
 }
 
@@ -53,8 +71,19 @@ function getSelectedTamilVoiceConfig() {
   return classifyTamilVoice(gender);
 }
 
+function unlockMobileSpeechEngine() {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    // செல்பேசி உலாவிகளில் ஒலிப் பூட்டைத் திறக்கச் சிறிய வெற்று ஒலி
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+  } catch (e) {}
+}
+
 function onVoiceGenderChange() {
-  const gender = document.getElementById('voiceGender').value;
+  const genderEl = document.getElementById('voiceGender');
+  const gender = genderEl ? genderEl.value : 'female';
   if (isSpeaking) {
     const wasCard = Boolean(activeCardSpeakBtn);
     const prevBtn = activeCardSpeakBtn;
@@ -71,24 +100,41 @@ function onVoiceGenderChange() {
 }
 
 function speakSystemFeedback(text, autoListenAfter = false, onDoneCallback = null) {
-  if (!('speechSynthesis' in window)) return;
+  if (!('speechSynthesis' in window)) {
+    if (autoListenAfter && handsFreeVoiceMode) startVoiceRecognition(true);
+    return;
+  }
+  unlockMobileSpeechEngine();
   window.speechSynthesis.cancel();
+
   const cfg = getSelectedTamilVoiceConfig();
   const utt = new SpeechSynthesisUtterance(text);
-  utt.lang = 'ta-IN';
+  utt.lang = cfg.lang || 'ta-IN';
   if (cfg.voice) utt.voice = cfg.voice;
   utt.pitch = cfg.pitch;
   utt.rate = cfg.rate;
 
-  utt.onend = () => {
+  let finished = false;
+  const finishHandler = () => {
+    if (finished) return;
+    finished = true;
     if (onDoneCallback) onDoneCallback();
     if (autoListenAfter && handsFreeVoiceMode) {
-      setTimeout(() => startVoiceRecognition(true), 350);
+      setTimeout(() => startVoiceRecognition(true), 300);
     }
   };
-  utt.onerror = () => {
-    if (onDoneCallback) onDoneCallback();
-  };
+
+  utt.onend = finishHandler;
+  utt.onerror = finishHandler;
+
+  // சில செல்பேசிகளில் onend நிகழ்வு வராமல் போனால் பாதுகாப்பு நேரக்கட்டுப்பாடு
+  const fallbackMs = Math.min(12000, Math.max(2500, text.length * 85));
+  setTimeout(() => {
+    if (!finished && !window.speechSynthesis.speaking) {
+      finishHandler();
+    }
+  }, fallbackMs);
+
   window.speechSynthesis.speak(utt);
 }
 
@@ -101,9 +147,16 @@ function toggleSpeak() {
     stopSpeaking();
     return;
   }
-  const text = currentSections[currentSectionIndex] || '';
-  if (!text) return;
-  startChunkedSpeech(text, null);
+  const contentEl = document.getElementById('storyContent');
+  const text = (typeof currentSections !== 'undefined' && currentSections[currentSectionIndex])
+    ? currentSections[currentSectionIndex]
+    : (contentEl ? contentEl.innerText : '');
+
+  if (!text || text.includes('ஏற்றப்படுகிறது')) {
+    alert('வாசிப்பதற்கு முதலில் ஒரு படைப்பைத் தேர்ந்தெடுக்கவும்.');
+    return;
+  }
+  startChunkedSpeech(text, null, false);
 }
 
 function toggleCardSpeak(text, btnEl) {
@@ -113,17 +166,19 @@ function toggleCardSpeak(text, btnEl) {
     return;
   }
   stopSpeaking();
-  const cleanText = text.replace(/[*#_`]/g, '');
-  startChunkedSpeech(cleanText, btnEl);
+  const cleanText = String(text || '').replace(/[*#_`]/g, '');
+  startChunkedSpeech(cleanText, btnEl, false);
 }
 
 function startChunkedSpeech(text, cardBtn = null, autoResumeHandsFree = false) {
+  unlockMobileSpeechEngine();
   window.speechSynthesis.cancel();
-  const rawSentences = text.split(/(?<=[.!?।\n])\s+/);
+
+  const rawSentences = String(text).split(/(?<=[.!?।\n])\s+/);
   speechChunks = [];
   let buffer = '';
   for (const s of rawSentences) {
-    if ((buffer + ' ' + s).length > 180) {
+    if ((buffer + ' ' + s).length > 150) {
       if (buffer.trim()) speechChunks.push(buffer.trim());
       buffer = s;
     } else {
@@ -131,6 +186,7 @@ function startChunkedSpeech(text, cardBtn = null, autoResumeHandsFree = false) {
     }
   }
   if (buffer.trim()) speechChunks.push(buffer.trim());
+  if (speechChunks.length === 0) return;
 
   currentChunkIndex = 0;
   isSpeaking = true;
@@ -153,15 +209,14 @@ function speakNextChunk(autoResumeHandsFree = false) {
     const shouldResume = autoResumeHandsFree || handsFreeVoiceMode;
     stopSpeaking();
     if (shouldResume && handsFreeVoiceMode) {
-      setTimeout(() => {
-        startVoiceRecognition(true);
-      }, 450);
+      setTimeout(() => startVoiceRecognition(true), 350);
     }
     return;
   }
+
   const cfg = getSelectedTamilVoiceConfig();
   const utterance = new SpeechSynthesisUtterance(speechChunks[currentChunkIndex]);
-  utterance.lang = 'ta-IN';
+  utterance.lang = cfg.lang || 'ta-IN';
   if (cfg.voice) utterance.voice = cfg.voice;
   utterance.pitch = cfg.pitch;
   utterance.rate = cfg.rate;
@@ -170,12 +225,22 @@ function speakNextChunk(autoResumeHandsFree = false) {
     currentChunkIndex++;
     speakNextChunk(autoResumeHandsFree);
   };
-  utterance.onerror = () => stopSpeaking();
+  utterance.onerror = () => {
+    currentChunkIndex++;
+    if (currentChunkIndex < speechChunks.length) {
+      speakNextChunk(autoResumeHandsFree);
+    } else {
+      stopSpeaking();
+    }
+  };
+
   window.speechSynthesis.speak(utterance);
 }
 
 function stopSpeaking() {
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
   isSpeaking = false;
   if (activeCardSpeakBtn) {
     activeCardSpeakBtn.textContent = '🔊';
@@ -189,8 +254,15 @@ function stopSpeaking() {
 }
 
 function updateVoiceBanner(message, isError = false) {
-  const statusBanner = document.getElementById('voiceAssistantStatus');
-  if (!statusBanner) return;
+  let statusBanner = document.getElementById('voiceAssistantStatus');
+  if (!statusBanner) {
+    // HTML-இல் இல்லாவிட்டாலும் தானாகவே அறிவிப்புப் பட்டையை உருவாக்குதல்
+    const readerPanel = document.querySelector('.reader-panel') || document.body;
+    statusBanner = document.createElement('div');
+    statusBanner.id = 'voiceAssistantStatus';
+    statusBanner.style.cssText = 'padding:10px 14px; margin:8px 0; border-radius:8px; border:1px solid #10b981; font-size:0.95rem; font-weight:600; display:flex; align-items:center;';
+    readerPanel.prepend(statusBanner);
+  }
   statusBanner.style.display = 'flex';
   statusBanner.style.background = isError ? '#fef2f2' : '#ecfdf5';
   statusBanner.style.borderColor = isError ? '#f87171' : '#10b981';
@@ -212,13 +284,10 @@ function toggleAccessibleVoiceMode() {
   }
 
   if (handsFreeVoiceMode) {
-    switchViewTab('reader');
-    updateVoiceBanner('🎙️ குரல்வழி உரையாடல் தொடங்கப்பட்டுள்ளது. அறிவிப்பு முடிந்ததும் பேசுங்கள்...');
-    const currentTitle = document.getElementById('storyTitle')?.textContent || 'பாரதியார் படைப்பு';
-    speakSystemFeedback(
-      `வணக்கம். குரல்வழி உரையாடல் தொடங்கப்பட்டுள்ளது. இப்போது திரையில் உள்ள படைப்பு: ${currentTitle}. உங்கள் கேள்வியைச் சொல்லுங்கள்.`,
-      true
-    );
+    if (typeof switchViewTab === 'function') switchViewTab('reader');
+    updateVoiceBanner('🎙️ குரல்வழி உரையாடல் தொடங்கப்பட்டுள்ளது. இப்போது தமிழில் பேசுங்கள்...');
+    // செல்பேசியில் உடனடியாக ஒலிவாங்கியைத் தொடங்குவது பாதுகாப்பானது
+    startVoiceRecognition(true);
   } else {
     stopVoiceRecognition();
     stopSpeaking();
@@ -235,29 +304,11 @@ function toggleVoiceInput() {
   }
 }
 
-async function ensureMicrophoneAccess() {
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return true;
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    stream.getTracks().forEach(track => track.stop());
-    return true;
-  } catch (err) {
-    let reason = 'ஒலிவாங்கி (Microphone) அனுமதி மறுக்கப்பட்டுள்ளது அல்லது Google Meet போன்ற வேறொரு செயலி ஒலிவாங்கியைப் பயன்படுத்துகிறது.';
-    if (err.name === 'NotFoundError') {
-      reason = 'கணினியில் ஒலிவாங்கி (Microphone) இணைக்கப்படவில்லை.';
-    } else if (err.name === 'NotReadableError' || err.name === 'AbortError') {
-      reason = 'Google Meet அல்லது வேறொரு செயலி ஒலிவாங்கியைப் பயன்படுத்துவதால் இங்கு இயக்க முடியவில்லை.';
-    }
-    updateVoiceBanner('⚠️ ' + reason, true);
-    speakSystemFeedback(reason, false);
-    return false;
-  }
-}
-
-async function startVoiceRecognition(autoSubmitAfterSpeech = false) {
+// செல்பேசி மற்றும் கணினி இரண்டிலும் உடனடியாக இயங்கும் நேரடி SpeechRecognition (getUserMedia தடையின்றி)
+function startVoiceRecognition(autoSubmitAfterSpeech = false) {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRecognition) {
-    const msg = 'உங்கள் உலாவியில் குரல் தட்டச்சு (Speech Recognition) வசதி இல்லை. Google Chrome அல்லது Microsoft Edge பயன்படுத்தவும்.';
+    const msg = 'இந்த உலாவியில் குரல் உணரி (Speech Recognition) ஆதரவு இல்லை. Android-இல் Google Chrome உலாவியைப் பயன்படுத்தவும்.';
     updateVoiceBanner('⚠️ ' + msg, true);
     alert(msg);
     return;
@@ -265,17 +316,15 @@ async function startVoiceRecognition(autoSubmitAfterSpeech = false) {
 
   if (isSpeaking) stopSpeaking();
 
-  const micReady = await ensureMicrophoneAccess();
-  if (!micReady) return;
-
-  // ஒவ்வொரு முறையும் புதிய SpeechRecognition நிகழ்வை உருவாக்குவது Chrome முடக்கத்தைத் தவிர்க்கும்
   if (recognition) {
     try { recognition.abort(); } catch (e) {}
   }
+
   recognition = new SpeechRecognition();
   recognition.lang = 'ta-IN';
   recognition.interimResults = true;
   recognition.continuous = false;
+  recognition.maxAlternatives = 1;
 
   let finalTranscript = '';
 
@@ -284,13 +333,12 @@ async function startVoiceRecognition(autoSubmitAfterSpeech = false) {
     const micBtn = document.getElementById('micBtn');
     if (micBtn) {
       micBtn.classList.add('listening');
-      micBtn.title = 'பேசுங்கள்... கேட்கப்படுகிறது';
+      micBtn.style.background = '#fee2e2';
+      micBtn.style.borderColor = '#ef4444';
     }
     const queryBox = document.getElementById('userQuery');
     if (queryBox) queryBox.placeholder = '🎙️ கேட்கப்படுகிறது... தமிழில் பேசுங்கள்...';
-    if (handsFreeVoiceMode) {
-      updateVoiceBanner('🎙️ ஒலிவாங்கி கேட்கிறது... இப்போது உங்கள் வினாவைத் தமிழில் பேசுங்கள்.');
-    }
+    updateVoiceBanner('🎙️ ஒலிவாங்கி கேட்கிறது... இப்போது தமிழில் பேசுங்கள்.');
   };
 
   recognition.onresult = (event) => {
@@ -310,12 +358,21 @@ async function startVoiceRecognition(autoSubmitAfterSpeech = false) {
   recognition.onerror = (e) => {
     isListening = false;
     const micBtn = document.getElementById('micBtn');
-    if (micBtn) micBtn.classList.remove('listening');
+    if (micBtn) {
+      micBtn.classList.remove('listening');
+      micBtn.style.background = '';
+      micBtn.style.borderColor = '';
+    }
 
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') {
-      const errMsg = 'ஒலிவாங்கி அணுக முடியவில்லை. உலாவியில் Microphone அனுமதியை வழங்கவும் அல்லது Google Meet அழைப்பை Mute செய்யவும்.';
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+      const errMsg = 'ஒலிவாங்கி (Microphone) அனுமதி மறுக்கப்பட்டுள்ளது. உலாவி அமைப்புகளில் Microphone -> Allow என மாற்றவும்.';
       updateVoiceBanner('⚠️ ' + errMsg, true);
-      speakSystemFeedback(errMsg, false);
+      return;
+    }
+
+    if (e.error === 'audio-capture') {
+      const errMsg = 'ஒலிவாங்கி வேறொரு செயலியால் (அழைப்பு / Meet) பயன்படுத்தப்படுகிறது.';
+      updateVoiceBanner('⚠️ ' + errMsg, true);
       return;
     }
 
@@ -323,8 +380,11 @@ async function startVoiceRecognition(autoSubmitAfterSpeech = false) {
       updateVoiceBanner('🎙️ குரல் கேட்கவில்லை... மீண்டும் செவிமடுக்கிறது...');
       setTimeout(() => {
         if (handsFreeVoiceMode && !isSpeaking) startVoiceRecognition(true);
-      }, 600);
+      }, 500);
+      return;
     }
+
+    updateVoiceBanner('⚠️ குரல் பதிவுப் பிழை: ' + e.error, true);
   };
 
   recognition.onend = () => {
@@ -332,16 +392,20 @@ async function startVoiceRecognition(autoSubmitAfterSpeech = false) {
     const micBtn = document.getElementById('micBtn');
     if (micBtn) {
       micBtn.classList.remove('listening');
-      micBtn.title = 'குரல்வழிப் பேசித் தட்டச்சிடுக (Tamil Voice Typing)';
+      micBtn.style.background = '';
+      micBtn.style.borderColor = '';
     }
     const queryBox = document.getElementById('userQuery');
     if (queryBox) queryBox.placeholder = 'பாடல் வரி, சொல், தலைப்பு அல்லது வினாவை உள்ளிடுக...';
 
     const spokenText = (queryBox ? queryBox.value : '').trim();
-    if (spokenText && (autoSubmitAfterSpeech || handsFreeVoiceMode)) {
-      handleVoiceCommandOrQuestion(spokenText);
-    } else if (!spokenText && !handsFreeVoiceMode) {
-      updateVoiceBanner('ℹ️ குரல் பதிவு செய்யப்படவில்லை. மீண்டும் ஒலிவாங்கி பொத்தானை அழுத்திப் பேசவும்.', true);
+    if (spokenText) {
+      updateVoiceBanner('✅ பதிவு செய்யப்பட்டது: ' + spokenText, false);
+      if (autoSubmitAfterSpeech || handsFreeVoiceMode) {
+        handleVoiceCommandOrQuestion(spokenText);
+      }
+    } else if (!handsFreeVoiceMode) {
+      updateVoiceBanner('ℹ️ குரல் எதுவும் பதிவாகவில்லை. மீண்டும் 🎤 பொத்தானை அழுத்திப் பேசவும்.', true);
     }
   };
 
@@ -358,21 +422,27 @@ function stopVoiceRecognition() {
   }
   isListening = false;
   const micBtn = document.getElementById('micBtn');
-  if (micBtn) micBtn.classList.remove('listening');
+  if (micBtn) {
+    micBtn.classList.remove('listening');
+    micBtn.style.background = '';
+    micBtn.style.borderColor = '';
+  }
 }
 
 async function handleVoiceCommandOrQuestion(spokenText) {
   const q = spokenText.trim();
 
   if (/^(நிறுத்து|போதும்|மூடு|stop)$/i.test(q)) {
-    document.getElementById('userQuery').value = '';
+    const queryBox = document.getElementById('userQuery');
+    if (queryBox) queryBox.value = '';
     if (handsFreeVoiceMode) toggleAccessibleVoiceMode();
     else stopSpeaking();
     return;
   }
 
   if (q.includes('அடுத்த படைப்பு') || q.includes('அடுத்த கதை') || q.includes('அடுத்த பாடல்')) {
-    document.getElementById('userQuery').value = '';
+    const queryBox = document.getElementById('userQuery');
+    if (queryBox) queryBox.value = '';
     const idx = catalog.findIndex(c => c.id === currentStoryId);
     if (idx >= 0 && idx + 1 < catalog.length) {
       await selectStory(catalog[idx + 1], false);
@@ -385,34 +455,22 @@ async function handleVoiceCommandOrQuestion(spokenText) {
   }
 
   if (q.includes('கதையை வாசி') || q.includes('பாடலை வாசி') || q.includes('முழுவதும் வாசி') || q === 'வாசி') {
-    document.getElementById('userQuery').value = '';
-    const text = currentSections[currentSectionIndex] || '';
+    const queryBox = document.getElementById('userQuery');
+    if (queryBox) queryBox.value = '';
+    const text = (typeof currentSections !== 'undefined' && currentSections[currentSectionIndex]) ? currentSections[currentSectionIndex] : '';
     if (text) {
       startChunkedSpeech(text, null, true);
     }
     return;
   }
 
-  if (q.includes('பெண் குரல்') || q.includes('பெண்குரல்')) {
-    document.getElementById('userQuery').value = '';
-    const sel = document.getElementById('voiceGender');
-    if (sel) sel.value = 'female';
-    speakSystemFeedback('பெண் குரலுக்கு மாற்றப்பட்டுள்ளது. உங்கள் கேள்வியைக் கேளுங்கள்.', true);
-    return;
+  if (typeof sendMessage === 'function') {
+    await sendMessage(true);
   }
-  if (q.includes('ஆண் குரல்') || q.includes('ஆண்குரல்')) {
-    document.getElementById('userQuery').value = '';
-    const sel = document.getElementById('voiceGender');
-    if (sel) sel.value = 'male';
-    speakSystemFeedback('ஆண் குரலுக்கு மாற்றப்பட்டுள்ளது. உங்கள் கேள்வியைக் கேளுங்கள்.', true);
-    return;
-  }
-
-  await sendMessage(true);
 }
 
-if ('speechSynthesis' in window) {
-  window.speechSynthesis.onvoiceschanged = () => {
-    getTamilVoices();
-  };
-}
+// மாற்றுச் செயலிப் பெயர்கள் (Index.html-இல் வேறு பெயர்கள் இருந்தாலும் இயங்குவதற்காக)
+window.speakStory = toggleSpeak;
+window.readAloud = toggleSpeak;
+window.startVoiceAssistant = toggleAccessibleVoiceMode;
+window.startVoiceTyping = toggleVoiceInput;

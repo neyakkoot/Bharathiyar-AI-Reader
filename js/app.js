@@ -10,7 +10,7 @@ function switchViewTab(viewName) {
   if (targetView) targetView.classList.add('active');
   if (targetTab) targetTab.classList.add('active');
 
-  if (viewName === 'glossary') {
+  if (viewName === 'glossary' && typeof buildGlossaryFromCorpus === 'function') {
     buildGlossaryFromCorpus();
   }
 }
@@ -37,6 +37,7 @@ function setGenre(genre, btnEl) {
 
 function renderQuickPrompts() {
   const container = document.getElementById('quickPromptsContainer');
+  if (!container) return;
   container.innerHTML = '';
   (GENRE_PROMPTS[selectedGenre] || GENRE_PROMPTS['கவிதை']).forEach(item => {
     const btn = document.createElement('button');
@@ -177,37 +178,44 @@ function clearSettings() {
   closeSettings();
 }
 
+function drawStoryListDirectly(items) {
+  const ul = document.getElementById('storyList');
+  if (!ul) return;
+  ul.innerHTML = '';
+  items.forEach((item, idx) => {
+    const li = document.createElement('li');
+    li.className = 'story-item' + (idx === 0 ? ' active' : '');
+    const numStr = String(item.order || (idx + 1)).padStart(3, '0');
+    li.innerHTML = `<div class="story-item-top"><span class="story-num">${numStr}</span><span>${item.title}</span></div>`;
+    li.onclick = () => selectStory(item, false, '');
+    ul.appendChild(li);
+  });
+}
+
 async function initApp() {
+  // பழைய பழுதடைந்த cache-களை முற்றிலுமாக நீக்குதல்
+  try {
+    localStorage.removeItem('bharathi_catalog_cache_v1');
+    localStorage.removeItem('bharathi_corpus_cache_v2');
+  } catch (e) {}
+
   updateApiStatusBadge();
   renderQuickPrompts();
-  renderSyllableMatrix();
+  if (typeof renderSyllableMatrix === 'function') renderSyllableMatrix();
+
   appendGeminiStudyCard(
     'வணக்கம்! API Key இல்லாமலேயே இத்தளத்தின் உள்ளூர் தமிழ் இலக்கிய & யாப்பு ஆய்வுப் பொறி உடனடியாகப் பதிலளிக்கத் தயாராக உள்ளது.\n\nதிரையில் உள்ள படைப்பின் யாப்பு, சந்தம், எதுகை-மோனை, சொற்பொருள் அல்லது மூல வரிகளை இப்போதே கேட்டு அறியலாம்!',
     '🛡️ API Key இல்லாமலும் இயங்கும் 100% மூலத் தரவுப் பொறி',
     '✨ பாரதி இலக்கிய ஆய்வு'
   );
 
-  // உலாவி நினைவகத்தில் ஏற்கனவே சேமிக்கப்பட்ட படைப்புப் பட்டியல் இருந்தால் உடனடியாக ஏற்றுதல்
-  const cachedCatalogRaw = localStorage.getItem('bharathi_catalog_cache_v1');
-  if (cachedCatalogRaw) {
-    try {
-      const parsedCatalog = JSON.parse(cachedCatalogRaw);
-      if (Array.isArray(parsedCatalog) && parsedCatalog.length > 0) {
-        catalog = parsedCatalog;
-        document.getElementById('matchCount').textContent = `${catalog.length} படைப்புகள்`;
-        renderStoryList(catalog);
-        await selectStory(catalog[0], false);
-      }
-    } catch (e) {}
-  }
-
   try {
-    const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FOLDER}`;
+    const apiUrl = `https://api.github.com/repos/neyakkoot/Bharathiyar-AI-Reader/contents/data`;
     const res = await fetch(apiUrl);
-    if (!res.ok) throw new Error('GitHub கோப்புறையை அணுக முடியவில்லை');
+    if (!res.ok) throw new Error(`GitHub API பிழை (${res.status})`);
     
     const files = await res.json();
-    const freshCatalog = files
+    catalog = files
       .filter(f => /^\d{3}_.+\.json$/.test(f.name))
       .map(f => {
         const match = f.name.match(/^(\d{3})_(.+)\.json$/);
@@ -215,37 +223,35 @@ async function initApp() {
           id: `story-${match[1]}`,
           order: parseInt(match[1], 10),
           title: match[2].trim(),
-          file: `${DATA_FOLDER}/${f.name}`,
+          file: `data/${f.name}`,
           download_url: f.download_url
         };
       })
       .sort((a, b) => a.order - b.order);
 
-    const isFirstLoad = catalog.length === 0;
-    catalog = freshCatalog;
-    try {
-      localStorage.setItem('bharathi_catalog_cache_v1', JSON.stringify(catalog));
-    } catch (e) {}
-
     document.getElementById('matchCount').textContent = `${catalog.length} படைப்புகள்`;
-    renderStoryList(catalog);
+    document.getElementById('indexProgress').textContent = `${catalog.length} படைப்புகள் கிடைத்துள்ளன`;
 
-    if (isFirstLoad && catalog.length > 0) {
+    // உடனடியாகப் பட்டியலைத் திரையில் வரைதல்
+    drawStoryListDirectly(catalog);
+
+    // முதல் படைப்பை உடனடியாகத் திறத்தல்
+    if (catalog.length > 0) {
       await selectStory(catalog[0], false);
     }
 
   } catch (e) {
-    if (catalog.length === 0) {
-      document.getElementById('storyTitle').textContent = 'கோப்புகளை ஏற்ற முடியவில்லை';
-      document.getElementById('storyContent').textContent = 'பிழை: ' + e.message;
-      return;
-    }
+    document.getElementById('storyTitle').textContent = 'கோப்புகளை ஏற்ற முடியவில்லை';
+    document.getElementById('storyContent').textContent = 'பிழை: ' + e.message;
+    return;
   }
 
-  // பின்னணியில் விரைவாக அட்டவணைப்படுத்தி அருஞ்சொற்களஞ்சியத்தை உருவாக்குதல்
-  indexAllFilesInBackground().then(() => {
-    buildGlossaryFromCorpus();
-  });
+  // பின்னணியில் முழுத் தொகுப்பையும் அட்டவணைப்படுத்தி அருஞ்சொற்களஞ்சியத்தை உருவாக்குதல்
+  if (typeof indexAllFilesInBackground === 'function') {
+    indexAllFilesInBackground().then(() => {
+      if (typeof buildGlossaryFromCorpus === 'function') buildGlossaryFromCorpus();
+    });
+  }
 }
 
 initApp();

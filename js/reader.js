@@ -1,7 +1,17 @@
 // ==========================================
 // 2. படைப்புப் பட்டியல், தேடல் & வாசிப்பான் (reader.js)
 // ==========================================
-const CORPUS_CACHE_STORAGE_KEY = 'bharathi_corpus_cache_v2';
+const CORPUS_CACHE_STORAGE_KEY = 'bharathi_corpus_cache_v3';
+
+function safeEscapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[m]));
+}
 
 function loadCachedCorpusFromStorage() {
   try {
@@ -19,9 +29,7 @@ function loadCachedCorpusFromStorage() {
 function saveCorpusToStorage() {
   try {
     localStorage.setItem(CORPUS_CACHE_STORAGE_KEY, JSON.stringify(fullCorpusCache));
-  } catch (e) {
-    // உலாவி சேமிப்பு அளவு (5MB) நிரம்பினால் நினைவகத்தில் மட்டும் வைத்துக்கொள்ளும்
-  }
+  } catch (e) {}
 }
 
 async function indexAllFilesInBackground() {
@@ -29,15 +37,14 @@ async function indexAllFilesInBackground() {
 
   if (loadCachedCorpusFromStorage() && Object.keys(fullCorpusCache).length >= catalog.length) {
     isCorpusIndexed = true;
-    if (progressEl) progressEl.textContent = `✅ ${catalog.length} படைப்புகளும் தயார் (விரைவுத் தேக்கம்)`;
+    if (progressEl) progressEl.textContent = `✅ ${catalog.length} படைப்புகளும் தேடலுக்குத் தயார்`;
     return;
   }
 
   let loaded = Object.keys(fullCorpusCache).length;
   const pendingItems = catalog.filter(item => !fullCorpusCache[item.id]);
 
-  // ஒரே நேரத்தில் 15 கோப்புகளை இணைப்பாகப் (Parallel Batch) பதிவிறக்குதல்
-  const BATCH_SIZE = 15;
+  const BATCH_SIZE = 20;
   for (let i = 0; i < pendingItems.length; i += BATCH_SIZE) {
     const batch = pendingItems.slice(i, i + BATCH_SIZE);
     await Promise.all(batch.map(async (item) => {
@@ -46,10 +53,9 @@ async function indexAllFilesInBackground() {
         if (res.ok) {
           const data = await res.json();
           const sections = Array.isArray(data.sections) ? data.sections : [data.content || ''];
-          const fullText = sections.join('\n\n');
           fullCorpusCache[item.id] = {
             title: data.title || item.title,
-            content: fullText,
+            content: sections.join('\n\n'),
             sections: sections,
             url: data.url || ''
           };
@@ -59,7 +65,7 @@ async function indexAllFilesInBackground() {
     }));
 
     if (progressEl) {
-      progressEl.textContent = `அட்டவணை: ${Math.min(loaded, catalog.length)} / ${catalog.length} படைப்புகள்`;
+      progressEl.textContent = `அட்டவணை: ${Math.min(loaded, catalog.length)} / ${catalog.length}`;
     }
   }
 
@@ -72,34 +78,41 @@ async function indexAllFilesInBackground() {
 
 function renderStoryList(items, searchQuery = '') {
   const ul = document.getElementById('storyList');
+  if (!ul) return;
   ul.innerHTML = '';
-  items.forEach(item => {
+
+  if (!Array.isArray(items) || items.length === 0) {
+    ul.innerHTML = '<li class="story-item">படைப்புகள் ஏதும் கண்டறியப்படவில்லை.</li>';
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  items.forEach((item, idx) => {
     const li = document.createElement('li');
     li.className = 'story-item' + (item.id === currentStoryId ? ' active' : '');
-    
+
+    const numStr = String(item.order || (idx + 1)).padStart(3, '0');
     let snippetHtml = '';
     if (searchQuery && item._snippet) {
-      snippetHtml = `<div class="story-snippet">"...${escapeHtml(item._snippet)}..."</div>`;
+      snippetHtml = `<div class="story-snippet">"...${safeEscapeHtml(item._snippet)}..."</div>`;
     }
 
     li.innerHTML = `
       <div class="story-item-top">
-        <span class="story-num">${String(item.order).padStart(3, '0')}</span>
-        <span>${escapeHtml(item.title)}</span>
+        <span class="story-num">${numStr}</span>
+        <span>${safeEscapeHtml(item.title)}</span>
       </div>
       ${snippetHtml}
     `;
     li.onclick = () => selectStory(item, false, searchQuery);
-    ul.appendChild(li);
+    fragment.appendChild(li);
   });
-}
-
-function escapeHtml(str) {
-  return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  ul.appendChild(fragment);
 }
 
 function filterStories() {
-  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const inputEl = document.getElementById('searchInput');
+  const q = inputEl ? inputEl.value.trim().toLowerCase() : '';
   if (!q) {
     document.getElementById('matchCount').textContent = `${catalog.length} படைப்புகள்`;
     renderStoryList(catalog);
@@ -108,7 +121,7 @@ function filterStories() {
 
   const matches = [];
   for (const item of catalog) {
-    const titleMatch = item.title.toLowerCase().includes(q);
+    const titleMatch = (item.title || '').toLowerCase().includes(q);
     let contentMatch = false;
     let snippet = '';
 
@@ -133,16 +146,19 @@ function filterStories() {
 }
 
 async function selectStory(item, bypassCache = false, highlightTerm = '') {
-  stopSpeaking();
+  if (!item) return;
+  if (typeof stopSpeaking === 'function') stopSpeaking();
   currentStoryId = item.id;
-  const activeQuery = highlightTerm || document.getElementById('searchInput').value.trim();
-  renderStoryList(
-    activeQuery ? Array.from(document.querySelectorAll('#storyList .story-item')).length ? catalog.filter(c => {
-      const cached = fullCorpusCache[c.id];
-      return c.title.toLowerCase().includes(activeQuery.toLowerCase()) || (cached && cached.content.toLowerCase().includes(activeQuery.toLowerCase()));
-    }) : catalog : catalog,
-    activeQuery
-  );
+
+  const searchEl = document.getElementById('searchInput');
+  const activeQuery = highlightTerm || (searchEl ? searchEl.value.trim() : '');
+
+  // இடதுபுறப் பட்டியலில் தேர்ந்தெடுக்கப்பட்ட உருப்படியை மட்டும் ஒளிரச் செய்தல் (முழுப் பட்டியலையும் மீண்டும் வரையாமல்)
+  document.querySelectorAll('#storyList .story-item').forEach(el => {
+    const numSpan = el.querySelector('.story-num');
+    const isMatch = numSpan && numSpan.textContent === String(item.order).padStart(3, '0');
+    el.classList.toggle('active', Boolean(isMatch));
+  });
 
   const titleEl = document.getElementById('storyTitle');
   const contentEl = document.getElementById('storyContent');
@@ -150,22 +166,21 @@ async function selectStory(item, bypassCache = false, highlightTerm = '') {
   const badgeEl = document.getElementById('storyBadge');
   const wsLinkEl = document.getElementById('wikisourceLink');
 
-  titleEl.textContent = item.title;
+  if (titleEl) titleEl.textContent = item.title;
 
-  // ஏற்கனவே நினைவகத்தில் இருந்தால் உடனடியாகக் காண்பித்தல்
-  if (!bypassCache && fullCorpusCache[item.id] && fullCorpusCache[item.id].sections) {
+  if (!bypassCache && fullCorpusCache[item.id] && Array.isArray(fullCorpusCache[item.id].sections)) {
     const cached = fullCorpusCache[item.id];
     currentSections = cached.sections;
     currentSectionIndex = 0;
-    if (cached.url) wsLinkEl.href = cached.url;
-    badgeEl.textContent = currentSections.length > 1 ? `மொத்தம் ${currentSections.length} பகுதிகள்` : 'முழுப் படைப்பு';
-    navEl.style.display = currentSections.length > 1 ? 'flex' : 'none';
+    if (cached.url && wsLinkEl) wsLinkEl.href = cached.url;
+    if (badgeEl) badgeEl.textContent = currentSections.length > 1 ? `மொத்தம் ${currentSections.length} பகுதிகள்` : 'முழுப் படைப்பு';
+    if (navEl) navEl.style.display = currentSections.length > 1 ? 'flex' : 'none';
     renderCurrentSection(activeQuery);
     return;
   }
 
-  contentEl.innerHTML = '<p>படைப்பு ஏற்றப்படுகிறது...</p>';
-  navEl.style.display = 'none';
+  if (contentEl) contentEl.innerHTML = '<p>படைப்பு ஏற்றப்படுகிறது...</p>';
+  if (navEl) navEl.style.display = 'none';
 
   try {
     const fetchUrl = bypassCache ? `${item.download_url}?t=${Date.now()}` : item.download_url;
@@ -173,12 +188,12 @@ async function selectStory(item, bypassCache = false, highlightTerm = '') {
     if (!response.ok) throw new Error(`HTTP பிழை: ${response.status}`);
     const data = await response.json();
 
-    titleEl.textContent = data.title || item.title;
-    if (data.url) wsLinkEl.href = data.url;
+    if (titleEl) titleEl.textContent = data.title || item.title;
+    if (data.url && wsLinkEl) wsLinkEl.href = data.url;
 
     currentSections = Array.isArray(data.sections) && data.sections.length > 0
       ? data.sections
-      : ['இந்தப் படைப்பின் உரைப்பகுதி காலியாக உள்ளது.'];
+      : [data.content || 'இந்தப் படைப்பின் உரைப்பகுதி காலியாக உள்ளது.'];
     currentSectionIndex = 0;
 
     fullCorpusCache[item.id] = {
@@ -188,12 +203,12 @@ async function selectStory(item, bypassCache = false, highlightTerm = '') {
       url: data.url || ''
     };
 
-    badgeEl.textContent = currentSections.length > 1 ? `மொத்தம் ${currentSections.length} பகுதிகள்` : 'முழுப் படைப்பு';
-    navEl.style.display = currentSections.length > 1 ? 'flex' : 'none';
+    if (badgeEl) badgeEl.textContent = currentSections.length > 1 ? `மொத்தம் ${currentSections.length} பகுதிகள்` : 'முழுப் படைப்பு';
+    if (navEl) navEl.style.display = currentSections.length > 1 ? 'flex' : 'none';
 
     renderCurrentSection(activeQuery);
   } catch (err) {
-    contentEl.innerHTML = `<p style="color:#b91c1c;">படைப்பை ஏற்ற முடியவில்லை: ${err.message}</p>`;
+    if (contentEl) contentEl.innerHTML = `<p style="color:#b91c1c;">படைப்பை ஏற்ற முடியவில்லை: ${safeEscapeHtml(err.message)}</p>`;
   }
 }
 
@@ -204,17 +219,8 @@ function reloadCurrentStory() {
 
 function renderCurrentSection(highlightTerm = '') {
   const contentEl = document.getElementById('storyContent');
+  if (!contentEl) return;
   const rawText = currentSections[currentSectionIndex] || '';
-
-  if (highlightTerm && rawText.toLowerCase().includes(highlightTerm.toLowerCase())) {
-    const idx = rawText.toLowerCase().indexOf(highlightTerm.toLowerCase());
-    const textBefore = rawText.slice(0, idx);
-    const sectionOffset = textBefore.split(/\n\s*\n/).length - 1;
-    const targetChunk = Math.floor(sectionOffset / 10);
-    if (targetChunk > 0 && currentSections.length === 1) {
-      currentSectionIndex = targetChunk;
-    }
-  }
 
   const paragraphs = rawText.split(/\n\s*\n/).filter(p => p.trim().length > 0);
   const safeHighlight = highlightTerm ? highlightTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
@@ -222,7 +228,7 @@ function renderCurrentSection(highlightTerm = '') {
 
   contentEl.innerHTML = paragraphs
     .map(p => {
-      let safeP = escapeHtml(p.trim()).replace(/\n/g, '<br>');
+      let safeP = safeEscapeHtml(p.trim()).replace(/\n/g, '<br>');
       if (hlRegex) {
         safeP = safeP.replace(hlRegex, '<mark class="hl">$1</mark>');
       }
@@ -235,15 +241,17 @@ function renderCurrentSection(highlightTerm = '') {
     document.getElementById('prevBtn').disabled = currentSectionIndex === 0;
     document.getElementById('nextBtn').disabled = currentSectionIndex === currentSections.length - 1;
   }
-  document.querySelector('.reader-panel').scrollTop = 0;
+  const panel = document.querySelector('.reader-panel');
+  if (panel) panel.scrollTop = 0;
 }
 
 function changeSection(delta) {
-  stopSpeaking();
+  if (typeof stopSpeaking === 'function') stopSpeaking();
   const nextIdx = currentSectionIndex + delta;
   if (nextIdx >= 0 && nextIdx < currentSections.length) {
     currentSectionIndex = nextIdx;
-    renderCurrentSection(document.getElementById('searchInput').value.trim());
+    const searchEl = document.getElementById('searchInput');
+    renderCurrentSection(searchEl ? searchEl.value.trim() : '');
   }
 }
 

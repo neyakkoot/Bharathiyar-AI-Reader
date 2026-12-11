@@ -64,6 +64,8 @@ Bharathiyar-AI-Reader/
         ├── 002_*.json
         └── ...
 
+---
+
 ## 👨‍🏫 தள உருவாக்கம் & வடிவமைப்பு | Author & Maintainer
 
 முனைவர் சத்தியராசு தங்கச்சாமி (Dr. Sathiyaraj Thangasamy)
@@ -75,3 +77,4 @@ Bharathiyar-AI-Reader/
 கோயமுத்தூர் - 641042, தமிழ்நாடு, இந்தியா.
 
 செல்பேசி: +91 9600370671
+---

@@ -193,7 +193,6 @@ function drawStoryListDirectly(items) {
 }
 
 async function initApp() {
-  // பழைய பழுதடைந்த cache-களை முற்றிலுமாக நீக்குதல்
   try {
     localStorage.removeItem('bharathi_catalog_cache_v1');
     localStorage.removeItem('bharathi_corpus_cache_v2');
@@ -210,9 +209,15 @@ async function initApp() {
   );
 
   try {
-    const apiUrl = `https://api.github.com/repos/neyakkoot/Bharathiyar-AI-Reader/contents/data`;
+    // state.js-இல் உள்ள சரியான GITHUB_OWNER, GITHUB_REPO, DATA_FOLDER மாறிலிகளைப் பயன்படுத்துதல்
+    const owner = typeof GITHUB_OWNER !== 'undefined' ? GITHUB_OWNER : 'neyakkoot';
+    const repo = typeof GITHUB_REPO !== 'undefined' ? GITHUB_REPO : 'Bharathiyar-AI-Reader';
+    const folder = typeof DATA_FOLDER !== 'undefined' ? DATA_FOLDER : '';
+    const folderPath = folder ? `/${folder.replace(/^\/+|\/+$/g, '')}` : '';
+
+    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents${folderPath}`;
     const res = await fetch(apiUrl);
-    if (!res.ok) throw new Error(`GitHub API பிழை (${res.status})`);
+    if (!res.ok) throw new Error(`GitHub API பிழை (${res.status}) - பாதை: ${apiUrl}`);
     
     const files = await res.json();
     catalog = files
@@ -223,7 +228,7 @@ async function initApp() {
           id: `story-${match[1]}`,
           order: parseInt(match[1], 10),
           title: match[2].trim(),
-          file: `data/${f.name}`,
+          file: f.path,
           download_url: f.download_url
         };
       })
@@ -232,7 +237,7 @@ async function initApp() {
     document.getElementById('matchCount').textContent = `${catalog.length} படைப்புகள்`;
     document.getElementById('indexProgress').textContent = `${catalog.length} படைப்புகள் கிடைத்துள்ளன`;
 
-    // உடனடியாகப் பட்டியலைத் திரையில் வரைதல்
+    // உடனடியாக 173 படைப்புகளின் பட்டியலைத் திரையில் வரைதல்
     drawStoryListDirectly(catalog);
 
     // முதல் படைப்பை உடனடியாகத் திறத்தல்

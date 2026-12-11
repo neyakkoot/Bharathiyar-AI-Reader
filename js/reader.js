@@ -1,235 +1,253 @@
 // ==========================================
-// 2. வாசிப்புப் பகுதி & தேடல் பட்டியல் (reader.js)
+// 2. படைப்புப் பட்டியல், தேடல் & வாசிப்பான் (reader.js)
 // ==========================================
-function cleanTamilText(rawText) {
-  if (!rawText) return '';
-  return rawText
-    .replace(/(^|\n)\s*([\u0B80-\u0BFF][\u0BBE-\u0BCD\u0BD7]?)\s*\n+\s*([\u0B80-\u0BFF])/g, '$1$2$3')
-    .replace(/[ \t]+/g, ' ')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
+const CORPUS_CACHE_STORAGE_KEY = 'bharathi_corpus_cache_v2';
+
+function loadCachedCorpusFromStorage() {
+  try {
+    const raw = localStorage.getItem(CORPUS_CACHE_STORAGE_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    if (parsed && Object.keys(parsed).length > 50) {
+      fullCorpusCache = parsed;
+      return true;
+    }
+  } catch (e) {}
+  return false;
 }
 
-function extractTextFromJsonObj(obj) {
-  if (typeof obj === 'string') return obj;
-  if (obj.content && typeof obj.content === 'string' && obj.content.trim()) return obj.content;
-  if (obj.text && typeof obj.text === 'string' && obj.text.trim()) return obj.text;
-  if (Array.isArray(obj.paragraphs) && obj.paragraphs.length > 0) return obj.paragraphs.join('\n\n');
-  if (Array.isArray(obj.lines) && obj.lines.length > 0) return obj.lines.join('\n');
-  return '';
+function saveCorpusToStorage() {
+  try {
+    localStorage.setItem(CORPUS_CACHE_STORAGE_KEY, JSON.stringify(fullCorpusCache));
+  } catch (e) {
+    // உலாவி சேமிப்பு அளவு (5MB) நிரம்பினால் நினைவகத்தில் மட்டும் வைத்துக்கொள்ளும்
+  }
 }
 
 async function indexAllFilesInBackground() {
-  const statusEl = document.getElementById('indexProgress');
-  const batchSize = 8;
+  const progressEl = document.getElementById('indexProgress');
 
-  for (let i = 0; i < catalog.length; i += batchSize) {
-    const batch = catalog.slice(i, i + batchSize);
-    await Promise.all(batch.map(async (item) => {
-      if (fullCorpusCache[item.id]) return;
-      try {
-        const cacheBuster = `?v=${Date.now()}`;
-        let res = await fetch(encodeURI(item.file) + cacheBuster, { cache: 'no-store' });
-        if (!res.ok && item.download_url) {
-          res = await fetch(item.download_url + cacheBuster, { cache: 'no-store' });
-        }
-        const data = await res.json();
-        const text = cleanTamilText(extractTextFromJsonObj(data));
-        fullCorpusCache[item.id] = {
-          id: item.id,
-          order: item.order,
-          title: data.title || item.title,
-          book: data.book || '',
-          content: text,
-          source_url: data.source_url || WIKISOURCE_MAIN_URL
-        };
-      } catch (e) {}
-      indexedCount++;
-    }));
-
-    statusEl.textContent = indexedCount >= catalog.length
-      ? `✅ ${catalog.length} படைப்புகளும் தேடலுக்குத் தயார்`
-      : `⏳ அட்டவணைப்படுத்தப்படுகிறது (${indexedCount}/${catalog.length})...`;
-
-    if (document.getElementById('searchInput').value.trim()) {
-      filterStories();
-    }
-  }
-}
-
-function filterStories() {
-  const rawQ = document.getElementById('searchInput').value.trim();
-  const q = rawQ.toLowerCase();
-  lastSearchKeyword = rawQ;
-
-  if (!q) {
-    document.getElementById('matchCount').textContent = `${catalog.length} படைப்புகள்`;
-    renderStoryList(catalog.map(c => ({ ...c, snippet: '' })));
-    if (sections.length > 0) renderCurrentSection();
+  if (loadCachedCorpusFromStorage() && Object.keys(fullCorpusCache).length >= catalog.length) {
+    isCorpusIndexed = true;
+    if (progressEl) progressEl.textContent = `✅ ${catalog.length} படைப்புகளும் தயார் (விரைவுத் தேக்கம்)`;
     return;
   }
 
-  const results = [];
-  for (const item of catalog) {
-    const titleMatch = item.title.toLowerCase().includes(q) || String(item.order).includes(q);
-    const cached = fullCorpusCache[item.id];
-    let snippet = '';
-    let contentMatch = false;
+  let loaded = Object.keys(fullCorpusCache).length;
+  const pendingItems = catalog.filter(item => !fullCorpusCache[item.id]);
 
+  // ஒரே நேரத்தில் 15 கோப்புகளை இணைப்பாகப் (Parallel Batch) பதிவிறக்குதல்
+  const BATCH_SIZE = 15;
+  for (let i = 0; i < pendingItems.length; i += BATCH_SIZE) {
+    const batch = pendingItems.slice(i, i + BATCH_SIZE);
+    await Promise.all(batch.map(async (item) => {
+      try {
+        const res = await fetch(item.download_url);
+        if (res.ok) {
+          const data = await res.json();
+          const sections = Array.isArray(data.sections) ? data.sections : [data.content || ''];
+          const fullText = sections.join('\n\n');
+          fullCorpusCache[item.id] = {
+            title: data.title || item.title,
+            content: fullText,
+            sections: sections,
+            url: data.url || ''
+          };
+        }
+      } catch (e) {}
+      loaded++;
+    }));
+
+    if (progressEl) {
+      progressEl.textContent = `அட்டவணை: ${Math.min(loaded, catalog.length)} / ${catalog.length} படைப்புகள்`;
+    }
+  }
+
+  isCorpusIndexed = true;
+  saveCorpusToStorage();
+  if (progressEl) {
+    progressEl.textContent = `✅ ${catalog.length} படைப்புகளும் தேடலுக்குத் தயார்`;
+  }
+}
+
+function renderStoryList(items, searchQuery = '') {
+  const ul = document.getElementById('storyList');
+  ul.innerHTML = '';
+  items.forEach(item => {
+    const li = document.createElement('li');
+    li.className = 'story-item' + (item.id === currentStoryId ? ' active' : '');
+    
+    let snippetHtml = '';
+    if (searchQuery && item._snippet) {
+      snippetHtml = `<div class="story-snippet">"...${escapeHtml(item._snippet)}..."</div>`;
+    }
+
+    li.innerHTML = `
+      <div class="story-item-top">
+        <span class="story-num">${String(item.order).padStart(3, '0')}</span>
+        <span>${escapeHtml(item.title)}</span>
+      </div>
+      ${snippetHtml}
+    `;
+    li.onclick = () => selectStory(item, false, searchQuery);
+    ul.appendChild(li);
+  });
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function filterStories() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!q) {
+    document.getElementById('matchCount').textContent = `${catalog.length} படைப்புகள்`;
+    renderStoryList(catalog);
+    return;
+  }
+
+  const matches = [];
+  for (const item of catalog) {
+    const titleMatch = item.title.toLowerCase().includes(q);
+    let contentMatch = false;
+    let snippet = '';
+
+    const cached = fullCorpusCache[item.id];
     if (cached && cached.content) {
       const idx = cached.content.toLowerCase().indexOf(q);
       if (idx !== -1) {
         contentMatch = true;
         const start = Math.max(0, idx - 25);
-        const end = Math.min(cached.content.length, idx + q.length + 45);
-        snippet = (start > 0 ? '...' : '') + cached.content.slice(start, end).replace(/\n+/g, ' ') + (end < cached.content.length ? '...' : '');
+        const end = Math.min(cached.content.length, idx + q.length + 35);
+        snippet = cached.content.slice(start, end).replace(/\s+/g, ' ');
       }
     }
 
     if (titleMatch || contentMatch) {
-      results.push({ ...item, snippet });
+      matches.push({ ...item, _snippet: snippet });
     }
   }
 
-  document.getElementById('matchCount').textContent = `${results.length} பொருத்தங்கள்`;
-  renderStoryList(results);
+  document.getElementById('matchCount').textContent = `${matches.length} பொருத்தம்`;
+  renderStoryList(matches, q);
 }
 
-function renderStoryList(list) {
-  const ul = document.getElementById('storyList');
-  ul.innerHTML = '';
-  if (list.length === 0) {
-    ul.innerHTML = '<li style="font-size:0.82rem; color:#6b7280; padding:0.5rem;">பொருத்தமான படைப்புகள் இல்லை.</li>';
+async function selectStory(item, bypassCache = false, highlightTerm = '') {
+  stopSpeaking();
+  currentStoryId = item.id;
+  const activeQuery = highlightTerm || document.getElementById('searchInput').value.trim();
+  renderStoryList(
+    activeQuery ? Array.from(document.querySelectorAll('#storyList .story-item')).length ? catalog.filter(c => {
+      const cached = fullCorpusCache[c.id];
+      return c.title.toLowerCase().includes(activeQuery.toLowerCase()) || (cached && cached.content.toLowerCase().includes(activeQuery.toLowerCase()));
+    }) : catalog : catalog,
+    activeQuery
+  );
+
+  const titleEl = document.getElementById('storyTitle');
+  const contentEl = document.getElementById('storyContent');
+  const navEl = document.getElementById('pageNav');
+  const badgeEl = document.getElementById('storyBadge');
+  const wsLinkEl = document.getElementById('wikisourceLink');
+
+  titleEl.textContent = item.title;
+
+  // ஏற்கனவே நினைவகத்தில் இருந்தால் உடனடியாகக் காண்பித்தல்
+  if (!bypassCache && fullCorpusCache[item.id] && fullCorpusCache[item.id].sections) {
+    const cached = fullCorpusCache[item.id];
+    currentSections = cached.sections;
+    currentSectionIndex = 0;
+    if (cached.url) wsLinkEl.href = cached.url;
+    badgeEl.textContent = currentSections.length > 1 ? `மொத்தம் ${currentSections.length} பகுதிகள்` : 'முழுப் படைப்பு';
+    navEl.style.display = currentSections.length > 1 ? 'flex' : 'none';
+    renderCurrentSection(activeQuery);
     return;
   }
 
-  list.forEach(item => {
-    const li = document.createElement('li');
-    li.className = 'story-item' + (activeMeta && activeMeta.id === item.id ? ' active' : '');
+  contentEl.innerHTML = '<p>படைப்பு ஏற்றப்படுகிறது...</p>';
+  navEl.style.display = 'none';
 
-    const topDiv = document.createElement('div');
-    topDiv.className = 'story-item-top';
-    topDiv.innerHTML = `<span class="story-num">${String(item.order).padStart(3, '0')}</span><span>${item.title}</span>`;
-    li.appendChild(topDiv);
+  try {
+    const fetchUrl = bypassCache ? `${item.download_url}?t=${Date.now()}` : item.download_url;
+    const response = await fetch(fetchUrl, bypassCache ? { cache: 'no-store' } : {});
+    if (!response.ok) throw new Error(`HTTP பிழை: ${response.status}`);
+    const data = await response.json();
 
-    if (item.snippet) {
-      const snipDiv = document.createElement('div');
-      snipDiv.className = 'story-snippet';
-      snipDiv.textContent = item.snippet;
-      li.appendChild(snipDiv);
-    }
+    titleEl.textContent = data.title || item.title;
+    if (data.url) wsLinkEl.href = data.url;
 
-    li.onclick = () => selectStory(item, true);
-    ul.appendChild(li);
-  });
+    currentSections = Array.isArray(data.sections) && data.sections.length > 0
+      ? data.sections
+      : ['இந்தப் படைப்பின் உரைப்பகுதி காலியாக உள்ளது.'];
+    currentSectionIndex = 0;
+
+    fullCorpusCache[item.id] = {
+      title: data.title || item.title,
+      content: currentSections.join('\n\n'),
+      sections: currentSections,
+      url: data.url || ''
+    };
+
+    badgeEl.textContent = currentSections.length > 1 ? `மொத்தம் ${currentSections.length} பகுதிகள்` : 'முழுப் படைப்பு';
+    navEl.style.display = currentSections.length > 1 ? 'flex' : 'none';
+
+    renderCurrentSection(activeQuery);
+  } catch (err) {
+    contentEl.innerHTML = `<p style="color:#b91c1c;">படைப்பை ஏற்ற முடியவில்லை: ${err.message}</p>`;
+  }
 }
 
 function reloadCurrentStory() {
-  if (activeMeta) selectStory(activeMeta, false);
+  const item = catalog.find(s => s.id === currentStoryId);
+  if (item) selectStory(item, true);
 }
 
-async function selectStory(item, autoCloseSidebar = true) {
-  stopSpeaking();
-  resetAllCardSpeakButtons();
-  activeMeta = item;
-  if (autoCloseSidebar) toggleSidebar(false);
+function renderCurrentSection(highlightTerm = '') {
+  const contentEl = document.getElementById('storyContent');
+  const rawText = currentSections[currentSectionIndex] || '';
 
-  document.getElementById('storyTitle').textContent = item.title;
-  document.getElementById('storyContent').textContent = 'படைப்பு ஏற்றப்படுகிறது...';
-  document.getElementById('pageNav').style.display = 'none';
-
-  try {
-    const cacheBuster = `?v=${Date.now()}`;
-    let res = await fetch(encodeURI(item.file) + cacheBuster, { cache: 'no-store' });
-    if (!res.ok && item.download_url) {
-      res = await fetch(item.download_url + cacheBuster, { cache: 'no-store' });
+  if (highlightTerm && rawText.toLowerCase().includes(highlightTerm.toLowerCase())) {
+    const idx = rawText.toLowerCase().indexOf(highlightTerm.toLowerCase());
+    const textBefore = rawText.slice(0, idx);
+    const sectionOffset = textBefore.split(/\n\s*\n/).length - 1;
+    const targetChunk = Math.floor(sectionOffset / 10);
+    if (targetChunk > 0 && currentSections.length === 1) {
+      currentSectionIndex = targetChunk;
     }
-    const data = await res.json();
-    const cleaned = cleanTamilText(extractTextFromJsonObj(data));
-    fullCorpusCache[item.id] = {
-      id: item.id,
-      order: item.order,
-      title: data.title || item.title,
-      book: data.book || '',
-      content: cleaned,
-      source_url: data.source_url || WIKISOURCE_MAIN_URL
-    };
-    parseStoryData(data, item);
-  } catch (err) {
-    document.getElementById('storyContent').textContent = 'கோப்பை ஏற்றுவதில் பிழை: ' + err.message;
   }
-}
 
-function parseStoryData(data, item) {
-  sections = [];
-  const rawFull = extractTextFromJsonObj(data);
-  const fullText = cleanTamilText(rawFull);
+  const paragraphs = rawText.split(/\n\s*\n/).filter(p => p.trim().length > 0);
+  const safeHighlight = highlightTerm ? highlightTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
+  const hlRegex = safeHighlight ? new RegExp(`(${safeHighlight})`, 'gi') : null;
 
-  if (fullText.length > 4000) {
-    const paragraphs = fullText.split('\n');
-    let chunk = '';
-    let part = 1;
-    for (const p of paragraphs) {
-      if ((chunk + p).length > 3500 && chunk.length > 0) {
-        sections.push({ heading: `பகுதி ${part++}`, text: chunk.trim() });
-        chunk = p + '\n';
-      } else {
-        chunk += p + '\n';
+  contentEl.innerHTML = paragraphs
+    .map(p => {
+      let safeP = escapeHtml(p.trim()).replace(/\n/g, '<br>');
+      if (hlRegex) {
+        safeP = safeP.replace(hlRegex, '<mark class="hl">$1</mark>');
       }
-    }
-    if (chunk.trim()) sections.push({ heading: `பகுதி ${part}`, text: chunk.trim() });
-  } else {
-    sections.push({ heading: item.title, text: fullText });
+      return `<p>${safeP}</p>`;
+    })
+    .join('');
+
+  if (currentSections.length > 1) {
+    document.getElementById('pageIndicator').textContent = `பகுதி ${currentSectionIndex + 1} / ${currentSections.length}`;
+    document.getElementById('prevBtn').disabled = currentSectionIndex === 0;
+    document.getElementById('nextBtn').disabled = currentSectionIndex === currentSections.length - 1;
   }
-
-  document.getElementById('wikisourceLink').href = data.source_url || WIKISOURCE_MAIN_URL;
-  currentSectionIdx = 0;
-  renderCurrentSection();
-}
-
-function renderCurrentSection() {
-  if (sections.length === 0) return;
-  const sec = sections[currentSectionIdx];
-  document.getElementById('storyBadge').textContent =
-    sections.length > 1 ? `${sec.heading} (${currentSectionIdx + 1} / ${sections.length})` : 'முழுப் படைப்பு';
-
-  const contentDiv = document.getElementById('storyContent');
-  contentDiv.innerHTML = '';
-  const paragraphs = sec.text.split(/\n+/).filter(line => line.trim().length > 0);
-  const hlWord = lastSearchKeyword.trim();
-
-  paragraphs.forEach(pText => {
-    const p = document.createElement('p');
-    if (hlWord && pText.toLowerCase().includes(hlWord.toLowerCase())) {
-      const escaped = hlWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      p.innerHTML = pText.replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="hl">$1</mark>');
-    } else {
-      p.textContent = pText.trim();
-    }
-    contentDiv.appendChild(p);
-  });
-
-  const nav = document.getElementById('pageNav');
-  if (sections.length > 1) {
-    nav.style.display = 'flex';
-    document.getElementById('pageIndicator').textContent = `பகுதி ${currentSectionIdx + 1} / ${sections.length}`;
-    document.getElementById('prevBtn').disabled = currentSectionIdx === 0;
-    document.getElementById('nextBtn').disabled = currentSectionIdx === sections.length - 1;
-  } else {
-    nav.style.display = 'none';
-  }
+  document.querySelector('.reader-panel').scrollTop = 0;
 }
 
 function changeSection(delta) {
   stopSpeaking();
-  const next = currentSectionIdx + delta;
-  if (next >= 0 && next < sections.length) {
-    currentSectionIdx = next;
-    renderCurrentSection();
+  const nextIdx = currentSectionIndex + delta;
+  if (nextIdx >= 0 && nextIdx < currentSections.length) {
+    currentSectionIndex = nextIdx;
+    renderCurrentSection(document.getElementById('searchInput').value.trim());
   }
 }
 
 function changeFontSize(delta) {
-  currentFontSize = Math.min(2.0, Math.max(0.95, currentFontSize + delta));
-  document.documentElement.style.setProperty('--reader-font-size', currentFontSize + 'rem');
+  fontSizeRem = Math.min(1.8, Math.max(0.9, +(fontSizeRem + delta).toFixed(2)));
+  document.documentElement.style.setProperty('--reader-font-size', fontSizeRem + 'rem');
 }

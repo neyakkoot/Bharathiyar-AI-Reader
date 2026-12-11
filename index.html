@@ -154,16 +154,18 @@
 
             <div class="toolbar">
               <button class="tool-btn" onclick="toggleSidebar(true)" style="background:#fef3c7; border-color:#f59e0b; font-weight:600;">📚 படைப்பு / சொல் தேடு</button>
-              <select id="voiceGender" class="voice-select">
+              <select id="voiceGender" class="voice-select" aria-label="குரல் தேர்வு" onchange="onVoiceGenderChange()">
                 <option value="female">👩 பெண் குரல்</option>
                 <option value="male">👨 ஆண் குரல்</option>
               </select>
               <button class="tool-btn" onclick="toggleSpeak()" id="speakBtn">🔊 ஒலியாகக் கேள்</button>
+              <button class="tool-btn accessible-voice-btn" onclick="toggleAccessibleVoiceMode()" id="accessibleVoiceBtn" aria-pressed="false" title="பார்வைத்திறன் அற்றவர்களுக்கான குரல்வழி வினா-விடை உரையாடல்">♿ குரல்வழி உரையாடல் (கேட்டுப் பதில் பெறு)</button>
               <button class="tool-btn" onclick="changeFontSize(0.1)">அ+ பெரிதாக்கு</button>
               <button class="tool-btn" onclick="changeFontSize(-0.1)">அ- சிறிதாக்கு</button>
               <button class="tool-btn" onclick="reloadCurrentStory()">🔄 புதுப்பி</button>
             </div>
 
+            <div id="voiceAssistantStatus" role="status" aria-live="polite" class="voice-live-banner" style="display:none;"></div>
             <div class="story-content" id="storyContent">படைப்புப் பட்டியல் ஏற்றப்படுகிறது...</div>
 
             <div class="page-nav" id="pageNav" style="display:none;">
@@ -431,7 +433,7 @@
       <div class="modal-actions">
         <button class="btn-danger" onclick="clearSettings()">குறியீட்டை நீக்கு</button>
         <div style="display:flex; gap:0.5rem;">
-          <button class="tool-btn" onclick="closeSettings()">ரத்து செய்</button>
+          <button class="tool-btn" onclick="closeSettings()">இரத்து செய்</button>
           <button class="btn-primary" onclick="saveSettings()">சேமி</button>
         </div>
       </div>

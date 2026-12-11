@@ -1,6 +1,33 @@
 // ==========================================
 // 6. பயனர் இடைமுகம் & தொடக்கச் செயல்பாடு (app.js)
 // ==========================================
+function switchViewTab(viewName) {
+  document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+  document.querySelectorAll('.nav-pill').forEach(btn => btn.classList.remove('active'));
+
+  const targetView = document.getElementById(`view-${viewName}`);
+  const targetTab = document.getElementById(`tab-${viewName}`);
+  if (targetView) targetView.classList.add('active');
+  if (targetTab) targetTab.classList.add('active');
+
+  if (viewName === 'glossary') {
+    buildGlossaryFromCorpus();
+  }
+}
+
+function selectGenreCard(genre, cardEl) {
+  switchViewTab('reader');
+  document.querySelectorAll('.mini-genre-card').forEach(c => c.classList.remove('active'));
+  if (cardEl) cardEl.classList.add('active');
+
+  const genreButtons = Array.from(document.querySelectorAll('.genre-btn'));
+  const matchingBtn = genreButtons.find(b => b.textContent.includes(genre));
+  setGenre(genre, matchingBtn);
+
+  const workspace = document.getElementById('reader-workspace');
+  if (workspace) workspace.scrollIntoView({ behavior: 'smooth' });
+}
+
 function setGenre(genre, btnEl) {
   selectedGenre = genre;
   document.querySelectorAll('.genre-btn').forEach(b => b.classList.remove('active'));
@@ -21,6 +48,7 @@ function renderQuickPrompts() {
 }
 
 function toggleSidebar(forceState) {
+  switchViewTab('reader');
   const container = document.getElementById('appContainer');
   const btn = document.getElementById('sidebarToggleBtn');
   const shouldOpen = typeof forceState === 'boolean' ? forceState : !container.classList.contains('sidebar-open');
@@ -114,7 +142,7 @@ function askQuick(q) {
 function updateApiStatusBadge() {
   const btn = document.getElementById('apiSettingsBtn');
   const hasKey = Boolean(sessionStorage.getItem('bharathi_ai_key'));
-  btn.textContent = hasKey ? '✅ ஏஐ இணைக்கப்பட்டுள்ளது' : '⚡ உள்ளூர் ஆய்வு (API விருப்பம்)';
+  btn.textContent = hasKey ? '✅ ஏஐ இணைக்கப்பட்டுள்ளது' : '⚡ உள்ளூர் ஆய்வு (API)';
   btn.classList.toggle('connected', hasKey);
 }
 
@@ -152,6 +180,7 @@ function clearSettings() {
 async function initApp() {
   updateApiStatusBadge();
   renderQuickPrompts();
+  renderSyllableMatrix();
   appendGeminiStudyCard(
     'வணக்கம்! API Key இல்லாமலேயே இத்தளத்தின் உள்ளூர் தமிழ் இலக்கிய & யாப்பு ஆய்வுப் பொறி உடனடியாகப் பதிலளிக்கத் தயாராக உள்ளது.\n\nதிரையில் உள்ள படைப்பின் யாப்பு, சந்தம், எதுகை-மோனை, சொற்பொருள் அல்லது மூல வரிகளை இப்போதே கேட்டு அறியலாம்!',
     '🛡️ API Key இல்லாமலும் இயங்கும் 100% மூலத் தரவுப் பொறி',
@@ -190,8 +219,8 @@ async function initApp() {
   if (catalog.length > 0) {
     await selectStory(catalog[0], false);
   }
-  indexAllFilesInBackground();
+  await indexAllFilesInBackground();
+  buildGlossaryFromCorpus();
 }
 
-// தளத்தைத் தொடங்குதல்
 initApp();

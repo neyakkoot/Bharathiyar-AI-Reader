@@ -187,13 +187,27 @@ async function initApp() {
     '✨ பாரதி இலக்கிய ஆய்வு'
   );
 
+  // உலாவி நினைவகத்தில் ஏற்கனவே சேமிக்கப்பட்ட படைப்புப் பட்டியல் இருந்தால் உடனடியாக ஏற்றுதல்
+  const cachedCatalogRaw = localStorage.getItem('bharathi_catalog_cache_v1');
+  if (cachedCatalogRaw) {
+    try {
+      const parsedCatalog = JSON.parse(cachedCatalogRaw);
+      if (Array.isArray(parsedCatalog) && parsedCatalog.length > 0) {
+        catalog = parsedCatalog;
+        document.getElementById('matchCount').textContent = `${catalog.length} படைப்புகள்`;
+        renderStoryList(catalog);
+        await selectStory(catalog[0], false);
+      }
+    } catch (e) {}
+  }
+
   try {
-    const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FOLDER}?v=${Date.now()}`;
-    const res = await fetch(apiUrl, { cache: 'no-store' });
+    const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${DATA_FOLDER}`;
+    const res = await fetch(apiUrl);
     if (!res.ok) throw new Error('GitHub கோப்புறையை அணுக முடியவில்லை');
     
     const files = await res.json();
-    catalog = files
+    const freshCatalog = files
       .filter(f => /^\d{3}_.+\.json$/.test(f.name))
       .map(f => {
         const match = f.name.match(/^(\d{3})_(.+)\.json$/);
@@ -207,20 +221,31 @@ async function initApp() {
       })
       .sort((a, b) => a.order - b.order);
 
+    const isFirstLoad = catalog.length === 0;
+    catalog = freshCatalog;
+    try {
+      localStorage.setItem('bharathi_catalog_cache_v1', JSON.stringify(catalog));
+    } catch (e) {}
+
+    document.getElementById('matchCount').textContent = `${catalog.length} படைப்புகள்`;
+    renderStoryList(catalog);
+
+    if (isFirstLoad && catalog.length > 0) {
+      await selectStory(catalog[0], false);
+    }
+
   } catch (e) {
-    document.getElementById('storyTitle').textContent = 'கோப்புகளை ஏற்ற முடியவில்லை';
-    document.getElementById('storyContent').textContent = 'பிழை: ' + e.message;
-    return;
+    if (catalog.length === 0) {
+      document.getElementById('storyTitle').textContent = 'கோப்புகளை ஏற்ற முடியவில்லை';
+      document.getElementById('storyContent').textContent = 'பிழை: ' + e.message;
+      return;
+    }
   }
 
-  document.getElementById('matchCount').textContent = `${catalog.length} படைப்புகள்`;
-  renderStoryList(catalog);
-
-  if (catalog.length > 0) {
-    await selectStory(catalog[0], false);
-  }
-  await indexAllFilesInBackground();
-  buildGlossaryFromCorpus();
+  // பின்னணியில் விரைவாக அட்டவணைப்படுத்தி அருஞ்சொற்களஞ்சியத்தை உருவாக்குதல்
+  indexAllFilesInBackground().then(() => {
+    buildGlossaryFromCorpus();
+  });
 }
 
 initApp();
